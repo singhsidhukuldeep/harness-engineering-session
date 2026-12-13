@@ -174,7 +174,7 @@ Feature 2 is finished. Move its plan to docs/exec-plans/done, then run the hando
 ## Check yourself
 
 - [ ] A new conversation knows the project's state before it opens a file.
-- [ ] `uv run alembic heads` shows **one** head, and Feature 2 added **one** migration file.
+- [ ] There is **one** migration head, and Feature 2 added **one** migration file.
 - [ ] `session-handoff.md` has a machine summary you did not write and notes Claude did.
 - [ ] Feature 2 is committed, and its plan is in `docs/exec-plans/done/`.
 

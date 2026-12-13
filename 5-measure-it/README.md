@@ -125,8 +125,8 @@ hidden tests failing.
 Compare what the two arms actually changed. The newest run is in ../5-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
 ```
 
-Each arm folder is a git repository: the first commit is where the agent started, so `git status`
-and `git diff` inside it show exactly what the agent did. The agents' own final answers are next to
+Each arm folder is a git repository: the first commit is where the agent started, so comparing
+with that commit shows exactly what the agent did. Prompt 5.3 asks Claude Code to do just that. The agents' own final answers are next to
 the folders, in `bare.json` and `harness.json`.
 
 ### 5.4 Your own repository (after class) 🗺️

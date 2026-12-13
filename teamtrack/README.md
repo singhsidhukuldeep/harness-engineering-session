@@ -11,15 +11,15 @@ holds everything the team knows, in one 900-line file. Chapter 1 starts there.
 
 ## Run it
 
-All commands run from this folder.
+Ask Claude Code, in a VS Code window open on this folder. It runs the command for you.
 
-| What | Command |
+| Ask Claude Code | It runs |
 |---|---|
-| Install Python 3.12 and every library | `uv sync` |
-| Run the tests (no network, about 5 seconds) | `uv run pytest` |
-| Check the layering (house rule 6) | `uv run lint-imports` |
-| Check the migrations (house rule 7) | `uv run alembic heads` |
-| Start the API with demo data | `uv run alembic upgrade head`, then set `TEAMTRACK_SEED=true` and run `uv run uvicorn app.main:create_app --factory --reload` |
+| *Install everything.* | `uv sync`: Python 3.12 and every library |
+| *Run the tests.* | `uv run pytest` (no network, about 5 seconds) |
+| *Check the layering.* | `uv run lint-imports` (house rule 6) |
+| *How many migration heads are there?* | `uv run alembic heads` (house rule 7) |
+| *Start the app with the demo data, and tell me where the board is.* | `uv run alembic upgrade head`, then `uv run uvicorn app.main:create_app --factory --reload` with `TEAMTRACK_SEED=true` |
 
 With the API running, open http://127.0.0.1:8000/board and pick a demo user. http://127.0.0.1:8000/docs
 lists every endpoint.

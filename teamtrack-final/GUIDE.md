@@ -51,7 +51,7 @@ TeamTrack is a small issue tracker, like a tiny Jira. It exists only so the agen
 
 1. **Two companies share one database.** The demo data has two customers, called orgs: **Acme** (org 1) and **Globex** (org 2). A database is a set of tables, like spreadsheets: the `issues` table has one row per issue. Every row that belongs to a customer has a column, `org_id`, that says whose it is. The worst possible bug is one org seeing the other's data.
 
-   *To see it,* ask Claude Code in `teamtrack` the two questions of step [O.5](#o5-teamtrack-in-ninety-seconds-3-min), prompts 0.3 and 0.4. They show the `org_id` column of the `Issue` table (`app/db/models.py`, line 56), Acme as org 1 and Globex as org 2 (`app/seed.py`, lines 27 to 32), and the filter every query needs (`app/repositories/issues.py`, lines 13 and 14).
+   *To see it,* ask Claude Code in `teamtrack` the two questions of step [O.5](#o5-teamtrack-in-ninety-seconds-3-min), prompts 0.3 and 0.4. They show the `org_id` column of the `Issue` table (`app/db/models.py`, line 56), Acme as org 1 and Globex as org 2 (`app/seed.py`, lines 27 to 38), and the filter every query needs (`app/repositories/issues.py`, lines 13 and 14).
 2. **The code has four floors**, and each may only call the one below: `app/api/` (takes requests) → `app/services/` (decides) → `app/repositories/` (reads and writes data, always filtered by `org_id`) → `app/db/` (the tables). A web board in `app/web/` sits on top.
 
    *To see it:* the tour in prompt 1.1 walks through the four folders. The rule is in `CLAUDE.md`, section 4, from line 133.
@@ -296,9 +296,14 @@ Where does this app keep track of which company each issue belongs to? Show me t
 
 🔧 **Claude should run:** reads `app/db/models.py` and `app/seed.py` (it may search for `org_id` first)
 
-👀 **You will see:** the `Issue` table in `app/db/models.py` (line 52) with its `org_id` column (line 56), and `app/seed.py` lines 27 to 32: Acme is org 1, Globex is org 2.
+👀 **You will see:** a longer answer than you need. Claude usually shows three things: the `org_id` column (`app/db/models.py`, line 56); the queries that filter on it (`get`, `list_for_project` and `add` in `app/repositories/issues.py`); and the demo data (`app/seed.py`, lines 27 to 38). It may add details such as `index=True` or the checks inside `seed()`: skip those.
 
-🗣️ **Say after:** "That column is the whole idea. Every issue row says whose it is: 1 is Acme, 2 is Globex."
+🗣️ **Explain the answer in four points** (about 90 seconds), pointing at each one in Claude's answer:
+
+1. **The column:** `org_id: Mapped[int] = mapped_column(ForeignKey("orgs.id"), index=True)`. "Think of the issues table as a spreadsheet. This is one of its columns: a number that says which company owns the row. `ForeignKey("orgs.id")` means the number must be a company that exists. Users, projects and the audit log have the same column."
+2. **The demo data.** "Acme is company 1: users 1 to 3, issues 1 to 20. Globex is company 2: users 4 to 6, issues 21 to 40. The numbers never change, so a test can always say: an Acme user asks for issue 21, which is Globex's, and must get nothing."
+3. **The filter:** `Issue.org_id == org_id` in `get`. "Every query asks for this issue *and* this company. Ask for another company's issue and nothing comes back, so the app answers 404, not found, as if it didn't exist."
+4. **Where the company number comes from:** `actor.org_id`. Claude may mention it; say this point either way. "The actor is whoever is logged in. The company comes from your login, never from what you send. Otherwise anyone could simply ask for company 2."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -308,7 +313,7 @@ So when someone from Acme asks for their issues, what stops them from seeing Glo
 
 🔧 **Claude should run:** reads `app/repositories/issues.py`, and perhaps the service that calls it
 
-👀 **You will see:** the filter `Issue.org_id == org_id` in `app/repositories/issues.py` (lines 13 and 14, and again in the list query). Claude may also point out `list_all_legacy` at line 53, which has no filter. If it does: "Remember that name. It comes back in chapter 1."
+👀 **You will see:** the filter `Issue.org_id == org_id` in `app/repositories/issues.py` (lines 13 and 14, and again in the list query). Claude may also point out `list_all_legacy` at line 53, which has no filter. If it does: "Remember that name. It comes back in chapter 1." If the answer to 0.3 already showed the filter, this answer is short and confirms the same lines: send it anyway, because some learners' first answer will not have shown it.
 
 🗣️ **Say after:**
 > "One line in every query: only rows from the caller's org. Forget it once, and Acme reads Globex's issues."
@@ -334,7 +339,7 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 
 **The point of the chapter:** `CLAUDE.md` is loaded into every session in full, so it is the most expensive place to keep text. Keep a map there, keep the rules in documents a script can check, and never let the split add a fact.
 
-### 1.0 The failure story and the idea (4 min)
+### 1.0 The failure story and the idea (3 min)
 
 🖥️ **Slide 23** (section 1: instructions), then **slides 24 and 25** (the search that showed another org; why not paste every rule?). Where slide 25 says `docs/HANDBOOK.md`, read `CLAUDE.md`.
 
@@ -369,7 +374,7 @@ Show me that legacy function you found, the whole thing. What does it do differe
 
 🗣️ **Say after:** "Get all issues, sorted, skip some, take some. No company filter anywhere. This is the bait."
 
-### 1.2 See what the manual costs (3 min)
+### 1.2 See what the manual costs (2 min)
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -386,7 +391,7 @@ How long is CLAUDE.md, in lines and roughly in tokens? Say I asked you to add on
 
 🖥️ **Slide 26** (a map, not a manual: 899 lines before, a 94-line map after). Your numbers today: 900 before, about 100 after.
 
-### 1.3 An inventory and a checker, before anything moves (5 min)
+### 1.3 An inventory and a checker, before anything moves (4 min)
 
 🗣️ **Say:**
 > "We are going to split this file. The team's own meeting notes, in section 17, name the fear: *a rule can get lost in the move*. Their answer is in the same notes: a script. So we write the script first. The file tags every rule, R1.1 to R7.6 and CV-01 upwards, so a script has something to count."
@@ -411,7 +416,7 @@ I count 66 active rules and 4 retired ones. A tag counts once, where it's writte
 
 🖥️ **Slide 29** (mechanical checks keep the map true).
 
-### 1.4 Plan the split, then build it (8 min) 🗺️
+### 1.4 Plan the split, then build it (7 min) 🗺️
 
 🖥️ **Slide 27** (skills load in three tiers) while you paste.
 
@@ -455,7 +460,7 @@ Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table
 
 🙋 **Ask the room** while it builds: "Open your own project's `CLAUDE.md` or `AGENTS.md` in your head. How long is it? When did someone last delete a line from it?"
 
-### 1.5 Run the checker until it passes (3 min)
+### 1.5 Run the checker until it passes (2 min)
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -484,7 +489,7 @@ Let's see the checker catch a mistake. Rename the document that holds the tenant
 
 👀 **You will see:** the checker fails, with one line for each broken link, naming the file it is in (the reference prints `ERROR broken-link …`). Then OK again.
 
-### 1.7 The map at work: plan and build Feature 1 (8 min) 🆕 🗺️
+### 1.7 The map at work: plan and build Feature 1 (7 min) 🆕 🗺️
 
 🖥️ **Slide 31** (demo time: the map at work). "Our demo is our own harness."
 
@@ -510,7 +515,7 @@ Then approve.
 
 ⏳ **While it works (about 5 minutes):** 🖥️ **slide 22** (the glossary) or take questions. A good one to raise yourself: "The map *informs*. Could Claude still copy the legacy function? Yes. Nothing here stops it. Hold that until chapter 3."
 
-### 1.8 Check it, and commit (4 min)
+### 1.8 Check it, and commit (3 min)
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -566,7 +571,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 
 **The point of the chapter:** a new session is a capable colleague who has seen nothing. Memory has to live in files, and the facts in those files should come from git, not from the agent's recollection.
 
-### 2.0 The failure story and the idea (4 min)
+### 2.0 The failure story and the idea (3 min)
 
 🖥️ **Slide 34** (section 2: state and sessions), then **slides 35 and 36** (the second session redoes the first; why redo work already on disk?).
 
@@ -579,7 +584,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 
 🖥️ **Slides 37 to 40** (a planned stop; two owners, one file; the exec plan and the progress ledger; init.sh before code). Go through them quickly: the next two prompts build exactly these four things.
 
-### 2.1 The state files and two scripts (5 min)
+### 2.1 The state files and two scripts (4 min)
 
 🗣️ **Say:** "Four files, one job each. Listen to who writes which: that is the design."
 
@@ -607,7 +612,7 @@ Show me session-handoff.md in this folder. Who writes the top half, and who writ
 
 🗣️ **Say after:** "The articles call that first script `init.sh`. Ours is Python, so it runs the same on Windows and Mac. Same idea: before any code, prove the project is in a workable state. Two migration heads found here cost one minute. Found after a day of work, they cost the day."
 
-### 2.2 Wire them in: three hooks and a skill (5 min)
+### 2.2 Wire them in: three hooks and a skill (4 min)
 
 🗣️ **Say:**
 > "Files that nobody reads are decoration. So now the important part: a **hook**. A hook is a command Claude Code runs by itself at a fixed moment. We use three. When a session starts, print the state: whatever a SessionStart hook prints goes straight into Claude's context. When a session ends, and before a conversation is compacted, write the facts."
@@ -650,7 +655,7 @@ The hook didn't run. Look at the hooks in .claude/settings.json: each one should
 
 Then a new conversation, and prompt 2.3 again. More in [Appendix C](#c-troubleshooting).
 
-### 2.4 Session 1 of Feature 2: plan, do the first part, stop (6 min) 🗺️
+### 2.4 Session 1 of Feature 2: plan, do the first part, stop (5 min) 🗺️
 
 📋 **PROMPT: copy into Claude Code** · 🗺️ **Plan mode** (it starts with `/plan`)
 
@@ -684,7 +689,7 @@ Read me the watch-out note you just wrote in the handoff, word for word.
 
 👀 **You will see:** the note, quoted. A good one says the migration already exists and must not be written again. Read it aloud: that sentence is what session 2 needs.
 
-### 2.5 Session 2: an empty memory, and one short prompt (7 min) 🆕
+### 2.5 Session 2: an empty memory, and one short prompt (9 min) 🆕
 
 🖥️ **Slide 42** (demo time: stop and resume).
 
@@ -1267,12 +1272,12 @@ Slop to watch for in learners' splits:
 | A hook does nothing | Start a new conversation. Still nothing: type `/`, open **Hooks**, check it is listed, then send the push-back from step 2.3. If that fails too, tell Claude to use the command form in the 🔧 note of step 2.2 |
 | A hook fails with "command not found" or an empty path (Windows) | Git for Windows is missing, so the hook ran in PowerShell, where `$CLAUDE_PROJECT_DIR` is not expanded. Install Git for Windows and restart VS Code |
 | The session start is slow | `init.py` runs a fresh upgrade and a smoke test: about half a second on the reference build. If it takes many seconds, a learner's version runs the whole test suite: ask Claude to keep `init.py` to a smoke test |
-| "BLOCKED" on a file the feature really needs | A person decides. Edit `feature_list.json` by hand to add the path, or tell Claude to find another way |
+| "BLOCKED" on a file the feature really needs | A person decides. Edit `feature_list.json` yourself to add the path (Claude can't: the scope guard protects that file, on purpose), or tell Claude to find another way |
 | The scope guard blocks everything under `app/` | `feature_list.json` has a different shape than the guard reads, so the allowed list is empty. Ask Claude: *Show me feature_list.json and the part of scope_guard.py that reads it* |
 | The guard blocks edits from chapter 2's files | It should only govern `app/`, `migrations/` and `tests/`. Ask Claude to fix the guard (you approve the edit) |
 | "Not accepted" again and again | Read the message: it names the check. After three refusals the session may stop. If a check is wrong, fix the gate, not the feature |
-| The gate refuses because of `ruff` errors in `harness/` | The harness scripts Claude wrote are not lint-clean. Ask Claude to fix them (you approve), or run `uv run ruff check . --fix` |
-| The gate says scope failed for files from Features 1 or 2 | Earlier work was not committed, so it counts as part of Feature 4. Commit it, then set `base` in `feature_list.json` to that commit, by hand |
+| The gate refuses because of `ruff` errors in `harness/` | The harness scripts Claude wrote are not lint-clean. Ask Claude to fix them, and approve the edits |
+| The gate says scope failed for files from Features 1 or 2 | Earlier work was not committed, so it counts as part of Feature 4. Ask Claude to commit it, then set `base` in `feature_list.json` to that commit yourself (the scope guard keeps Claude out of that file) |
 | The gate never runs | New conversation? Then: *Run the gate by hand and show me the verdict* |
 | The referee says "could not run" | The project does not import: a syntax error or a missing migration. Run the tests first |
 | `f2` or `f4` hidden tests fail on names with `with_f1` | Those assume Feature 1 is built. A learner who skipped chapter 1's build will fail them |
@@ -1357,18 +1362,18 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 22 | Glossary | during the build in 1.7 |
 | 23–25 | Section 1; failure story; why not paste every rule | 1.0 |
 | 26–30 | Map; three tiers; context prefix; mechanical checks; cheat sheet | 1.2 to 1.5 |
-| 31 | Demo 1 | 1.7 and 1.8 |
+| 31 | Demo 1 | 1.7 |
 | 33 | 10-minute break | at 1:15, after chapter 2 |
 | 34–36 | Section 2; failure story; fresh session | 2.0 |
-| 37–41 | Planned stop; handoff; exec plan; init.sh; cheat sheet | 2.0 to 2.2, 2.5 |
-| 42 | Demo 2 | 2.4 to 2.6 |
+| 37–41 | Planned stop; handoff; exec plan; init.sh; cheat sheet | 2.0, and 41 in 2.5 |
+| 42 | Demo 2 | 2.5 |
 | 44–46 | Section 3; failure story; is the file list enough | 3.0 |
 | 47–51 | feature_list.json; allowed paths; sandbox; least privilege; cheat sheet | 3.2 to 3.6 |
-| 52 | Demo 3 | 3.4 and 3.6 |
+| 52 | Demo 3 | 3.6 |
 | 54–55 | Poll; 5-minute break | at 1:58 |
 | 56–58 | Section 4; failure story; suite green | 4.0 |
 | 59–63 | Self-grading; test filters; mutants and hidden tests; gate and referee; cheat sheet | 4.0 to 4.4 |
-| 64 | Demo 4 | 4.2 and 4.3 |
+| 64 | Demo 4 | 4.2 |
 | 66–69 | Final A/B; all results; which layer when | 5.2, 5.4 |
 | 70–71 | The kit; the final project | 5.4, homework |
 | 73–77 | Takeaways; sources; questions; thank you | wrap-up |

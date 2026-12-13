@@ -200,7 +200,7 @@ for held-out checks, not against gates
 
 **Try at home**
 
-- Run `uv run python harness/gate.py --report` in the middle of a feature. Which check fails first?
+- In the middle of a feature, ask Claude Code to run the gate by hand and show you its verdict. Which check fails first?
 - Write one mutant of your own for the code Feature 4 added, in the format of [`referee/mutants/f4.jsonl`](referee/mutants/f4.jsonl). Do your tests catch it?
 - Compare this chapter with chapter 3 of [policyBazaar-multiAgent](https://github.com/singhsidhukuldeep/policyBazaar-multiAgent/tree/main/3-checking-ai-code): one reviewer here, a panel of three there, each with one lens. Add a second reviewer that may only use the API, never read the code.
 

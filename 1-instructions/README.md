@@ -196,7 +196,7 @@ Commit this as two commits: first the instructions (the map, the docs, the skill
 
 ## Check yourself
 
-- [ ] `CLAUDE.md` is about 100 lines, and `uv run python harness/check_docs.py` prints `OK`.
+- [ ] `CLAUDE.md` is about 100 lines, and the docs checker prints `OK`.
 - [ ] You can say where the tenant rule lives now, and how Claude finds it.
 - [ ] `GET /issues` exists, the tests pass, and nothing in it comes from the legacy code.
 - [ ] Two commits: the instructions, then the feature.

@@ -109,7 +109,7 @@ finished solution and the referee's hidden tests, which Claude should not see.
 | a hook you just made does nothing | start a new conversation; if it still does nothing, type `/hooks` and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |
 | Claude does not see a new skill | type `/reload-skills` |
-| the scope guard blocks something you want | you decide: edit `feature_list.json` by hand, or tell Claude no |
+| the scope guard blocks something you want | you decide: edit `feature_list.json` yourself (Claude can't: the guard protects it), or tell Claude no |
 | the gate keeps refusing | read its message: it names the check that failed. After three refusals it lets the session stop |
 
 ### If a step goes wrong

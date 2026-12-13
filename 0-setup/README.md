@@ -89,7 +89,8 @@ Where does this app keep track of which company each issue belongs to? Show me t
 ```
 
 You should see the `org_id` column of the `Issue` table in `app/db/models.py`, and Acme as org 1
-and Globex as org 2 in `app/seed.py`.
+and Globex as org 2 in `app/seed.py`. Claude may also show the queries that filter on that column:
+that is the next question.
 
 **0.4**
 

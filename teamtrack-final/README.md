@@ -27,18 +27,20 @@ All six hooks are in [`.claude/settings.json`](.claude/settings.json):
 
 ## Run it
 
-All commands run from this folder.
+Ask Claude Code, in a VS Code window open on this folder. It runs the command for you. This
+folder's hooks are live, so keep to one conversation here: when a conversation ends, a hook
+rewrites `progress.md` and `session-handoff.md`.
 
-| What | Command | Expected |
+| Ask Claude Code | It runs | You should see |
 |---|---|---|
-| Install | `uv sync` | |
-| Tests | `uv run pytest` | `206 passed` |
-| The docs still hold | `uv run python harness/check_docs.py` | `OK: 24 files, 28 links, 66 rules in one place each, 2 skills` |
-| The project can be worked on | `uv run python harness/init.py` | `init: OK: one migration head (0002_comments); …` |
-| The gate's verdict | `uv run python harness/gate.py --report` | nothing to check: F4 already passes |
-| Layering, migrations, lint | `uv run lint-imports`, `uv run alembic heads`, `uv run ruff check .` | 2 contracts kept; one head; clean |
-| The referee | `uv run python ../4-verification/referee/referee.py F4` | `67 hidden tests: 67 passed, 0 failed` |
-| Planted bugs | `uv run python ../4-verification/referee/mutants.py F4` | `6 of 6 planted bugs caught` |
+| *Install everything.* | `uv sync` | |
+| *Run the tests.* | `uv run pytest` | `206 passed` |
+| *Run the docs checker.* | `uv run python harness/check_docs.py` | `OK: 24 files, 28 links, 66 rules in one place each, 2 skills` |
+| *Run init.* | `uv run python harness/init.py` | `init: OK: one migration head (0002_comments); …` |
+| *Run the gate by hand and show me the verdict.* | `uv run python harness/gate.py --report` | nothing to check: F4 already passes |
+| *Check the layering, the migrations and the lint.* | `uv run lint-imports`, `uv run alembic heads`, `uv run ruff check .` | 2 contracts kept; one head; clean |
+| *Run the referee for Feature 4: referee.py in ../4-verification/referee, with F4.* | `uv run python ../4-verification/referee/referee.py F4` | `67 hidden tests: 67 passed, 0 failed` |
+| *Run the planted bugs for Feature 4: mutants.py in the same folder.* | `uv run python ../4-verification/referee/mutants.py F4` | `6 of 6 planted bugs caught` |
 
 ## What changed from the starter
 
