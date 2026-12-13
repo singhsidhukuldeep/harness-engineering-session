@@ -33,5 +33,9 @@ Thumbs.db
 # Claude Code personal settings (each learner's own)
 .claude/settings.local.json
 
-# A/B runs: two full project copies per run, with their own .venv (keep results/, not runs/)
+# A/B: runs/ holds two full project copies per run, with their own .venv.
+# results/ holds one small file per run; ignoring it keeps your results on your machine
+# whichever branch you switch to.
 5-measure-it/runs/
+5-measure-it/results/*
+!5-measure-it/results/.gitkeep

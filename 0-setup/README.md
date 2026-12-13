@@ -60,6 +60,22 @@ before a commit, and denies reading `.env`. You will extend that file in chapter
 
 ---
 
+## At the start of the session: a branch for the day
+
+The session opens with 0.1 again, then this prompt. Everything you build goes on a branch of its
+own, named with the date, so `main` stays exactly as you cloned it.
+
+**0.2**
+
+```text
+Before we change anything, make a new branch for today's session, named with today's date, and switch to it.
+```
+
+Claude asks before it runs the command: allow it. You should see Claude on a new branch whose name
+is the date, like `2026-12-15`.
+
+---
+
 ## If something goes wrong
 
 | Symptom | Fix |

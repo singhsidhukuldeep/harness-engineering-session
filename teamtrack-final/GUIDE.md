@@ -139,7 +139,7 @@ The measured version of this course (the `old-content` branch) ran every layer a
 
 ### Two days before
 
-- Push the branch, clone it into an empty folder, and follow [`0-setup/mac.md`](../0-setup/mac.md) or [`windows.md`](../0-setup/windows.md) exactly as a learner would.
+- Push `main`: learners clone it, so anything you have not pushed does not exist for them. Then read [`0-setup/mac.md`](../0-setup/mac.md) and [`windows.md`](../0-setup/windows.md) once, as a learner would.
 - Send learners the link to the root `README.md`, and ask them to finish the *Setup* section and reply with `144 passed`.
 - Ask one Windows learner to do the setup early and tell you what happened. The hooks were built to run on Windows through Git Bash, and were tested on macOS only.
 - Tell learners they need Claude Code on a paid Claude plan or an API key, and nothing else. **Slide 4 ("Two keys for today") does not apply to this version:** there is no model API key to hand out and no LangSmith key. Change or skip that slide.
@@ -148,9 +148,9 @@ The measured version of this course (the `old-content` branch) ran every layer a
 
 Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: it is where you learn what Claude does with each prompt on your machine, and how long it takes.
 
-**Do it in a fresh clone,** not in the folder where you edit the course: the dry run makes commits, and the reset afterwards throws away everything that is not pushed.
+**Do it on a branch of its own,** in your usual copy of this repository. Prompt 0.2, the class's second prompt, makes a branch named with today's date, so every commit of your dry run lands there and `main` stays exactly as you pushed it. That branch stays on your machine: don't push it.
 
-1. **Check both folders.** In VS Code on `teamtrack`, paste prompt 0.1 (in the [Opening](#o5-setup-check-your-first-prompt-2-min)). You should see `144 passed`. Then open a second window on `teamtrack-final` and paste:
+1. **Start the way the class starts, then check the finished folder.** In VS Code on `teamtrack`, paste prompts 0.1 and 0.2 (both in step [O.5](#o5-setup-check-and-a-branch-for-the-day-2-min)). You should see `144 passed`, then Claude on a new branch whose name is today's date. Then open a second window on `teamtrack-final` and paste:
 
    📋 **PROMPT: copy into Claude Code**
 
@@ -168,19 +168,23 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 5. **Run the A/B once** (step 5.1) from a terminal: `uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final`. Note the minutes and the cost. **Keep the file it writes in `5-measure-it/results/`:** that is your fallback if the live run in class is late or fails.
 6. **Read once, end to end:** `teamtrack-final/CLAUDE.md`, `teamtrack-final/harness/scope_guard.py` and `teamtrack-final/harness/gate.py`. Each is short, and you narrate from them.
 
-### Reset your starter after the dry run
+### After the dry run: back to main
 
-Your dry run leaves commits in your clone. To teach from a clean start, go back to the branch as it was pushed:
+Your dry run's commits stay on their own branch. Go back to `main`, so class day starts from the course as you pushed it; in class, prompt 0.2 makes that day's branch.
+
+**Do this from the outer folder, not from `teamtrack`.** On the dry-run branch, the hooks you built run scripts in `teamtrack/harness/` on every command and every stop. `main` has no `harness/` folder, so a conversation in `teamtrack` that switches branch loses those scripts halfway: a missing script exits with code 2, which Claude Code reads as a refusal, and the stop hook then keeps Claude from finishing. The outer folder has no hooks. Close the `teamtrack` window, open the repository folder itself (*File → Open Folder*), and paste:
 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Reset this whole repository for the session. Show me what's changed and which commits are not on origin, then put the branch back to exactly what origin has and delete new untracked files. Keep the folder 5-measure-it/results.
+I've finished my dry run. Commit anything that's still uncommitted on this branch, then go back to main and show me the branches and what's in the teamtrack folder now.
 ```
 
-🔧 **Claude should run:** `git status` · `git log origin/main..HEAD --oneline` · `git reset --hard origin/main` · `git clean -fd -e 5-measure-it/results` (it asks before the reset: say yes)
+🔧 **Claude should run:** `git status` · `git add` and `git commit`, if anything is left · `git switch main` · `git branch` · `ls teamtrack` (in this folder no project settings apply, so it asks before each command: allow)
 
-Then run prompt 0.1 again: `144 passed`, and `git status` clean.
+👀 **You will see:** your dry-run branch in the list, `main` checked out, and no `harness` folder in `teamtrack`. Your A/B result file is still in `5-measure-it/results/`: git ignores that folder, so it stays whichever branch you are on.
+
+Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 passed`.
 
 ### One hour before
 
@@ -231,7 +235,7 @@ Then run prompt 0.1 again: `144 passed`, and `git status` clean.
 
 👉 **Do:** in VS Code, open `CLAUDE.md` (`Cmd+P` or `Ctrl+P`, type `CLAUDE.md`) and scroll from top to bottom, quickly. Don't read it. "This is where the team keeps its rules. Nine hundred lines. Hold that thought."
 
-### O.5 Setup check: your first prompt (2 min)
+### O.5 Setup check and a branch for the day (2 min)
 
 🗣️ **Say:** "In VS Code, open the folder `teamtrack`, not the outer folder: the outer folder also holds the finished solution and the referee's hidden tests. From now on, everything is a prompt. Paste this into Claude Code."
 
@@ -247,6 +251,20 @@ Hey, can you check this codebase is ready? Install everything, run the tests, an
 
 🗣️ **Say after:**
 > "A hundred and forty-four tests in a few seconds, no network, no API key. The layering check is house rule 6, and one migration head is house rule 7. Claude ran all of that without asking you, because the project's settings allow those commands. That settings file is part of the harness too, and you will add to it three times today."
+
+🗣️ **Say:** "One more before we build anything: a branch of your own for today."
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Before we change anything, make a new branch for today's session, named with today's date, and switch to it.
+```
+
+🔧 **Claude should run:** `git switch -c` with the date, for example `git switch -c 2026-12-15` (it asks first: allow)
+
+👀 **You will see:** Claude on a new branch whose name is today's date.
+
+🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as you cloned it."
 
 Anyone still installing pairs with a neighbour for chapter 1.
 
@@ -1197,7 +1215,7 @@ Learners follow [`0-setup/windows.md`](../0-setup/windows.md). What you should k
 - The settings repeat every `Bash(...)` permission as `PowerShell(...)`, and the command guard matches both tools.
 - All scripts read and write UTF-8 and use `pathlib`, and `.gitattributes` keeps line endings the same on every system.
 - **The sandbox (step 3.5) does not exist on Windows itself.** Windows learners watch your screen for that step. With WSL2 it works.
-- Tell Windows learners to keep the clone in a short path outside OneDrive, such as `C:\code\`.
+- Tell Windows learners to keep the clone in a folder OneDrive does not sync.
 - **None of this was run on Windows.** Before the session, ask one Windows learner to do the setup, then chapter 2 up to step 2.3, and tell you whether the new session knew the project's state. If it did, hooks work on their machine.
 
 ### G. Mapping to your slides

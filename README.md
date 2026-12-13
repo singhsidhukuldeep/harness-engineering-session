@@ -51,7 +51,7 @@ You need:
   shell commands and its hooks through Git Bash.
 - **uv**, which installs Python 3.12 and every library into the project folder.
 
-Then:
+Then, in a terminal, in the folder where you keep your projects:
 
 ```shell
 git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git
@@ -84,6 +84,9 @@ finished solution and the referee's hidden tests, which Claude should not see.
   memory.
 - **Skills and subagents** you create appear by themselves within a few seconds. If a skill does
   not, type `/reload-skills`.
+- **Your work goes on a branch of its own.** The session's second prompt
+  ([0.2](0-setup/README.md#at-the-start-of-the-session-a-branch-for-the-day)) makes one, named with
+  the date. `main` stays exactly as you cloned it.
 - **Commit at the end of every chapter.** Later chapters compare your work against the last commit.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
 

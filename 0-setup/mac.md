@@ -47,9 +47,9 @@ uv --version
 
 ## 5. Get the course
 
+In Terminal, go to the folder where you keep your projects, then:
+
 ```shell
-mkdir -p ~/code
-cd ~/code
 git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git
 cd harness-engineering-session/teamtrack
 uv sync
@@ -60,7 +60,7 @@ uv run pytest
 
 ## 6. Open the project and run the check
 
-In VS Code: *File → Open Folder* → `~/code/harness-engineering-session/teamtrack`. Then do
+In VS Code: *File → Open Folder* → the `teamtrack` folder inside `harness-engineering-session`. Then do
 [the check in the chapter 0 README](README.md#the-check-the-same-on-windows-and-mac).
 
 ---

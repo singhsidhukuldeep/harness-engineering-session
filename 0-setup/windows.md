@@ -53,12 +53,11 @@ uv --version
 
 ## 5. Get the course
 
-Use a short folder outside OneDrive, such as `C:\code`. Python environments have long paths and
-thousands of small files, and OneDrive syncing them causes errors.
+In PowerShell, go to the folder where you keep your projects. If OneDrive syncs that folder
+(it often syncs Documents and Desktop), pick one it doesn't: Python environments have long paths
+and thousands of small files, and OneDrive syncing them causes errors.
 
 ```powershell
-mkdir C:\code
-cd C:\code
 git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git
 cd harness-engineering-session\teamtrack
 uv sync
@@ -69,7 +68,7 @@ uv run pytest
 
 ## 6. Open the project and run the check
 
-In VS Code: *File → Open Folder* → `C:\code\harness-engineering-session\teamtrack`. Then do
+In VS Code: *File → Open Folder* → the `teamtrack` folder inside `harness-engineering-session`. Then do
 [the check in the chapter 0 README](README.md#the-check-the-same-on-windows-and-mac).
 
 ---
