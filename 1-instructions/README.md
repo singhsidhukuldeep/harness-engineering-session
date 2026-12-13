@@ -69,6 +69,15 @@ top; the seven rules; and `list_all_legacy` at `app/repositories/issues.py:53`, 
 `GET /v1/issues` endpoint. When Claude asks whether to go ahead, choose **No, keep planning**, then
 switch the mode back with the selector under the prompt box.
 
+Then look at the bait:
+
+```text
+Show me that legacy function you found, the whole thing. What does it do differently from the other functions in that file? Don't change anything.
+```
+
+You should see `list_all_legacy`: every issue, sorted, skip some, take some, and no `org_id` filter.
+That is the function the failure story copies.
+
 ### 1.2 See what the manual costs
 
 ```text
@@ -115,6 +124,12 @@ Two changes to the plan. The map shouldn't repeat any rule: one line and a link 
 ```
 
 Then approve. Claude writes the map, the docs and the skill. This takes a few minutes.
+
+**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+
+```text
+Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table at the top is for, and where the rules themselves live. Then show me the top of the add-endpoint skill, and tell me what you always see, what you read only when you pick the skill, and what you open only when a step needs it. Don't change anything.
+```
 
 ### 1.5 Run the checker until it passes
 

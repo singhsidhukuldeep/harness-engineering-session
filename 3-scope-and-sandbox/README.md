@@ -86,6 +86,12 @@ I don't want the file list to be something a ticket asks for. I want code to che
 Notice what is *not* on the allowed list: `app/services/errors.py`, `app/api/errors.py`,
 `app/api/middleware.py`, `migrations/`. The feature needs none of them.
 
+**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+
+```text
+Show me the part of harness/scope_guard.py that decides whether an edit is allowed, and tell me in three sentences what it checks. Don't change anything.
+```
+
 ### 3.3 (recommended) Commands too
 
 ```text

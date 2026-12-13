@@ -79,6 +79,12 @@ You should see one line from `init.py` that says OK and names the one migration 
 `0001_initial`, and a machine summary that lists
 your two commits from chapter 1.
 
+**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+
+```text
+Show me session-handoff.md in this folder. Who writes the top half, and who writes the bottom half? Don't change anything.
+```
+
 ### 2.2 Wire them into Claude Code: three hooks and a skill
 
 ```text
@@ -121,7 +127,13 @@ approve. When Claude has written the plan file, the model, the migration and the
 ```
 
 You should see the plan's first steps ticked, `progress.md` updated, three notes in the handoff,
-a fresh machine summary, and a commit that Claude asks you to approve.
+a fresh machine summary, and a commit that Claude asks you to approve. Then read the note that matters most:
+
+```text
+Read me the watch-out note you just wrote in the handoff, word for word.
+```
+
+A good one says the migration already exists and must not be written again.
 
 ### 2.5 Session 2: an empty memory, and one short prompt 🆕
 
@@ -135,6 +147,12 @@ That is the whole prompt. You should see Claude start from the handoff and the p
 open `docs/exec-plans/active/F2.md`, and carry on with the endpoints, the board and the tests. It
 does **not** write a migration: the handoff says one exists. This is the longest build of the
 session: give it several minutes.
+
+**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+
+```text
+Show me the finished plan for Feature 2, in docs/exec-plans/done: just its headings, and the part that says where to restart from. Don't change anything.
+```
 
 ### 2.6 Check it
 

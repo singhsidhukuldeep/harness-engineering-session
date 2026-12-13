@@ -1,7 +1,7 @@
 # Chapter 0 · Setup
 
 > **Goal:** VS Code, Claude Code, Git and uv installed; the course cloned; the tests green.
-> **Time:** about 15 minutes, **before the session**. The session opens with prompts 0.1 and 0.2
+> **Time:** about 15 minutes, **before the session**. The session opens with prompts 0.1 to 0.4
 > on this page, then goes on to chapter 1.
 
 Follow the page for your computer, then come back here for the check:
@@ -74,6 +74,31 @@ Before we change anything, make a new branch for today's session, named with tod
 
 Claude asks before it runs the command: allow it. You should see Claude on a new branch whose name
 is the date, like `2026-12-15`. VS Code shows the branch name at the bottom left.
+
+---
+
+## Then: whose data is whose
+
+TeamTrack keeps two companies' data, Acme's and Globex's, in one database. Two questions show how
+it keeps them apart.
+
+**0.3**
+
+```text
+Where does this app keep track of which company each issue belongs to? Show me the lines that do it, and the lines that set up Acme and Globex in the demo data. Don't change anything.
+```
+
+You should see the `org_id` column of the `Issue` table in `app/db/models.py`, and Acme as org 1
+and Globex as org 2 in `app/seed.py`.
+
+**0.4**
+
+```text
+So when someone from Acme asks for their issues, what stops them from seeing Globex's? Show me the exact lines. Don't change anything.
+```
+
+You should see the filter `Issue.org_id == org_id` in `app/repositories/issues.py`: every query
+keeps only the caller's org. Forget it once, and Acme reads Globex's issues.
 
 ---
 

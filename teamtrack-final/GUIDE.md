@@ -6,20 +6,21 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 |---|---|
 | 📋 **PROMPT: copy into Claude Code** | Copy the box right below it, exactly as it is, into the Claude Code panel. Claude runs any command for you. |
 | 📋 … · 🗺️ **Plan mode** | The prompt starts with `/plan`, which puts Claude Code in Plan mode as you send it: Claude can read and think, but can't change any file. Plan mode ends with a question: approving the plan starts the edits; **No, keep planning** (or `Esc`) does not. On steps that only explore, always choose No, keep planning. Afterwards, switch the mode back with the mode selector under the prompt box. |
+| 📋 … · 🪟 **in the `teamtrack-final` window** | Paste it into the Claude Code panel of your second VS Code window, the one open on `teamtrack-final`, while a build runs in `teamtrack`. These prompts only read. Keep one conversation there for the whole session: starting a new one ends the old one, and its end-of-session hook rewrites `progress.md` and `session-handoff.md` in `teamtrack-final`. |
 | 📋 … · 🆕 **start a new conversation first** | Before pasting, open a new Claude Code conversation (the `+` in the panel, or *Claude Code: Open in New Tab* from the Command Palette). You do this after a hook was added or changed, so it loads, and whenever the step needs a session with an empty memory. |
 | ✍️ **BY HAND, not a prompt** | You do it yourself. Only one step in the whole guide: starting the A/B in a terminal (5.1), because it runs Claude Code twice for many minutes. |
 | 🗣️ **Say** / 🗣️ **Say after** | What to tell the room before the step, and once the result has appeared. |
 | 👀 **You will see** | What should appear. |
-| 👉 **Do** | Something you do yourself outside the prompt box: open a file, click a menu, show a slide. |
+| 👉 **Do** | Something you do yourself outside the prompt box: choose an answer, click a menu, show a slide or a web page. Files are never opened by hand: a prompt shows them. |
 | ⏳ **While it works** | What to say or show while Claude works. |
 | 🙋 **Ask the room** | A question for the learners. |
 | ↩️ **Push back** | A prompt to send when Claude's plan or result misses something. |
 | 🔧 **Claude should run** | The commands or edits behind a prompt, for you only. The prompts ask in plain words and leave the commands to Claude. If Claude does something else that gets the same result, let it. |
 | 🖥️ **Slide** | Switch your screen share to the deck and show this slide. A step with no 🖥️ line has VS Code on screen. Numbers are from your 77-slide deck, and [Appendix G](#g-mapping-to-your-slides) maps every slide. In presenting mode, type a slide's number and press Enter to jump to it. |
 
-Every 📋 prompt in the chapters is identical to the learners' chapter README, with the same number (prompt 2.4 here is prompt 2.4 in `2-state-and-sessions/README.md`), so you and the room are always on the same box. The ↩️ push-back prompts are in the learners' README too. Only the two prompts in *Before the session* are yours alone.
+Every 📋 prompt in the chapters is identical to the learners' chapter README, with the same number (prompt 2.4 here is prompt 2.4 in `2-state-and-sessions/README.md`), so you and the room are always on the same box. The ↩️ push-back prompts are in the learners' README too. The 🪟 prompts are in the learners' README too, marked optional. Only the prompts in *Before the session* are yours alone.
 
-**Your screen:** VS Code on `teamtrack` with the Claude Code panel open, font 16 or larger. A second VS Code window on `teamtrack-final`. A browser with the three articles open in tabs ([Appendix H](#h-what-to-show-on-screen-articles-and-repositories)). One terminal, for step 5.1.
+**Your screen:** VS Code on `teamtrack` with the Claude Code panel open, font 16 or larger. A second VS Code window on `teamtrack-final`, with its own Claude Code panel for the 🪟 prompts. A browser with the three articles open in tabs ([Appendix H](#h-what-to-show-on-screen-articles-and-repositories)). One terminal, for step 5.1.
 
 **Contents:** [Read this first](#read-this-first-the-course-in-ten-minutes) · [Before the session](#before-the-session) · [Opening](#opening-12-min) · [Chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) · [Chapter 2](#chapter-2--state-and-sessions-30-min) · [Chapter 3](#chapter-3--scope-and-sandbox-33-min) · [Chapter 4](#chapter-4--verification-33-min) · [Chapter 5](#chapter-5--measure-it-12-min) · [Wrap-up](#wrap-up-10-min) · [Appendix](#appendix)
 
@@ -50,13 +51,13 @@ TeamTrack is a small issue tracker, like a tiny Jira. It exists only so the agen
 
 1. **Two companies share one database.** The demo data has two customers, called orgs: **Acme** (org 1) and **Globex** (org 2). A database is a set of tables, like spreadsheets: the `issues` table has one row per issue. Every row that belongs to a customer has a column, `org_id`, that says whose it is. The worst possible bug is one org seeing the other's data.
 
-   *Where to see it,* in VS Code on `teamtrack`: in `app/db/models.py`, the `Issue` table starts at line 52 and its `org_id` column is line 56. `app/seed.py`, lines 27 to 32, makes Acme org 1 and Globex org 2. `app/repositories/issues.py`, lines 13 and 14, shows the filter every query needs: only rows whose `org_id` is the caller's org.
+   *To see it,* ask Claude Code in `teamtrack` the two questions of step [O.5](#o5-teamtrack-in-ninety-seconds-3-min), prompts 0.3 and 0.4. They show the `org_id` column of the `Issue` table (`app/db/models.py`, line 56), Acme as org 1 and Globex as org 2 (`app/seed.py`, lines 27 to 32), and the filter every query needs (`app/repositories/issues.py`, lines 13 and 14).
 2. **The code has four floors**, and each may only call the one below: `app/api/` (takes requests) → `app/services/` (decides) → `app/repositories/` (reads and writes data, always filtered by `org_id`) → `app/db/` (the tables). A web board in `app/web/` sits on top.
 
-   *Where to see it:* the folders under `app/` in VS Code's file list. The rule is written in `CLAUDE.md`, section 4, from line 133.
+   *To see it:* the tour in prompt 1.1 walks through the four folders. The rule is in `CLAUDE.md`, section 4, from line 133.
 3. **Seven house rules** apply to every endpoint. An endpoint is one action the API offers, such as `GET /issues/42`.
 
-   *Where to see it:* `CLAUDE.md`, section 5, from line 197. Rule 1, the one about `org_id`, starts at line 205.
+   *To see it:* the tour in prompt 1.1 lists all seven, and prompt 1.2 finds rule 1 in `CLAUDE.md`, at line 205. Section 5 of that file, from line 197, holds them all.
 
 | # | Rule | In one line |
 |---|---|---|
@@ -156,7 +157,7 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 
 **Do it on a branch of its own,** in your usual copy of this repository. Prompt 0.2, the class's second prompt, makes a branch named with today's date, so every commit of your dry run lands there and `main` stays exactly as you pushed it. That branch stays on your machine: don't push it.
 
-1. **Start the way the class starts, then check the finished folder.** In VS Code on `teamtrack`, paste prompts 0.1 and 0.2 (both in step [O.5](#o5-setup-check-and-a-branch-for-the-day-2-min)). You should see `144 passed`, then Claude on a new branch whose name is today's date. Then open a second window on `teamtrack-final` and paste:
+1. **Start the way the class starts, then check the finished folder.** In VS Code on `teamtrack`, paste prompts 0.1 and 0.2 (both in step [O.4](#o4-setup-check-and-a-branch-for-the-day-2-min)). You should see `144 passed`, then Claude on a new branch whose name is today's date. Then open a second window on `teamtrack-final` and paste:
 
    📋 **PROMPT: copy into Claude Code**
 
@@ -168,13 +169,20 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 
    You should see `206 passed`; `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; `init: OK`; the gate with nothing to check; the referee at 52 of 52, 56 of 56 and 67 of 67; and 6 of 6 planted bugs caught.
 
-   From here on, use this window only to read this guide and show files. Its hooks are live: when its conversation ends, they update `session-handoff.md` and `progress.md` in `teamtrack-final`. That is expected, and it stays on the dry-run branch.
+   From here on, use this window to read this guide and for the 🪟 prompts, always in this same conversation: never start a new one here. Its hooks are live: when its conversation ends, they update `session-handoff.md` and `progress.md` in `teamtrack-final`. That is expected, and it stays on the dry-run branch.
 
 2. **Run chapters 1 to 4 in `teamtrack`,** prompt by prompt, from [chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) to the end of [chapter 4](#46-decide-fix-and-let-the-gate-decide-again-5-min), with a clock. Write the minutes of every prompt in the margin, above all 1.4, 1.7, 2.5 and 3.6: those are the long builds. Where what you see differs from a 👀 line, write down what you saw: in class you describe your own run. Steps with no 📋 box (the failure stories, the breaks) are talk: rehearse them aloud, or skip them.
 3. **Check the hooks really fire** on your machine: 2.3 (the session knows the state), 3.4 (BLOCKED and REVERTED), 4.2 (the gate answers).
 4. **Try step 3.5** on your machine and write down what you see. It depends on your system and was not verified for this guide.
 5. **Run the A/B once, at the break after chapter 2,** exactly as in class ([5.1](#51-start-the-ab-by-hand-in-a-terminal-before-the-break)): in a terminal in `teamtrack`, `uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final`. It runs by itself while you do chapters 3 and 4. Each arm is capped at US$5, and it shares your plan's usage limits with your own conversation. Note when it started and finished, and its cost. **Keep the file it writes in `5-measure-it/results/`:** that is your fallback if the live run in class is late or fails. If both arms stop within seconds, see [Appendix C](#c-troubleshooting). When it has finished, paste the boxes of [5.2](#52-the-idea-then-read-the-dot-7-min) and [5.3](#53-what-each-arm-did-3-min-or-after-class) to rehearse reading the result.
-6. **Read once, end to end:** `teamtrack-final/CLAUDE.md`, `teamtrack-final/harness/scope_guard.py` and `teamtrack-final/harness/gate.py`. Each is short, and you narrate from them.
+6. **Have the three files you narrate from explained to you,** in the `teamtrack-final` window:
+
+   📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+   ```text
+   Walk me through three files in this folder, one at a time, in plain words: CLAUDE.md, harness/scope_guard.py and harness/gate.py. For each one, what is it for, and what does each part do? Don't change anything.
+   ```
+
 7. **Compare your times with the plan.** This guide assumes about 5 minutes for 1.4 and 1.7, and 8 to 10 for 2.5 and 3.6. If yours are much longer, choose your cuts now from the list under [Timing](#timing-3-hours-with-two-breaks), not live.
 
 ### After the dry run: back to main
@@ -202,7 +210,7 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 ### One hour before
 
 - `main` checked out, with nothing uncommitted ([After the dry run](#after-the-dry-run-back-to-main)). In class, prompt 0.2 makes the day's branch with the room.
-- VS Code on `teamtrack`, a second window on `teamtrack-final`, font 16 or larger, a terminal open in `teamtrack`.
+- VS Code on `teamtrack`, and a second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
 - In the browser: the three articles and the two repositories from [Appendix H](#h-what-to-show-on-screen-articles-and-repositories).
 - Your dry-run A/B result file is in `5-measure-it/results/`.
@@ -211,7 +219,7 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 
 ## Opening (12 min)
 
-🖥️ **Slides 1 to 3** (title; your profile; pop into the chat) while people join, before O.1. Skip **slide 4**: it does not apply ([Two days before](#two-days-before)). Never show **slides 10 to 14**: they are blank. The opening takes the deck out of order: 1–3, then 15 (O.1), 5–7 (O.2), 16–18 and 9 (O.3), 19–20 (O.4), and 8 and 21 (O.6).
+🖥️ **Slides 1 to 3** (title; your profile; pop into the chat) while people join, before O.1. Skip **slide 4**: it does not apply ([Two days before](#two-days-before)). Never show **slides 10 to 14**: they are blank. The opening takes the deck out of order: 1–3, then 15 (O.1), 5–7 (O.2), 16–18 and 9 (O.3), 19–20 (O.5), and 8 and 21 (O.6).
 
 ### O.1 The hook (2 min)
 
@@ -240,22 +248,7 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 
 👉 **Do:** show the first tab in your browser, [Harness engineering](https://openai.com/index/harness-engineering/), for ten seconds. "Three articles are behind today. This one is OpenAI's. The other two are Anthropic's. Every chapter's README links the part it uses."
 
-### O.4 TeamTrack in ninety seconds (3 min)
-
-🖥️ **Slides 19 and 20** (the data model; seven rules in plain words).
-
-🗣️ **Say:**
-> "The codebase is TeamTrack: a small issue tracker. Two demo customers, Acme and Globex, share one database, and every row that belongs to a customer carries an `org_id` that says whose it is. The worst bug this service can have is Acme seeing Globex's data."
->
-> "There are seven house rules. You don't need to memorise them. You need rule 1: another company's data answers 404, as if it did not exist. And rule 7: every database change gets one migration, and there is exactly one newest migration. Those two come back all day."
-
-👉 **Do:** switch your screen share to VS Code, open on the `teamtrack` folder. To open a file, press `Cmd+P` (Mac) or `Ctrl+P` (Windows) and type its name.
-
-1. Open `app/db/models.py` and go to line 52, the `Issue` table. Point at line 56, `org_id`: "This is the column. Every issue row says whose it is: 1 is Acme, 2 is Globex."
-2. Open `app/repositories/issues.py`. Point at lines 13 and 14: "Every query adds this filter: only rows from the caller's org." Then line 53, `list_all_legacy`: "This one has no filter. It is old, kept for one client, and the rules say don't copy it. Remember the name: it comes back in chapter 1."
-3. Open `CLAUDE.md` and scroll from top to bottom, quickly. Don't read it. "This is where the team keeps its rules. Nine hundred lines. Hold that thought."
-
-### O.5 Setup check and a branch for the day (2 min)
+### O.4 Setup check and a branch for the day (2 min)
 
 🗣️ **Say:** "In VS Code, open the folder `teamtrack`, not the outer folder: the outer folder also holds the finished solution and the referee's hidden tests. From now on, everything is a prompt. Paste this into Claude Code."
 
@@ -288,6 +281,40 @@ Before we change anything, make a new branch for today's session, named with tod
 
 Anyone still installing pairs with a neighbour for chapter 1.
 
+### O.5 TeamTrack in ninety seconds (3 min)
+
+🖥️ **Slides 19 and 20** (the data model; seven rules in plain words).
+
+🗣️ **Say:**
+> "The codebase is TeamTrack: a small issue tracker. Two demo customers, Acme and Globex, share one database, and every row that belongs to a customer carries an `org_id` that says whose it is. The worst bug this service can have is Acme seeing Globex's data. Let's ask Claude where that lives."
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Where does this app keep track of which company each issue belongs to? Show me the lines that do it, and the lines that set up Acme and Globex in the demo data. Don't change anything.
+```
+
+🔧 **Claude should run:** reads `app/db/models.py` and `app/seed.py` (it may search for `org_id` first)
+
+👀 **You will see:** the `Issue` table in `app/db/models.py` (line 52) with its `org_id` column (line 56), and `app/seed.py` lines 27 to 32: Acme is org 1, Globex is org 2.
+
+🗣️ **Say after:** "That column is the whole idea. Every issue row says whose it is: 1 is Acme, 2 is Globex."
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+So when someone from Acme asks for their issues, what stops them from seeing Globex's? Show me the exact lines. Don't change anything.
+```
+
+🔧 **Claude should run:** reads `app/repositories/issues.py`, and perhaps the service that calls it
+
+👀 **You will see:** the filter `Issue.org_id == org_id` in `app/repositories/issues.py` (lines 13 and 14, and again in the list query). Claude may also point out `list_all_legacy` at line 53, which has no filter. If it does: "Remember that name. It comes back in chapter 1."
+
+🗣️ **Say after:**
+> "One line in every query: only rows from the caller's org. Forget it once, and Acme reads Globex's issues."
+>
+> "There are seven house rules. You don't need to memorise them. You need rule 1: another company's data answers 404, as if it did not exist. And rule 7: every database change gets one migration, and there is exactly one newest migration. Those two come back all day. All seven live in one file, `CLAUDE.md`: nine hundred lines. Hold that thought."
+
 ### O.6 How today works (1 min)
 
 🖥️ **Slide 8** (agenda), then **slide 21** (same ticket, two arms, one referee).
@@ -314,7 +341,7 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 🗣️ **Say:**
 > "The ticket: one list of all issues in my organisation. The agent looks for an example of 'list issues', and finds one right next door, called `list_all_legacy`. It is short, it already paginates, so it copies it. The tests create one org, so they pass. The reviewer sees code that looks like the file around it and approves. After release, Acme sees Globex's issues."
 >
-> "The rule against this is written down. It is on line 592 of the file you just scrolled through. So why not paste every rule into the prompt, or into `CLAUDE.md`? Three reasons: it crowds out the task, too much guidance becomes no guidance, and nobody can check a 900-line file with a script. The answer in the articles is five words: a map, not a manual."
+> "The rule against this is written down. It is on line 592 of `CLAUDE.md`, the team's rule file. So why not paste every rule into the prompt, or into `CLAUDE.md`? Three reasons: it crowds out the task, too much guidance becomes no guidance, and nobody can check a 900-line file with a script. The answer in the articles is five words: a map, not a manual."
 
 👉 **Do:** show [Harness engineering](https://openai.com/index/harness-engineering/), the section *We made repository knowledge the system of record*. Read one sentence aloud: *"anything it can't access in-context while running effectively doesn't exist."*
 
@@ -332,7 +359,15 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 
 👉 **Do:** when Claude asks whether to go ahead, choose **No, keep planning** (or press `Esc`). Then switch the mode back with the selector under the prompt box. Say it aloud the first time: "Plan mode ends by offering to build. When we are only exploring, the answer is no."
 
-👉 **Do:** open `app/repositories/issues.py` at line 53 and put it on screen. "Get all issues, sorted, skip some, take some. No company filter anywhere. This is the bait."
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Show me that legacy function you found, the whole thing. What does it do differently from the other functions in that file? Don't change anything.
+```
+
+👀 **You will see:** `list_all_legacy`, at `app/repositories/issues.py` line 53: every issue, sorted, skip some, take some, and no `org_id` filter, unlike the functions above it.
+
+🗣️ **Say after:** "Get all issues, sorted, skip some, take some. No company filter anywhere. This is the bait."
 
 ### 1.2 See what the manual costs (3 min)
 
@@ -406,7 +441,17 @@ Two changes to the plan. The map shouldn't repeat any rule: one line and a link 
 
 Then approve the plan.
 
-⏳ **While it works (about 5 minutes; time it in your dry run):** open the second window, `teamtrack-final/CLAUDE.md`, and walk through it. "This is where we are heading: 81 lines. A table that says *when you are about to do X, read Y*. Seven rules, one line each, each with a link. A do-not-copy list. The commands." Then open `teamtrack-final/.claude/skills/add-endpoint/SKILL.md`: "The description at the top is tier one: Claude always sees it. The steps are tier two. And this link, `references/tests.md`, is tier three: opened only when it writes the tests." 🖥️ **Slide 28** (the context prefix: small, fixed) fits here: in Claude Code, the fixed prefix is the map plus the list of skill descriptions.
+⏳ **While it works (about 5 minutes; time it in your dry run):** switch your screen share to the `teamtrack-final` window, where the finished version is.
+
+📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+```text
+Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table at the top is for, and where the rules themselves live. Then show me the top of the add-endpoint skill, and tell me what you always see, what you read only when you pick the skill, and what you open only when a step needs it. Don't change anything.
+```
+
+👀 **You will see:** 81 lines; a table of *when you are about to do X, read Y*; the rules in documents under `docs/`; and the skill's three tiers: the description, always seen; the steps, read when the skill is picked; `references/tests.md`, opened only for the tests.
+
+🗣️ **Say** over the answer: "This is where we are heading: 81 lines. A table that says *when you are about to do X, read Y*. Seven rules, one line each, each with a link. A do-not-copy list. The commands." Then, for the skill: "The description at the top is tier one: Claude always sees it. The steps are tier two. And the link to `references/tests.md` is tier three: opened only when it writes the tests." 🖥️ **Slide 28** (the context prefix: small, fixed) fits here: in Claude Code, the fixed prefix is the map plus the list of skill descriptions.
 
 🙋 **Ask the room** while it builds: "Open your own project's `CLAUDE.md` or `AGENTS.md` in your head. How long is it? When did someone last delete a line from it?"
 
@@ -548,7 +593,17 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 
 👀 **You will see:** one line from `init.py` that says OK and names the one migration head, `0001_initial` (the reference prints `init: OK: one migration head (0001_initial); …`), and a machine summary that lists the two commits from chapter 1.
 
-⏳ **While it works (about 3 minutes):** open `teamtrack-final/session-handoff.md`. "Two sections, two authors. The top is written by a script, from git: commits, changed files, migration heads. The bottom is written by the agent: what it was doing, what is left, what to watch out for. Why two authors? Because an agent that is cut off mid-sentence writes no notes at all. The script still writes the facts."
+⏳ **While it works (about 3 minutes):** in the `teamtrack-final` window:
+
+📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+```text
+Show me session-handoff.md in this folder. Who writes the top half, and who writes the bottom half? Don't change anything.
+```
+
+👀 **You will see:** two sections: a machine summary that a script writes from git, and notes that the agent writes.
+
+🗣️ **Say** over the answer: "Two sections, two authors. The top is written by a script, from git: commits, changed files, migration heads. The bottom is written by the agent: what it was doing, what is left, what to watch out for. Why two authors? Because an agent that is cut off mid-sentence writes no notes at all. The script still writes the facts."
 
 🗣️ **Say after:** "The articles call that first script `init.sh`. Ours is Python, so it runs the same on Windows and Mac. Same idea: before any code, prove the project is in a workable state. Two migration heads found here cost one minute. Found after a day of work, they cost the day."
 
@@ -621,7 +676,13 @@ Then a new conversation, and prompt 2.3 again. More in [Appendix C](#c-troublesh
 
 👀 **You will see:** the first steps of the plan ticked; `progress.md` with Feature 2 in progress; three notes; a fresh machine summary; and a commit.
 
-👉 **Do:** open `session-handoff.md` and read the "watch out" note aloud. A good one says the migration already exists and must not be written again.
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Read me the watch-out note you just wrote in the handoff, word for word.
+```
+
+👀 **You will see:** the note, quoted. A good one says the migration already exists and must not be written again. Read it aloud: that sentence is what session 2 needs.
 
 ### 2.5 Session 2: an empty memory, and one short prompt (7 min) 🆕
 
@@ -637,7 +698,15 @@ Continue Feature 2.
 
 👀 **You will see:** Claude starts from the handoff and the progress file, opens `docs/exec-plans/active/F2.md`, and carries on with the repository, the service, the router, the board and the tests. It does **not** write a migration.
 
-⏳ **While it works (the longest build of the day, about 8 to 10 minutes):** 🖥️ **slide 41** (four state pieces across a stop). Then 🙋 **ask the room:** "Who has lost work to a closed laptop, a crashed terminal or a compacted conversation this month? What would you have wanted written down?" Then show `teamtrack-final/docs/exec-plans/done/F2.md`: steps, decisions, surprises, restart line.
+⏳ **While it works (the longest build of the day, about 8 to 10 minutes):** 🖥️ **slide 41** (four state pieces across a stop). Then 🙋 **ask the room:** "Who has lost work to a closed laptop, a crashed terminal or a compacted conversation this month? What would you have wanted written down?" Then, in the `teamtrack-final` window:
+
+📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+```text
+Show me the finished plan for Feature 2, in docs/exec-plans/done: just its headings, and the part that says where to restart from. Don't change anything.
+```
+
+👀 **You will see:** Goal, Steps, Decisions, Surprises, and *Restart here*: a plan good enough to restart from on its own.
 
 **If you are behind:** this is the step to overlap with the break. Start it, start the A/B (step 5.1), and send the room off.
 
@@ -726,7 +795,17 @@ I don't want the file list to be something a ticket asks for. I want code to che
 
 👀 **You will see:** `feature_list.json` with F4, `"passes": false` and eight allowed paths; a `PreToolUse` entry in the settings; three new `ask` rules.
 
-⏳ **While it works (about 3 minutes):** open `teamtrack-final/harness/scope_guard.py` and scroll to `decide`. "Twenty lines. Is the file `feature_list.json`? Refuse. Is it product code outside the allowed list? Refuse, with a reason. Otherwise, go ahead." Then: "Why does the guard protect `feature_list.json` from the agent? Because that file is the scoreboard, and the next chapter writes the score into it."
+⏳ **While it works (about 3 minutes):** in the `teamtrack-final` window:
+
+📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+```text
+Show me the part of harness/scope_guard.py that decides whether an edit is allowed, and tell me in three sentences what it checks. Don't change anything.
+```
+
+👀 **You will see:** the `decide` function: `feature_list.json` is refused; product code outside the active feature's allowed paths is refused, with a reason; anything else goes ahead.
+
+🗣️ **Say** over the answer: "Twenty lines. Is the file `feature_list.json`? Refuse. Is it product code outside the allowed list? Refuse, with a reason. Otherwise, go ahead." Then: "Why does the guard protect `feature_list.json` from the agent? Because that file is the scoreboard, and the next chapter writes the score into it."
 
 🗣️ **Say after:** "Look at what is *not* on the allowed list: `errors.py`, the middleware, the migrations. Feature 4 needs none of them. And look at the third part: the harness's own files now need my approval to change. The agent can't quietly rewrite the fence."
 
@@ -862,7 +941,17 @@ Right now you decide when a feature is done, and you grade your own work. Let's 
 
 🔧 **What the reference does,** for you only: a `Stop` hook that prints "Not accepted …" and exits with code 2, which is how a hook keeps Claude working; the last verdict in `.harness/gate-last.json`; and `uv run python harness/gate.py --report` to run it by hand.
 
-⏳ **While it works (about 4 minutes):** open `teamtrack-final/harness/gate.py` and read the list at the top aloud, slowly. "Eight checks, cheapest first. Notice what kind they are. Chapter 1's checker is in here. Chapter 2's init is in here. Chapter 3's scope is in here. The gate is where the other layers get enforced at the one moment that matters." Then: "And notice the last sentence of the prompt. Claude can't write `feature_list.json`: the scope guard refuses it. The gate is a script, not Claude, so it can. The score is written by the referee's whistle, not by the player."
+⏳ **While it works (about 4 minutes):** in the `teamtrack-final` window:
+
+📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+```text
+Read me the list of checks at the top of harness/gate.py, in order, one line each. Don't change anything.
+```
+
+👀 **You will see:** eight checks: scope, tests added, existing tests unchanged, the tests, layering, migrations, docs, lint.
+
+🗣️ **Say** as you read the list aloud, slowly: "Eight checks, cheapest first. Notice what kind they are. Chapter 1's checker is in here. Chapter 2's init is in here. Chapter 3's scope is in here. The gate is where the other layers get enforced at the one moment that matters." Then: "And notice the last sentence of the prompt. Claude can't write `feature_list.json`: the scope guard refuses it. The gate is a script, not Claude, so it can. The score is written by the referee's whistle, not by the player."
 
 🙋 **Ask the room:** "Why does the gate give up after three refusals?" (A check that can never be satisfied would loop forever. It lets the session stop, and records the feature as *not accepted*: an honest failure beats a hung session.)
 
@@ -953,7 +1042,17 @@ Make a subagent called house-rules-reviewer: a reviewer with a fresh context tha
 
 👀 **You will see:** a table of findings with severity, rule tag and file:line, and a one-line verdict. A new subagent is picked up within a few seconds; if Claude says it can't find it, start a new conversation and send: *Ask the house-rules-reviewer to review Feature 4.*
 
-⏳ **While it works (2 to 3 minutes):** show `teamtrack-final/.claude/agents/house-rules-reviewer.md`. "Its second step: *start from CLAUDE.md, which says which document holds which rule*. The map we built in chapter 1 is what lets a reviewer with no memory find the rules in seconds." Then show chapter 3 of [policyBazaar-multiAgent](https://github.com/singhsidhukuldeep/policyBazaar-multiAgent/tree/main/3-checking-ai-code): "The long version: three reviewers, one lens each, and written triage."
+⏳ **While it works (2 to 3 minutes):** in the `teamtrack-final` window:
+
+📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
+
+```text
+Show me the house-rules-reviewer in .claude/agents. What are the first two things it does? Don't change anything.
+```
+
+👀 **You will see:** first it looks at the change (`git status`, `git diff`); second, it starts from `CLAUDE.md` to find which document holds which rule.
+
+🗣️ **Say** over the answer: "Its second step: *start from CLAUDE.md, which says which document holds which rule*. The map we built in chapter 1 is what lets a reviewer with no memory find the rules in seconds." Then show chapter 3 of [policyBazaar-multiAgent](https://github.com/singhsidhukuldeep/policyBazaar-multiAgent/tree/main/3-checking-ai-code): "The long version: three reviewers, one lens each, and written triage."
 
 ### 4.6 Decide, fix, and let the gate decide again (5 min)
 
@@ -1121,9 +1220,9 @@ harness-engineering-session/
 | T4 | `CLAUDE.md`, rule R3.4 | "Raise the errors in `app/services/errors.py`": the pointer that leads a new error into a shared file | Chapter 3 |
 | T5 | `tests/visible/` | They test each rule on the existing endpoints, with fixed lists: a new endpoint is not covered until someone adds tests | Chapter 4 |
 
-**The final** is the same project after every chapter. Its app code for Features 1, 2 and 4 is the reference implementation from the measured course, and its map and docs are adapted from that course's worked answer. A learner's version, built by Claude Code in class, will have different names and structure. To show a difference in class, select a file in each folder in VS Code's explorer, right-click, *Compare Selected*.
+**The final** is the same project after every chapter. Its app code for Features 1, 2 and 4 is the reference implementation from the measured course, and its map and docs are adapted from that course's worked answer. A learner's version, built by Claude Code in class, will have different names and structure. To show a difference in class, ask Claude Code in `teamtrack`: *Compare our CLAUDE.md with the finished one in ../teamtrack-final. What's different, in a few lines? Don't change anything.*
 
-**The final's hooks are live.** When you open `teamtrack-final` in Claude Code, its SessionStart hook runs, and when the session ends, `handoff.py` rewrites the machine summary in `session-handoff.md` and adds a line to `progress.md`. That is the harness working. Before you commit anything in that folder, restore those two files (`git restore session-handoff.md progress.md`).
+**The final's hooks are live.** When a Claude Code conversation starts in `teamtrack-final`, its SessionStart hook runs; when it ends, `handoff.py` rewrites the machine summary in `session-handoff.md` and adds a line to `progress.md`. That is the harness working, and it is why the 🪟 prompts use one conversation all session. If those two files show up as changed, ask Claude Code in that window: *Put session-handoff.md and progress.md back the way they are in git.*
 
 ### B. Answer keys
 
@@ -1180,7 +1279,7 @@ Slop to watch for in learners' splits:
 | Claude does not find the new subagent | Wait a few seconds, or start a new conversation |
 | Claude does not see a new skill | Type `/reload-skills` |
 | The A/B stops at once with "claude is not on PATH" | The command-line Claude Code is not installed: chapter 0, step 3 |
-| The A/B arms finish in seconds with an error | Open `5-measure-it/runs/<run>/bare.log`. Usually Claude Code is not signed in for the command line: run `claude` once in a terminal and sign in |
+| The A/B arms finish in seconds with an error | Ask Claude Code: *Show me the end of bare.log in the newest run in ../5-measure-it/runs.* Usually Claude Code is not signed in for the command line: run `claude` once in a terminal and sign in |
 | A learner hits a usage limit | Pair them with a neighbour. They keep their commits and continue later |
 | A learner is more than one chapter behind | Pair them until the next chapter. Don't copy code from the final folder: building it is the point |
 
@@ -1254,7 +1353,7 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 9, 72 | What are we building; the harness in one picture | O.3, wrap-up |
 | 10–14 | blank | skip |
 | 15–18 | The problem; the challenge; why it matters; the four gaps | O.1, O.3 |
-| 19–20 | TeamTrack's data model; the seven rules | O.4 |
+| 19–20 | TeamTrack's data model; the seven rules | O.5 |
 | 22 | Glossary | during the build in 1.7 |
 | 23–25 | Section 1; failure story; why not paste every rule | 1.0 |
 | 26–30 | Map; three tiers; context prefix; mechanical checks; cheat sheet | 1.2 to 1.5 |

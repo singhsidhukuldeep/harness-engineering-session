@@ -50,8 +50,8 @@ All commands run from this folder.
 | Features | none | F1 search, F2 comments (one migration), F4 version checks |
 | Hooks | none | six |
 
-To see any difference, select a file in each folder in VS Code's explorer, right-click, and choose
-*Compare Selected*.
+To see any difference, ask Claude Code in `teamtrack`, for example: *Compare our CLAUDE.md with
+the finished one in ../teamtrack-final. What's different, in a few lines? Don't change anything.*
 
 ## About this build
 

@@ -22,7 +22,7 @@ without it.
 
 | Folder | What you do there |
 |---|---|
-| [`0-setup/`](0-setup/README.md) | **Before the session.** Install the tools and check them: [Windows](0-setup/windows.md), [Mac](0-setup/mac.md). The session opens here too, with the check and a branch for the day |
+| [`0-setup/`](0-setup/README.md) | **Before the session.** Install the tools and check them: [Windows](0-setup/windows.md), [Mac](0-setup/mac.md). The session opens here too: the check, a branch for the day, and a first look at TeamTrack |
 | [`1-instructions/`](1-instructions/README.md) | Turn a 900-line `CLAUDE.md` into a map, docs and a skill, with a script that keeps them honest. Build Feature 1 |
 | [`2-state-and-sessions/`](2-state-and-sessions/README.md) | Progress, an exec plan, a handoff, and hooks that load them. Build Feature 2 across two sessions |
 | [`3-scope-and-sandbox/`](3-scope-and-sandbox/README.md) | One feature at a time, allowed paths checked on every tool call, the sandbox. Build Feature 4 inside its scope |
@@ -87,6 +87,9 @@ finished solution and the referee's hidden tests, which Claude should not see.
 - **Your work goes on a branch of its own.** The session's second prompt
   ([0.2](0-setup/README.md#at-the-start-of-the-session-a-branch-for-the-day)) makes one, named with
   the date. `main` stays exactly as you cloned it.
+- 🪟 marks an optional prompt for a **second VS Code window**, open on `teamtrack-final`, while your
+  own build runs: it shows you the finished version of what you are building. These prompts only
+  read. Keep one conversation in that window all session.
 - **Commit at the end of every chapter.** Later chapters compare your work against the last commit.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
 

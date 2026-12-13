@@ -86,6 +86,12 @@ Right now you decide when a feature is done, and you grade your own work. Let's 
 Claude Code asks before it edits `harness/` and the settings: that is the `ask` rule from chapter 3.
 Read each change, then allow it.
 
+**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+
+```text
+Read me the list of checks at the top of harness/gate.py, in order, one line each. Don't change anything.
+```
+
 ### 4.2 Claim "done", and let the gate answer 🆕
 
 Start a **new conversation**, so the Stop hook loads.
@@ -136,6 +142,12 @@ Make a subagent called house-rules-reviewer: a reviewer with a fresh context tha
 
 The reviewer has not seen your conversation, the plan, or Claude's confidence. It starts from the
 map you wrote in chapter 1, which is what a map is for.
+
+**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+
+```text
+Show me the house-rules-reviewer in .claude/agents. What are the first two things it does? Don't change anything.
+```
 
 ### 4.6 Decide, fix, and let the gate decide again
 
