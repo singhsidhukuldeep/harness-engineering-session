@@ -157,7 +157,7 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 
 **Do it on a branch of its own,** in your usual copy of this repository. Prompt 0.2, the class's second prompt, makes a branch named with today's date, so every commit of your dry run lands there and `main` stays exactly as you pushed it. That branch stays on your machine: don't push it.
 
-1. **Start the way the class starts, then check the finished folder.** In VS Code on `teamtrack`, paste prompts 0.1 and 0.2 (both in step [O.4](#o4-setup-check-and-a-branch-for-the-day-2-min)). You should see `144 passed`, then Claude on a new branch whose name is today's date. Then open a second window on `teamtrack-final` and paste:
+1. **Start the way the class starts, then check the finished folder.** In VS Code on `teamtrack`, paste prompts 0.1 and 0.2 (step [O.4](#o4-setup-check-and-a-branch-for-the-day-2-min)), then 0.3 and 0.4 (step [O.5](#o5-teamtrack-in-ninety-seconds-3-min)). You should see `144 passed`; Claude on a new branch whose name is today's date; the `org_id` column and the demo orgs; and the filter that keeps each org's rows apart. Then open a second window on `teamtrack-final` and paste:
 
    📋 **PROMPT: copy into Claude Code**
 
