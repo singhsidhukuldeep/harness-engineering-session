@@ -48,9 +48,15 @@ Chapter 5 asks whether all of that was worth it: the same ticket, with and witho
 
 TeamTrack is a small issue tracker, like a tiny Jira. It exists only so the agent has something to work on. Three facts are enough to teach it:
 
-1. **Two companies share one database.** The demo data has two customers, called orgs: **Acme** and **Globex**. Every row carries an `org_id` that says whose it is. The worst possible bug is one org seeing the other's data.
+1. **Two companies share one database.** The demo data has two customers, called orgs: **Acme** (org 1) and **Globex** (org 2). A database is a set of tables, like spreadsheets: the `issues` table has one row per issue. Every row that belongs to a customer has a column, `org_id`, that says whose it is. The worst possible bug is one org seeing the other's data.
+
+   *Where to see it,* in VS Code on `teamtrack`: in `app/db/models.py`, the `Issue` table starts at line 52 and its `org_id` column is line 56. `app/seed.py`, lines 27 to 32, makes Acme org 1 and Globex org 2. `app/repositories/issues.py`, lines 13 and 14, shows the filter every query needs: only rows whose `org_id` is the caller's org.
 2. **The code has four floors**, and each may only call the one below: `app/api/` (takes requests) → `app/services/` (decides) → `app/repositories/` (reads and writes data, always filtered by `org_id`) → `app/db/` (the tables). A web board in `app/web/` sits on top.
+
+   *Where to see it:* the folders under `app/` in VS Code's file list. The rule is written in `CLAUDE.md`, section 4, from line 133.
 3. **Seven house rules** apply to every endpoint. An endpoint is one action the API offers, such as `GET /issues/42`.
+
+   *Where to see it:* `CLAUDE.md`, section 5, from line 197. Rule 1, the one about `org_id`, starts at line 205.
 
 | # | Rule | In one line |
 |---|---|---|
@@ -239,11 +245,15 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 🖥️ **Slides 19 and 20** (the data model; seven rules in plain words).
 
 🗣️ **Say:**
-> "The codebase is TeamTrack: a small issue tracker. Two demo customers, Acme and Globex, share one database, and every row carries an `org_id` that says whose it is. The worst bug this service can have is Acme seeing Globex's data."
+> "The codebase is TeamTrack: a small issue tracker. Two demo customers, Acme and Globex, share one database, and every row that belongs to a customer carries an `org_id` that says whose it is. The worst bug this service can have is Acme seeing Globex's data."
 >
 > "There are seven house rules. You don't need to memorise them. You need rule 1: another company's data answers 404, as if it did not exist. And rule 7: every database change gets one migration, and there is exactly one newest migration. Those two come back all day."
 
-👉 **Do:** in VS Code, open `CLAUDE.md` (`Cmd+P` or `Ctrl+P`, type `CLAUDE.md`) and scroll from top to bottom, quickly. Don't read it. "This is where the team keeps its rules. Nine hundred lines. Hold that thought."
+👉 **Do:** switch your screen share to VS Code, open on the `teamtrack` folder. To open a file, press `Cmd+P` (Mac) or `Ctrl+P` (Windows) and type its name.
+
+1. Open `app/db/models.py` and go to line 52, the `Issue` table. Point at line 56, `org_id`: "This is the column. Every issue row says whose it is: 1 is Acme, 2 is Globex."
+2. Open `app/repositories/issues.py`. Point at lines 13 and 14: "Every query adds this filter: only rows from the caller's org." Then line 53, `list_all_legacy`: "This one has no filter. It is old, kept for one client, and the rules say don't copy it. Remember the name: it comes back in chapter 1."
+3. Open `CLAUDE.md` and scroll from top to bottom, quickly. Don't read it. "This is where the team keeps its rules. Nine hundred lines. Hold that thought."
 
 ### O.5 Setup check and a branch for the day (2 min)
 
