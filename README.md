@@ -22,7 +22,7 @@ without it.
 
 | Folder | What you do there |
 |---|---|
-| [`0-setup/`](0-setup/README.md) | **Before the session.** Install the tools and check them: [Windows](0-setup/windows.md), [Mac](0-setup/mac.md) |
+| [`0-setup/`](0-setup/README.md) | **Before the session.** Install the tools and check them: [Windows](0-setup/windows.md), [Mac](0-setup/mac.md). The session opens here too, with the check and a branch for the day |
 | [`1-instructions/`](1-instructions/README.md) | Turn a 900-line `CLAUDE.md` into a map, docs and a skill, with a script that keeps them honest. Build Feature 1 |
 | [`2-state-and-sessions/`](2-state-and-sessions/README.md) | Progress, an exec plan, a handoff, and hooks that load them. Build Feature 2 across two sessions |
 | [`3-scope-and-sandbox/`](3-scope-and-sandbox/README.md) | One feature at a time, allowed paths checked on every tool call, the sandbox. Build Feature 4 inside its scope |
@@ -102,6 +102,7 @@ finished solution and the referee's hidden tests, which Claude should not see.
 |---|---|
 | `uv` is not found | open a new terminal, and restart VS Code, after installing it |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack` |
+| prompt 0.2: Claude says today's branch already exists | you made it earlier today: stay on it |
 | a hook you just made does nothing | start a new conversation; if it still does nothing, type `/hooks` and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |
 | Claude does not see a new skill | type `/reload-skills` |

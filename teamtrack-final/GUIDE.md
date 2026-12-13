@@ -15,7 +15,7 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 | 🙋 **Ask the room** | A question for the learners. |
 | ↩️ **Push back** | A prompt to send when Claude's plan or result misses something. |
 | 🔧 **Claude should run** | The commands or edits behind a prompt, for you only. The prompts ask in plain words and leave the commands to Claude. If Claude does something else that gets the same result, let it. |
-| 🖥️ **Slide** | The slide of your deck that goes with the step. |
+| 🖥️ **Slide** | Switch your screen share to the deck and show this slide. A step with no 🖥️ line has VS Code on screen. Numbers are from your 77-slide deck, and [Appendix G](#g-mapping-to-your-slides) maps every slide. In presenting mode, type a slide's number and press Enter to jump to it. |
 
 Every 📋 prompt in the chapters is identical to the learners' chapter README, with the same number (prompt 2.4 here is prompt 2.4 in `2-state-and-sessions/README.md`), so you and the room are always on the same box. The ↩️ push-back prompts are in the learners' README too. Only the two prompts in *Before the session* are yours alone.
 
@@ -162,32 +162,40 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 
    You should see `206 passed`; `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; `init: OK`; the gate with nothing to check; the referee at 52 of 52, 56 of 56 and 67 of 67; and 6 of 6 planted bugs caught.
 
-2. **Run chapters 1 to 4 in `teamtrack`,** prompt by prompt, with a clock. Write down the minutes for 1.4, 1.7, 2.5 and 3.6: those are the long builds.
+   From here on, use this window only to read this guide and show files. Its hooks are live: when its conversation ends, they update `session-handoff.md` and `progress.md` in `teamtrack-final`. That is expected, and it stays on the dry-run branch.
+
+2. **Run chapters 1 to 4 in `teamtrack`,** prompt by prompt, from [chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) to the end of [chapter 4](#46-decide-fix-and-let-the-gate-decide-again-5-min), with a clock. Write the minutes of every prompt in the margin, above all 1.4, 1.7, 2.5 and 3.6: those are the long builds. Where what you see differs from a 👀 line, write down what you saw: in class you describe your own run. Steps with no 📋 box (the failure stories, the breaks) are talk: rehearse them aloud, or skip them.
 3. **Check the hooks really fire** on your machine: 2.3 (the session knows the state), 3.4 (BLOCKED and REVERTED), 4.2 (the gate answers).
 4. **Try step 3.5** on your machine and write down what you see. It depends on your system and was not verified for this guide.
-5. **Run the A/B once** (step 5.1) from a terminal: `uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final`. Note the minutes and the cost. **Keep the file it writes in `5-measure-it/results/`:** that is your fallback if the live run in class is late or fails.
+5. **Run the A/B once, at the break after chapter 2,** exactly as in class ([5.1](#51-start-the-ab-by-hand-in-a-terminal-before-the-break)): in a terminal in `teamtrack`, `uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final`. It runs by itself while you do chapters 3 and 4. Each arm is capped at US$5, and it shares your plan's usage limits with your own conversation. Note when it started and finished, and its cost. **Keep the file it writes in `5-measure-it/results/`:** that is your fallback if the live run in class is late or fails. If both arms stop within seconds, see [Appendix C](#c-troubleshooting). When it has finished, paste the boxes of [5.2](#52-the-idea-then-read-the-dot-7-min) and [5.3](#53-what-each-arm-did-3-min-or-after-class) to rehearse reading the result.
 6. **Read once, end to end:** `teamtrack-final/CLAUDE.md`, `teamtrack-final/harness/scope_guard.py` and `teamtrack-final/harness/gate.py`. Each is short, and you narrate from them.
+7. **Compare your times with the plan.** This guide assumes about 5 minutes for 1.4 and 1.7, and 8 to 10 for 2.5 and 3.6. If yours are much longer, choose your cuts now from the list under [Timing](#timing-3-hours-with-two-breaks), not live.
 
 ### After the dry run: back to main
 
 Your dry run's commits stay on their own branch. Go back to `main`, so class day starts from the course as you pushed it; in class, prompt 0.2 makes that day's branch.
 
-**Do this from the outer folder, not from `teamtrack`.** On the dry-run branch, the hooks you built run scripts in `teamtrack/harness/` on every command and every stop. `main` has no `harness/` folder, so a conversation in `teamtrack` that switches branch loses those scripts halfway: a missing script exits with code 2, which Claude Code reads as a refusal, and the stop hook then keeps Claude from finishing. The outer folder has no hooks. Close the `teamtrack` window, open the repository folder itself (*File → Open Folder*), and paste:
+**Do this from the outer folder, not from `teamtrack`.** On the dry-run branch, the hooks you built run scripts in `teamtrack/harness/` on every command and every stop. `main` has no `harness/` folder, so a conversation in `teamtrack` that switches branch loses those scripts halfway: a missing script exits with code 2, which Claude Code reads as a refusal, and the stop hook then keeps Claude from finishing. The outer folder has no hooks.
+
+**Close both VS Code windows,** `teamtrack` and `teamtrack-final`: a conversation left open in `teamtrack-final` would write its end-of-session notes after you are back on `main`. Then open the repository folder itself (*File → Open Folder*), and paste:
 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-I've finished my dry run. Commit anything that's still uncommitted on this branch, then go back to main and show me the branches and what's in the teamtrack folder now.
+I've finished my dry run. Commit anything that's still uncommitted on this branch and put dry-run in front of its name. Then go back to main, and inside teamtrack only, delete what the dry run left that git doesn't track: the .harness folder, any database files, and .claude/settings.local.json. Then show me the branches and everything in the teamtrack folder, hidden files too.
 ```
 
-🔧 **Claude should run:** `git status` · `git add` and `git commit`, if anything is left · `git switch main` · `git branch` · `ls teamtrack` (in this folder no project settings apply, so it asks before each command: allow)
+🔧 **Claude should run:** `git status` · `git add` and `git commit`, if anything is left · `git branch -m dry-run-<the date>` · `git switch main` · `rm -rf teamtrack/.harness teamtrack/*.db teamtrack/.claude/settings.local.json` · `git branch` · `ls -a teamtrack` (in this folder no project settings apply, so it asks before each command: allow)
 
-👀 **You will see:** your dry-run branch in the list, `main` checked out, and no `harness` folder in `teamtrack`. Your A/B result file is still in `5-measure-it/results/`: git ignores that folder, so it stays whichever branch you are on.
+**Why the deletes:** git ignores those three, so switching branch leaves them in place, and each would make your screen differ from the room's in class. `.harness` holds your dry-run gate's verdicts. A database file from the dry run is at its schema, not `main`'s, and could trip `init.py` in step 2.1. `settings.local.json` holds every "don't ask again" you chose, which would hide the permission questions the learners see. Your `.venv` stays, and so does everything outside `teamtrack`: your A/B result and your `.env`.
+
+👀 **You will see:** your branch, now named `dry-run-` and the date, in the list; `main` checked out; and in `teamtrack`, no `harness`, `.harness` or database file, and only `settings.json` in `.claude`. With the new name, the class's branch can never collide with it, even if your dry run and the class fall on the same date. Your A/B result file is still in `5-measure-it/results/`: git ignores that folder, so it stays whichever branch you are on.
 
 Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 passed`.
 
 ### One hour before
 
+- `main` checked out, with nothing uncommitted ([After the dry run](#after-the-dry-run-back-to-main)). In class, prompt 0.2 makes the day's branch with the room.
 - VS Code on `teamtrack`, a second window on `teamtrack-final`, font 16 or larger, a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
 - In the browser: the three articles and the two repositories from [Appendix H](#h-what-to-show-on-screen-articles-and-repositories).
@@ -196,6 +204,8 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 ---
 
 ## Opening (12 min)
+
+🖥️ **Slides 1 to 3** (title; your profile; pop into the chat) while people join, before O.1. Skip **slide 4**: it does not apply ([Two days before](#two-days-before)). Never show **slides 10 to 14**: they are blank. The opening takes the deck out of order: 1–3, then 15 (O.1), 5–7 (O.2), 16–18 and 9 (O.3), 19–20 (O.4), and 8 and 21 (O.6).
 
 ### O.1 The hook (2 min)
 
@@ -208,7 +218,7 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 
 ### O.2 What you already know: the loop (2 min)
 
-🖥️ **Slides 6 and 7** (the anatomy of an agentic loop).
+🖥️ **Slide 5** (where today fits), then **slides 6 and 7** (the anatomy of an agentic loop). Slide 5's "after today" column names the measured course's kit; here the homework is prompt 5.4.
 
 🗣️ **Say:**
 > "An agent is a loop. Send the history to the model, run the tool it asks for, send back the result, repeat. It ends when the model stops calling tools or says it is done. Two things to notice. The model sees only what travels along these arrows: if a rule is not in the conversation, it does not exist for the model. And 'done' is the model's own claim. Nobody has checked it."
@@ -217,7 +227,7 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 
 ### O.3 Four failures, four layers (2 min)
 
-🖥️ **Slides 16 and 18** (the challenge; the 4 critical gaps). Skip 10 to 14: they are blank.
+🖥️ **Slides 16, 17 and 18** (the challenge; why this matters; the 4 critical gaps), then **slide 9** (what are we building: four layers around one model). Slide 17's times and costs are the measured course's, from its own agent and model: say so.
 
 🗣️ **Say:**
 > "Each failure has a cause, and each cause gets one layer. It broke a written rule because the rule was not in front of it: that is *instructions*. It redid finished work because a new session has no memory: *state*. It edited the wrong file because nothing checks the file list: *scope*. It said done when it wasn't because it grades its own work: *verification*."
@@ -262,7 +272,7 @@ Before we change anything, make a new branch for today's session, named with tod
 
 🔧 **Claude should run:** `git switch -c` with the date, for example `git switch -c 2026-12-15` (it asks first: allow)
 
-👀 **You will see:** Claude on a new branch whose name is today's date.
+👀 **You will see:** Claude on a new branch whose name is today's date. VS Code shows the branch name at the bottom left.
 
 🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as you cloned it."
 
@@ -289,7 +299,7 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 
 ### 1.0 The failure story and the idea (4 min)
 
-🖥️ **Slides 24 and 25** (the search that showed another org; why not paste every rule?).
+🖥️ **Slide 23** (section 1: instructions), then **slides 24 and 25** (the search that showed another org; why not paste every rule?). Where slide 25 says `docs/HANDBOOK.md`, read `CLAUDE.md`.
 
 🗣️ **Say:**
 > "The ticket: one list of all issues in my organisation. The agent looks for an example of 'list issues', and finds one right next door, called `list_all_legacy`. It is short, it already paginates, so it copies it. The tests create one org, so they pass. The reviewer sees code that looks like the file around it and approves. After release, Acme sees Globex's issues."
@@ -503,7 +513,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 
 ### 2.0 The failure story and the idea (4 min)
 
-🖥️ **Slides 35 and 36** (the second session redoes the first; why redo work already on disk?).
+🖥️ **Slide 34** (section 2: state and sessions), then **slides 35 and 36** (the second session redoes the first; why redo work already on disk?).
 
 🗣️ **Say:**
 > "Feature 2: comments on issues. It needs a new database table, so a migration. Session 1 writes the migration and stops at its limit, with half an endpoint and no note. Session 2 starts with an empty context. It sees no comments feature, so it writes the migration again, from the old starting point. Now the chain of migrations has two ends, and no deploy can run until a person untangles it. That is house rule 7."
@@ -666,7 +676,7 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 
 ### 3.0 The failure story and the idea (4 min)
 
-🖥️ **Slides 45 and 46** (a tidy diff in a shared file; is the ticket's file list enough?).
+🖥️ **Slide 44** (section 3: scope and sandbox), then **slides 45 and 46** (a tidy diff in a shared file; is the ticket's file list enough?).
 
 🗣️ **Say:**
 > "Feature 4: version checks, so two people editing the same issue can't silently overwrite each other. It needs a new error, number 412. The team's rules say errors live in one file, `app/services/errors.py`. So the agent adds it there. Small diff, green tests, approved. But every endpoint in the service imports that file. A month later an older endpoint answers with the wrong status, and nobody connects it to this change."
@@ -812,7 +822,7 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 
 ### 4.0 The failure story and the idea (4 min)
 
-🖥️ **Slides 57 and 58** (done, but two edits still collide; suite green, are version checks done?).
+🖥️ **Slide 56** (section 4: verification), then **slides 57 and 58** (done, but two edits still collide; suite green, are version checks done?).
 
 🗣️ **Say:**
 > "Same ticket, Feature 4. The agent adds the version check to three endpoints, writes a happy-path test, runs the suite: all green. It reports: done, the full suite passes. After release, two editors still overwrite each other."
@@ -823,7 +833,7 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 
 👉 **Do:** show [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps), and read one line aloud: *"agents reliably skew positive when grading their own work."* "Anthropic's answer in this article is to separate the builder from the evaluator. We build four evaluators, small ones."
 
-🖥️ **Slide 63** (four checks the agent does not own), early, as the map of the chapter. One difference from the slide: its second check is *test filters*; ours is a *fresh reviewer*. The filters are in the measured course ([Appendix G](#g-mapping-to-your-slides)).
+🖥️ **Slide 59** (self-grading and visible tests), with one line: "every agent passes the tests it wrote; tests it never saw still find failures." Skip **slide 60** (test-phase filters): not built in this version. Then **slide 63** (four checks the agent does not own), early, as the map of the chapter. One difference from the slide: its second check is *test filters*; ours is a *fresh reviewer*. The filters are in the measured course ([Appendix G](#g-mapping-to-your-slides)).
 
 ### 4.1 Build the gate (7 min)
 
@@ -904,6 +914,8 @@ Now the referee, which neither you nor the gate can see into. Run it for Feature
 > "This is the result the measured course got, and it is the most important number of the day. With all four layers on, on this ticket: zero of four passed the referee. The gate passed everything it could see. The hidden tests still found something. A gate built from visible checks can't see what those checks don't cover. That is not an argument against gates. It is the argument for keeping some checks where the agent can't reach them."
 
 ### 4.4 Planted bugs: would the tests notice? (3 min, cut fourth if late)
+
+🖥️ **Slide 61** again (the planted fault: `version += 1` becomes `version += 0`).
 
 🗣️ **Say:** "A green suite tells you the code passes the tests. It doesn't tell you the tests are any good. So we plant a bug on purpose: one line, `version += 1` becomes `version += 0`. If no test fails, the tests would never notice that bug in real life."
 
@@ -986,7 +998,7 @@ It runs from `teamtrack-final`, so both arms use the finished harness, not your 
 
 ### 5.2 The idea, then read the dot (7 min)
 
-🖥️ **Slide 21** again (same ticket, two arms, one referee), then **slide 67** (reading it live).
+🖥️ **Slide 66** (the final A/B and all results) as the chapter opens, **slide 21** again (same ticket, two arms, one referee), then **slide 67** (reading it live).
 
 🗣️ **Say:**
 > "A harness costs something. The measured course put numbers on it: a median of 302 seconds per run with the harness against 190 without. So each layer is a bet that the model can't do something alone, often enough to be worth that."
@@ -1142,6 +1154,7 @@ Slop to watch for in learners' splits:
 | Symptom | Fix |
 |---|---|
 | Claude asks permission for every test run | VS Code is open on the outer folder. Open `teamtrack` |
+| Prompt 0.2: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
 | A hook does nothing | Start a new conversation. Still nothing: type `/`, open **Hooks**, check it is listed, then send the push-back from step 2.3. If that fails too, tell Claude to use the command form in the 🔧 note of step 2.2 |
 | A hook fails with "command not found" or an empty path (Windows) | Git for Windows is missing, so the hook ran in PowerShell, where `$CLAUDE_PROJECT_DIR` is not expanded. Install Git for Windows and restart VS Code |
 | The session start is slow | `init.py` runs a fresh upgrade and a smoke test: about half a second on the reference build. If it takes many seconds, a learner's version runs the whole test suite: ask Claude to keep `init.py` to a smoke test |
@@ -1257,10 +1270,15 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | Slide | It says | In this version |
 |---|---|---|
 | 4 | Two keys: a model API key and a LangSmith key | Neither. Learners need Claude Code, signed in |
+| 5 | "After today": the starter kit and four skills | That kit is on the `old-content` branch. Here: prompt 5.4 |
+| 17 | Median 302 s against 190 s, and $0.0123 against $0.0103, per arm | The measured course's own agent and model. Claude Code's minutes and cost differ: your dry-run A/B gives you yours |
+| 25, 45 | The rules are in `docs/HANDBOOK.md` | Here they are in the 900-line `CLAUDE.md` |
+| 26, 28, 29 | `AGENTS.md` | `CLAUDE.md`, the file Claude Code reads. Same idea |
+| 26, 27, 46, 58 | Arms: bare and harness, within a section | Each section of the measured course was an A/B. Here chapters 1 to 4 are built live, and the only A/B is chapter 5 |
 | 26 | 899 lines before, a 94-line map after | 900 before; about 100 after (81 in the reference) |
 | 27 | `SKILL.md` 100 lines, `tests.md` 57 lines; "all 3 arms read it" | The tiers are the same; the sizes and the arm counts are the measured course's |
 | 28 | The context prefix is built once, out of the agent's reach | In Claude Code, `CLAUDE.md` and the skill list are loaded at the start of each session. The agent *can* edit `CLAUDE.md`; the checker and the `ask` rules are what protect it |
-| 29 | `OK: 147 links, 66 rules covered` | `OK: 24 files, 28 links, 66 rules in one place each` |
+| 29 | `OK: 147 links, 66 rules covered`; `test_parity.py` and a skills validator | `OK: 24 files, 28 links, 66 rules in one place each`; one script, `check_docs.py`, does the checking |
 | 31, 42, 52, 64 | "Demo time: make show-N", "walk the console", five screens | No console and no `make`. The learners build and run each layer themselves in Claude Code |
 | 37 | Session 1 "stopped at 12 turns" by the harness | We stop on purpose with `/handoff`, and start a new conversation |
 | 40 | `init.sh` | `harness/init.py`, so it runs on Windows |

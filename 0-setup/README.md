@@ -1,7 +1,8 @@
 # Chapter 0 · Setup
 
 > **Goal:** VS Code, Claude Code, Git and uv installed; the course cloned; the tests green.
-> **Time:** about 15 minutes, **before the session**. The session starts at chapter 1.
+> **Time:** about 15 minutes, **before the session**. The session opens with prompts 0.1 and 0.2
+> on this page, then goes on to chapter 1.
 
 Follow the page for your computer, then come back here for the check:
 
@@ -72,7 +73,7 @@ Before we change anything, make a new branch for today's session, named with tod
 ```
 
 Claude asks before it runs the command: allow it. You should see Claude on a new branch whose name
-is the date, like `2026-12-15`.
+is the date, like `2026-12-15`. VS Code shows the branch name at the bottom left.
 
 ---
 

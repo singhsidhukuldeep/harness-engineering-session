@@ -2,7 +2,7 @@
 
 > **Goal:** find out whether the harness earned its place. Run the same ticket with and without it, judge both the same way, and read the result as one dot.
 > **Time:** about 12 minutes in class, to read a run the instructor started earlier. The run itself builds a whole feature twice, so it takes a while: do your own after class.
-> **In this folder:** [`ab.py`](ab.py), the A/B runner; [`bare/`](bare/), what the bare arm gets; `results/`, one file per run.
+> **In this folder:** [`ab.py`](ab.py), the A/B runner; [`bare/`](bare/), what the bare arm gets; `results/`, one file per run (git ignores it, so your results stay whichever branch you are on).
 
 ---
 
