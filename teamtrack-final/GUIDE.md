@@ -155,9 +155,9 @@ The measured version of this course (the `old-content` branch) ran every layer a
 
 Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: it is where you learn what Claude does with each prompt on your machine, and how long it takes.
 
-**Do it on a branch of its own,** in your usual copy of this repository. Prompt 0.2, the class's second prompt, makes a branch named with today's date, so every commit of your dry run lands there and `main` stays exactly as you pushed it. That branch stays on your machine: don't push it.
+**Do it in an empty folder of its own,** made wherever you keep your projects, never in the copy where you edit the course. Prompt 0.1, the class's first prompt, gets the course there from GitHub, with the latest `main`, on a branch named with today's date. Every commit of your dry run lands on that branch, in that folder. Don't push it.
 
-1. **Start the way the class starts, then check the finished folder.** In VS Code on `teamtrack`, paste prompts 0.1 and 0.2 (step [O.4](#o4-setup-check-and-a-branch-for-the-day-2-min)), then 0.3 and 0.4 (step [O.5](#o5-teamtrack-in-ninety-seconds-3-min)). You should see `144 passed`; Claude on a new branch whose name is today's date; the `org_id` column and the demo orgs; and the filter that keeps each org's rows apart. Then open a second window on `teamtrack-final` and paste:
+1. **Start the way the class starts, then check the finished folder.** Open your empty folder in VS Code and paste prompt 0.1 (step [O.4](#o4-a-branch-for-the-day-and-the-setup-check-2-min)). Then open `teamtrack` inside it and paste 0.2, then 0.3 and 0.4 (step [O.5](#o5-teamtrack-in-ninety-seconds-3-min)). You should see the course arrive, on a new branch whose name is today's date; `144 passed`; the `org_id` column and the demo orgs; and the filter that keeps each org's rows apart. Then open a second window on `teamtrack-final` and paste:
 
    📋 **PROMPT: copy into Claude Code**
 
@@ -185,35 +185,24 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 
 7. **Compare your times with the plan.** This guide assumes about 5 minutes for 1.4 and 1.7, and 8 to 10 for 2.5 and 3.6. If yours are much longer, choose your cuts now from the list under [Timing](#timing-3-hours-with-two-breaks), not live.
 
-### After the dry run: back to main
+### After the dry run
 
-Your dry run's commits stay on their own branch. Go back to `main`, so class day starts from the course as you pushed it; in class, prompt 0.2 makes that day's branch.
-
-**Do this from the outer folder, not from `teamtrack`.** On the dry-run branch, the hooks you built run scripts in `teamtrack/harness/` on every command and every stop. `main` has no `harness/` folder, so a conversation in `teamtrack` that switches branch loses those scripts halfway: a missing script exits with code 2, which Claude Code reads as a refusal, and the stop hook then keeps Claude from finishing. The outer folder has no hooks.
-
-**Close both VS Code windows,** `teamtrack` and `teamtrack-final`: a conversation left open in `teamtrack-final` would write its end-of-session notes after you are back on `main`. Then open the repository folder itself (*File → Open Folder*), and paste:
-
-📋 **PROMPT: copy into Claude Code**
-
-```text
-I've finished my dry run. Commit anything that's still uncommitted on this branch and put dry-run in front of its name. Then go back to main, and inside teamtrack only, delete what the dry run left that git doesn't track: the .harness folder, any database files, and .claude/settings.local.json. Then show me the branches and everything in the teamtrack folder, hidden files too.
-```
-
-🔧 **Claude should run:** `git status` · `git add` and `git commit`, if anything is left · `git branch -m dry-run-<the date>` · `git switch main` · `rm -rf teamtrack/.harness teamtrack/*.db teamtrack/.claude/settings.local.json` · `git branch` · `ls -a teamtrack` (in this folder no project settings apply, so it asks before each command: allow)
-
-**Why the deletes:** git ignores those three, so switching branch leaves them in place, and each would make your screen differ from the room's in class. `.harness` holds your dry-run gate's verdicts. A database file from the dry run is at its schema, not `main`'s, and could trip `init.py` in step 2.1. `settings.local.json` holds every "don't ask again" you chose, which would hide the permission questions the learners see. Your `.venv` stays, and so does everything outside `teamtrack`: your A/B result and your `.env`.
-
-👀 **You will see:** your branch, now named `dry-run-` and the date, in the list; `main` checked out; and in `teamtrack`, no `harness`, `.harness` or database file, and only `settings.json` in `.claude`. With the new name, the class's branch can never collide with it, even if your dry run and the class fall on the same date. Your A/B result file is still in `5-measure-it/results/`: git ignores that folder, so it stays whichever branch you are on.
-
-Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 passed`.
+Leave the dry-run folder as it is: it holds your own finished build, and your A/B result, the fallback for class. Close its two VS Code windows. Class day starts in a new empty folder, set up in *One hour before*, below.
 
 ### One hour before
 
-- `main` checked out, with nothing uncommitted ([After the dry run](#after-the-dry-run-back-to-main)). In class, prompt 0.2 makes the day's branch with the room.
-- VS Code on `teamtrack`, and a second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
+- **A new empty folder for class,** made wherever you keep your projects. Open it in VS Code and paste prompt 0.1 ([O.4](#o4-a-branch-for-the-day-and-the-setup-check-2-min)): it gets the course, with the latest `main`, on a branch named with today's date. In class, when you show 0.1, Claude will say that branch already exists and you are on it: "Mine is set up already; yours is being made now."
+- **Your fallback A/B result,** brought over from the dry-run folder, in the same window:
+
+  📋 **PROMPT: copy into Claude Code**
+
+  ```text
+  Copy the newest file in 5-measure-it/results of my dry-run folder, which is <the dry-run folder's path>, into 5-measure-it/results here.
+  ```
+
+- VS Code on `teamtrack` (inside the class folder), and a second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
 - In the browser: the three articles and the two repositories from [Appendix H](#h-what-to-show-on-screen-articles-and-repositories).
-- Your dry-run A/B result file is in `5-measure-it/results/`.
 
 ---
 
@@ -248,9 +237,23 @@ Then open `teamtrack` again, start a new conversation, and run prompt 0.1: `144 
 
 👉 **Do:** show the first tab in your browser, [Harness engineering](https://openai.com/index/harness-engineering/), for ten seconds. "Three articles are behind today. This one is OpenAI's. The other two are Anthropic's. Every chapter's README links the part it uses."
 
-### O.4 Setup check and a branch for the day (2 min)
+### O.4 A branch for the day, and the setup check (2 min)
 
-🗣️ **Say:** "In VS Code, open the folder `teamtrack`, not the outer folder: the outer folder also holds the finished solution and the referee's hidden tests. From now on, everything is a prompt. Paste this into Claude Code."
+🗣️ **Say:** "From now on, everything is a prompt. First, in VS Code, open your course folder: the outer one, the folder you made for the course. One prompt there gets today's version of the course and a branch of your own."
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Before we change anything: if the course isn't in this folder yet, clone it here from https://github.com/singhsidhukuldeep/harness-engineering-session. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
+```
+
+🔧 **Claude should run:** `git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git .`, only if the folder is empty · `git switch main` · `git pull` · `git switch -c` with the date, for example `git switch -c 2026-12-15` (no project settings apply in this folder, so it asks before each command: allow)
+
+👀 **You will see:** the latest `main` pulled (or the course cloned, in an empty folder), and Claude on a new branch whose name is today's date. VS Code shows the branch name at the bottom left.
+
+🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as it is on GitHub."
+
+🗣️ **Say:** "Now open the folder `teamtrack`, inside it, not the outer folder: the outer folder also holds the finished solution and the referee's hidden tests. This is the last time we use the outer folder. Paste this."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -264,20 +267,6 @@ Hey, can you check this codebase is ready? Install everything, run the tests, an
 
 🗣️ **Say after:**
 > "A hundred and forty-four tests in a few seconds, no network, no API key. The layering check is house rule 6, and one migration head is house rule 7. Claude ran all of that without asking you, because the project's settings allow those commands. That settings file is part of the harness too, and you will add to it three times today."
-
-🗣️ **Say:** "One more before we build anything: a branch of your own for today."
-
-📋 **PROMPT: copy into Claude Code**
-
-```text
-Before we change anything, make a new branch for today's session, named with today's date, and switch to it.
-```
-
-🔧 **Claude should run:** `git switch -c` with the date, for example `git switch -c 2026-12-15` (it asks first: allow)
-
-👀 **You will see:** Claude on a new branch whose name is today's date. VS Code shows the branch name at the bottom left.
-
-🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as you cloned it."
 
 Anyone still installing pairs with a neighbour for chapter 1.
 
@@ -1201,7 +1190,7 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 ### A. What is in the repository
 
 ```
-harness-engineering-session/
+your course folder/          the repository, cloned by prompt 0.1
 ├── README.md                 what each folder is; setup; how the chapters work
 ├── 0-setup/                  before the session: README.md, windows.md, mac.md
 ├── 1-instructions/           README.md: notes, prompts, expected results, sources
@@ -1268,7 +1257,8 @@ Slop to watch for in learners' splits:
 | Symptom | Fix |
 |---|---|
 | Claude asks permission for every test run | VS Code is open on the outer folder. Open `teamtrack` |
-| Prompt 0.2: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
+| Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
+| Prompt 0.1: Claude says the folder isn't empty, and the course isn't in it | The learner opened the wrong folder. Open their course folder, or a new empty one, and send 0.1 again |
 | A hook does nothing | Start a new conversation. Still nothing: type `/`, open **Hooks**, check it is listed, then send the push-back from step 2.3. If that fails too, tell Claude to use the command form in the 🔧 note of step 2.2 |
 | A hook fails with "command not found" or an empty path (Windows) | Git for Windows is missing, so the hook ran in PowerShell, where `$CLAUDE_PROJECT_DIR` is not expanded. Install Git for Windows and restart VS Code |
 | The session start is slow | `init.py` runs a fresh upgrade and a smoke test: about half a second on the reference build. If it takes many seconds, a learner's version runs the whole test suite: ask Claude to keep `init.py` to a smoke test |
@@ -1342,7 +1332,7 @@ Learners follow [`0-setup/windows.md`](../0-setup/windows.md). What you should k
 - The settings repeat every `Bash(...)` permission as `PowerShell(...)`, and the command guard matches both tools.
 - All scripts read and write UTF-8 and use `pathlib`, and `.gitattributes` keeps line endings the same on every system.
 - **The sandbox (step 3.5) does not exist on Windows itself.** Windows learners watch your screen for that step. With WSL2 it works.
-- Tell Windows learners to keep the clone in a folder OneDrive does not sync.
+- Tell Windows learners to make the course folder in a place OneDrive does not sync.
 - **None of this was run on Windows.** Before the session, ask one Windows learner to do the setup, then chapter 2 up to step 2.3, and tell you whether the new session knew the project's state. If it did, hooks work on their machine.
 
 ### G. Mapping to your slides

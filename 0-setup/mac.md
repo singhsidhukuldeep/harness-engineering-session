@@ -45,23 +45,15 @@ Open a new Terminal window and check:
 uv --version
 ```
 
-## 5. Get the course
+## 5. Make an empty folder for the course
 
-In Terminal, go to the folder where you keep your projects, then:
+In the folder where you keep your projects, make a new, empty folder for the course, with any
+name. In VS Code: *File → Open Folder*, and choose it (the dialog has a *New Folder* button).
 
-```shell
-git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git
-cd harness-engineering-session/teamtrack
-uv sync
-uv run pytest
-```
+## 6. Get the course, and run the check
 
-`uv run pytest` must end with **`144 passed`**.
-
-## 6. Open the project and run the check
-
-In VS Code: *File → Open Folder* → the `teamtrack` folder inside `harness-engineering-session`. Then do
-[the check in the chapter 0 README](README.md#the-check-the-same-on-windows-and-mac).
+Follow [the chapter 0 README](README.md#get-the-course-on-a-branch-for-the-day): prompt 0.1, in this
+folder, gets the course; then prompt 0.2, in its `teamtrack` folder, checks it.
 
 ---
 

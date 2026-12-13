@@ -1,7 +1,7 @@
 # Chapter 1 · Instructions: a map, not a manual
 
 > **Goal:** turn the team's 900-line `CLAUDE.md` into a short map, focused docs and one skill, with a script that proves no rule was lost. Then let Claude build Feature 1 with it.
-> **Time:** about 33 minutes. **Work in:** `teamtrack`, on the day's branch from prompt 0.2.
+> **Time:** about 33 minutes. **Work in:** `teamtrack`, on the day's branch from prompt 0.1.
 > **The layer:** instructions are *what the agent knows*. This layer informs. It never blocks.
 
 ---

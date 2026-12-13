@@ -51,25 +51,17 @@ Close PowerShell, open a new one, and check:
 uv --version
 ```
 
-## 5. Get the course
+## 5. Make an empty folder for the course
 
-In PowerShell, go to the folder where you keep your projects. If OneDrive syncs that folder
-(it often syncs Documents and Desktop), pick one it doesn't: Python environments have long paths
-and thousands of small files, and OneDrive syncing them causes errors.
+In the folder where you keep your projects, make a new, empty folder for the course, with any
+name. If OneDrive syncs that place (it often syncs Documents and Desktop), pick one it doesn't:
+Python environments have long paths and thousands of small files, and OneDrive syncing them causes
+errors. In VS Code: *File → Open Folder*, and choose it (the dialog has a *New Folder* button).
 
-```powershell
-git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git
-cd harness-engineering-session\teamtrack
-uv sync
-uv run pytest
-```
+## 6. Get the course, and run the check
 
-`uv run pytest` must end with **`144 passed`**.
-
-## 6. Open the project and run the check
-
-In VS Code: *File → Open Folder* → the `teamtrack` folder inside `harness-engineering-session`. Then do
-[the check in the chapter 0 README](README.md#the-check-the-same-on-windows-and-mac).
+Follow [the chapter 0 README](README.md#get-the-course-on-a-branch-for-the-day): prompt 0.1, in this
+folder, gets the course; then prompt 0.2, in its `teamtrack` folder, checks it.
 
 ---
 

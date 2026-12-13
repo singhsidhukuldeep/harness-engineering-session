@@ -4,7 +4,7 @@
 > **Time:** about 15 minutes, **before the session**. The session opens with prompts 0.1 to 0.4
 > on this page, then goes on to chapter 1.
 
-Follow the page for your computer, then come back here for the check:
+Follow the page for your computer, then come back here: the course itself comes in through Claude Code.
 
 - **[Windows 10 or 11](windows.md)**
 - **[Mac](mac.md)**
@@ -30,15 +30,35 @@ neighbour until it resets.
 
 ---
 
-## The check (the same on Windows and Mac)
+## Get the course, on a branch for the day
 
-Open the **`teamtrack`** folder in VS Code: *File → Open Folder*, then pick `teamtrack` inside
-`harness-engineering-session`. Don't open the outer folder.
-
-Open the Claude Code panel (the Claude icon at the top right of the editor) and paste your first
-prompt:
+Make a new, empty folder for the course, in the folder where you keep your projects, and open it in
+VS Code: *File → Open Folder* (the dialog has a *New Folder* button). Open the Claude Code panel
+(the Claude icon at the top right of the editor) and paste your first prompt:
 
 **0.1**
+
+```text
+Before we change anything: if the course isn't in this folder yet, clone it here from https://github.com/singhsidhukuldeep/harness-engineering-session. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
+```
+
+Claude asks before each command: allow them. You should see the course arrive in the folder
+(`0-setup` to `5-measure-it`, `teamtrack`, `teamtrack-final`), and Claude on a new branch whose name
+is the date, like `2026-12-15`. VS Code shows the branch name at the bottom left. Everything you
+build goes on that branch, so `main` stays exactly as it is on GitHub.
+
+The session starts with this same prompt, in this same folder. The course is already there, so
+Claude only pulls the latest `main` and makes that day's branch.
+
+---
+
+## The check (the same on Windows and Mac)
+
+Now open the **`teamtrack`** folder inside your course folder: *File → Open Folder*. From here on,
+always open `teamtrack`, not the outer folder. Prompt 0.1 is the only one you give in the outer
+folder.
+
+**0.2**
 
 ```text
 Hey, can you check this codebase is ready? Install everything, run the tests, and run any other checks this project has.
@@ -58,22 +78,6 @@ If all four match, you are ready.
 Claude ran `uv sync` and the tests without asking you. That is not luck:
 [`teamtrack/.claude/settings.json`](../teamtrack/.claude/settings.json) allows those commands, asks
 before a commit, and denies reading `.env`. You will extend that file in chapters 2 to 4.
-
----
-
-## At the start of the session: a branch for the day
-
-The session opens with 0.1 again, then this prompt. Everything you build goes on a branch of its
-own, named with the date, so `main` stays exactly as you cloned it.
-
-**0.2**
-
-```text
-Before we change anything, make a new branch for today's session, named with today's date, and switch to it.
-```
-
-Claude asks before it runs the command: allow it. You should see Claude on a new branch whose name
-is the date, like `2026-12-15`. VS Code shows the branch name at the bottom left.
 
 ---
 
@@ -110,6 +114,8 @@ keeps only the caller's org. Forget it once, and Acme reads Globex's issues.
 | `uv` is not found | Open a new terminal and restart VS Code. The installer changed your PATH, and open windows don't see it yet |
 | `git` is not found (Windows) | Install Git for Windows, then restart VS Code |
 | Claude asks permission for `uv run pytest` | VS Code is open on the outer folder. Open `teamtrack` itself |
+| 0.1: Claude says the folder isn't empty, and the course isn't in it | Make a new, empty folder, open it, and send 0.1 again |
+| 0.1: Claude says today's branch already exists | You made it earlier today: stay on it |
 | `uv sync` fails behind a company proxy | Ask your IT team for the proxy setting, then set `HTTPS_PROXY` before `uv sync` |
 | The tests fail | Run `git status`. If files are changed, run `git restore .` and try again |
 

@@ -51,18 +51,14 @@ You need:
   shell commands and its hooks through Git Bash.
 - **uv**, which installs Python 3.12 and every library into the project folder.
 
-Then, in a terminal, in the folder where you keep your projects:
+Then make a new, empty folder for the course, in the folder where you keep your projects, open it
+in VS Code, and give Claude Code [prompt 0.1](0-setup/README.md#get-the-course-on-a-branch-for-the-day).
+It gets the course into that folder, with the latest `main`, on a branch named with the date. Then
+open the `teamtrack` folder inside it and run the check, prompt 0.2: it must end with
+**`144 passed`**. No network, no key, about 5 seconds.
 
-```shell
-git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git
-cd harness-engineering-session/teamtrack
-uv sync
-uv run pytest
-```
-
-`uv run pytest` must end with **`144 passed`**. No network, no key, about 5 seconds.
-
-Open the **`teamtrack`** folder in VS Code, not the outer folder. Claude Code works on the folder
+From then on, open the **`teamtrack`** folder in VS Code, not the outer folder; prompt 0.1 is the
+only one you give in the outer folder. Claude Code works on the folder
 you open, and the project's `.claude/` settings only apply there. The outer folder also holds the
 finished solution and the referee's hidden tests, which Claude should not see.
 
@@ -84,9 +80,10 @@ finished solution and the referee's hidden tests, which Claude should not see.
   memory.
 - **Skills and subagents** you create appear by themselves within a few seconds. If a skill does
   not, type `/reload-skills`.
-- **Your work goes on a branch of its own.** The session's second prompt
-  ([0.2](0-setup/README.md#at-the-start-of-the-session-a-branch-for-the-day)) makes one, named with
-  the date. `main` stays exactly as you cloned it.
+- **Your work goes on a branch of its own.** The session's first prompt
+  ([0.1](0-setup/README.md#get-the-course-on-a-branch-for-the-day)), given in your course folder,
+  pulls the latest `main` and makes one, named with the date. `main` stays exactly as it is on
+  GitHub.
 - 🪟 marks an optional prompt for a **second VS Code window**, open on `teamtrack-final`, while your
   own build runs: it shows you the finished version of what you are building. These prompts only
   read. Keep one conversation in that window all session.
@@ -105,7 +102,7 @@ finished solution and the referee's hidden tests, which Claude should not see.
 |---|---|
 | `uv` is not found | open a new terminal, and restart VS Code, after installing it |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack` |
-| prompt 0.2: Claude says today's branch already exists | you made it earlier today: stay on it |
+| prompt 0.1: Claude says today's branch already exists | you made it earlier today: stay on it |
 | a hook you just made does nothing | start a new conversation; if it still does nothing, type `/hooks` and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |
 | Claude does not see a new skill | type `/reload-skills` |
