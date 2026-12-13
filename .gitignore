@@ -1,42 +1,37 @@
-# Secrets: never commit. tests/unit/test_secrets.py fails if .env is tracked.
+# Secrets: never commit
 .env
 .env.*
 !.env.example
 
-# Python
+# Python and uv
 __pycache__/
 *.py[cod]
 .venv/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-.coverage.*
-htmlcov/
 *.egg-info/
 build/
 dist/
 
-# shipharness runtime state (run logs, arm workspaces, cost ledger, session meter)
-.shipharness/
-exports/
+# Tools
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.coverage
+htmlcov/
 
-# TeamTrack local databases
+# TeamTrack's local database
 *.db
-*.sqlite
-*.sqlite3
+*.db-journal
 
-# Playwright
-playwright-report/
-test-results/
+# Harness scratch files (written by hooks while Claude works)
+.harness/
 
-# Editors and OS
-.vscode/
-.idea/
+# Editors and operating systems
 .DS_Store
 Thumbs.db
+.idea/
 
-# Agent worktrees and local tool state
-.claude/
-.superpowers/
-.hypothesis/
+# Claude Code personal settings (each learner's own)
+.claude/settings.local.json
+
+# A/B runs: two full project copies per run, with their own .venv (keep results/, not runs/)
+5-measure-it/runs/

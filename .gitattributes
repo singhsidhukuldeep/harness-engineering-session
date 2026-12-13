@@ -1,7 +1,6 @@
-# Every text file uses LF: scripts, the Makefile, and Dockerfiles run in Linux containers and WSL2.
+# Same line endings on Windows and macOS, so diffs and hooks behave the same everywhere.
 * text=auto eol=lf
 *.png binary
 *.jpg binary
-*.ico binary
+*.jpeg binary
 *.pdf binary
-*.pptx binary

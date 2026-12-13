@@ -1,0 +1,29 @@
+{
+  "active": "F4",
+  "features": [
+    {
+      "id": "F4",
+      "title": "Version checks on issue edits",
+      "ticket": "docs/features/f4.md",
+      "base": null,
+      "passes": true,
+      "evidence": {
+        "at": "2026-12-13T22:07:19",
+        "commit": null,
+        "tests": "206 passed",
+        "checks": "scope, tests-added, existing-tests, tests, r6-layering, r7-migrations, docs, lint",
+        "note": "recorded by harness/gate.py on the reference build of this folder"
+      },
+      "allowed_paths": [
+        "app/api/issues.py",
+        "app/api/schemas.py",
+        "app/services/issues.py",
+        "app/repositories/issues.py",
+        "app/services/audit.py",
+        "app/repositories/audit.py",
+        "app/web/**",
+        "tests/visible/**"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv sync)",
+      "Bash(uv sync *)",
+      "Bash(uv run pytest)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run lint-imports *)",
+      "Bash(uv run alembic heads)",
+      "Bash(uv run alembic heads *)",
+      "Bash(uv run python harness/*)",
+      "Bash(git status *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "PowerShell(uv sync)",
+      "PowerShell(uv sync *)",
+      "PowerShell(uv run pytest)",
+      "PowerShell(uv run pytest *)",
+      "PowerShell(uv run ruff *)",
+      "PowerShell(uv run lint-imports *)",
+      "PowerShell(uv run alembic heads)",
+      "PowerShell(uv run alembic heads *)",
+      "PowerShell(uv run python harness/*)",
+      "PowerShell(git status *)",
+      "PowerShell(git status)",
+      "PowerShell(git diff *)",
+      "PowerShell(git diff)",
+      "PowerShell(git log *)"
+    ],
+    "ask": [
+      "Bash(uv add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(uv add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

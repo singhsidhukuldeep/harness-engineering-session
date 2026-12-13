@@ -1,0 +1,80 @@
+# Chapter 0 · Setup
+
+> **Goal:** VS Code, Claude Code, Git and uv installed; the course cloned; the tests green.
+> **Time:** about 15 minutes, **before the session**. The session starts at chapter 1.
+
+Follow the page for your computer, then come back here for the check:
+
+- **[Windows 10 or 11](windows.md)**
+- **[Mac](mac.md)**
+
+---
+
+## What you install, and why
+
+| Tool | What it is for |
+|---|---|
+| **VS Code** | The editor. You watch files change in it; you don't type code in it |
+| **Claude Code** (VS Code extension) | The coding agent. Every step of the course is a prompt you give it |
+| **Claude Code** (command line) | Only chapter 5 needs it: the A/B starts Claude Code from a script |
+| **Git** | Keeps every chapter's work as a commit. On Windows it also brings Git Bash, which Claude Code uses to run commands and hooks |
+| **uv** | Installs Python 3.12 and every library into the project's own `.venv`, the same on every machine. `uv run <command>` runs a command inside it, so you never activate anything |
+
+You need a way to use Claude Code: a paid Claude plan (Pro, Max, Team or Enterprise) or an
+Anthropic Console account with API credit. The free claude.ai plan does not include Claude Code.
+Nothing else costs money: TeamTrack calls no model and needs no API key.
+
+The class runs several long builds. If you reach a usage limit during the session, pair with a
+neighbour until it resets.
+
+---
+
+## The check (the same on Windows and Mac)
+
+Open the **`teamtrack`** folder in VS Code: *File → Open Folder*, then pick `teamtrack` inside
+`harness-engineering-session`. Don't open the outer folder.
+
+Open the Claude Code panel (the Claude icon at the top right of the editor) and paste your first
+prompt:
+
+**0.1**
+
+```text
+Hey, can you check this codebase is ready? Install everything, run the tests, and run any other checks this project has.
+```
+
+Claude installs the libraries, runs the tests, and runs the project's two other checks. You should see:
+
+| Command | Result |
+|---|---|
+| `uv sync` | Python 3.12 and the libraries, installed (a minute the first time) |
+| `uv run pytest` | **`144 passed`** |
+| `uv run lint-imports` | **`Contracts: 2 kept, 0 broken.`** |
+| `uv run alembic heads` | **`0001_initial (head)`** |
+
+If all four match, you are ready.
+
+Claude ran `uv sync` and the tests without asking you. That is not luck:
+[`teamtrack/.claude/settings.json`](../teamtrack/.claude/settings.json) allows those commands, asks
+before a commit, and denies reading `.env`. You will extend that file in chapters 2 to 4.
+
+---
+
+## If something goes wrong
+
+| Symptom | Fix |
+|---|---|
+| `uv` is not found | Open a new terminal and restart VS Code. The installer changed your PATH, and open windows don't see it yet |
+| `git` is not found (Windows) | Install Git for Windows, then restart VS Code |
+| Claude asks permission for `uv run pytest` | VS Code is open on the outer folder. Open `teamtrack` itself |
+| `uv sync` fails behind a company proxy | Ask your IT team for the proxy setting, then set `HTTPS_PROXY` before `uv sync` |
+| The tests fail | Run `git status`. If files are changed, run `git restore .` and try again |
+
+---
+
+## Sources
+
+- [Claude Code: set up](https://code.claude.com/docs/en/setup): install commands for every system, and how to sign in.
+- [Claude Code in VS Code](https://code.claude.com/docs/en/vs-code): the extension, the prompt box, permission modes.
+- [uv: installation](https://docs.astral.sh/uv/getting-started/installation/) and [working on projects](https://docs.astral.sh/uv/guides/projects/).
+- [Git for Windows](https://git-scm.com/downloads/win).
