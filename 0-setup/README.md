@@ -39,13 +39,14 @@ VS Code: *File → Open Folder* (the dialog has a *New Folder* button). Open the
 **0.1**
 
 ```text
-Before we change anything: if the course isn't in this folder yet, clone it here from https://github.com/singhsidhukuldeep/harness-engineering-session. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
+Before we change anything: if the course isn't in this folder yet, clone it from https://github.com/singhsidhukuldeep/harness-engineering-session straight into this folder, not into a new folder inside it. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
 ```
 
-Claude asks before each command: allow them. You should see the course arrive in the folder
-(`0-setup` to `5-measure-it`, `teamtrack`, `teamtrack-final`), and Claude on a new branch whose name
-is the date, like `2026-12-15`. VS Code shows the branch name at the bottom left. Everything you
-build goes on that branch, so `main` stays exactly as it is on GitHub.
+Claude asks before each command: allow them. You should see the course arrive directly in the
+folder you opened (`0-setup` to `5-measure-it`, `teamtrack`, `teamtrack-final`), not in a new folder
+inside it, and Claude on a new branch whose name is the date, like `2026-12-15`. VS Code shows the
+branch name at the bottom left. Everything you build goes on that branch, so `main` stays exactly
+as it is on GitHub.
 
 The session starts with this same prompt, in this same folder. The course is already there, so
 Claude only pulls the latest `main` and makes that day's branch.
@@ -114,6 +115,7 @@ keeps only the caller's org. Forget it once, and Acme reads Globex's issues.
 | `uv` is not found | Open a new terminal and restart VS Code. The installer changed your PATH, and open windows don't see it yet |
 | `git` is not found (Windows) | Install Git for Windows, then restart VS Code |
 | Claude asks permission for `uv run pytest` | VS Code is open on the outer folder. Open `teamtrack` itself |
+| 0.1 put the course in a new folder inside the one you opened | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | 0.1: Claude says the folder isn't empty, and the course isn't in it | Make a new, empty folder, open it, and send 0.1 again |
 | 0.1: Claude says today's branch already exists | You made it earlier today: stay on it |
 | `uv sync` fails behind a company proxy | Ask your IT team for the proxy setting, then set `HTTPS_PROXY` before `uv sync` |

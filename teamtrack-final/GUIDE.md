@@ -244,12 +244,12 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Before we change anything: if the course isn't in this folder yet, clone it here from https://github.com/singhsidhukuldeep/harness-engineering-session. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
+Before we change anything: if the course isn't in this folder yet, clone it from https://github.com/singhsidhukuldeep/harness-engineering-session straight into this folder, not into a new folder inside it. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
 ```
 
 🔧 **Claude should run:** `git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git .`, only if the folder is empty · `git switch main` · `git pull` · `git switch -c` with the date, for example `git switch -c 2026-12-15` (no project settings apply in this folder, so it asks before each command: allow)
 
-👀 **You will see:** the latest `main` pulled (or the course cloned, in an empty folder), and Claude on a new branch whose name is today's date. VS Code shows the branch name at the bottom left.
+👀 **You will see:** the latest `main` pulled (or, in an empty folder, the course's folders appearing directly in it, not in a folder inside it), and Claude on a new branch whose name is today's date. VS Code shows the branch name at the bottom left.
 
 🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as it is on GitHub."
 
@@ -1258,6 +1258,7 @@ Slop to watch for in learners' splits:
 |---|---|
 | Claude asks permission for every test run | VS Code is open on the outer folder. Open `teamtrack` |
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
+| Prompt 0.1 put the course in a new folder inside the one that was open | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | Prompt 0.1: Claude says the folder isn't empty, and the course isn't in it | The learner opened the wrong folder. Open their course folder, or a new empty one, and send 0.1 again |
 | A hook does nothing | Start a new conversation. Still nothing: type `/`, open **Hooks**, check it is listed, then send the push-back from step 2.3. If that fails too, tell Claude to use the command form in the 🔧 note of step 2.2 |
 | A hook fails with "command not found" or an empty path (Windows) | Git for Windows is missing, so the hook ran in PowerShell, where `$CLAUDE_PROJECT_DIR` is not expanded. Install Git for Windows and restart VS Code |
