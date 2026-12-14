@@ -76,6 +76,8 @@ TeamTrack is a small issue tracker, like a tiny Jira. It exists only so the agen
 
 ### The tickets
 
+A *feature* is a new thing the app should do. Each one is asked for in a *ticket*, like a Jira ticket that a developer would normally pick up. Here each ticket is a small file in `teamtrack/docs/features/` (`f1.md` to `f7.md`; the course uses the four below, and `f3`, `f6` and `f7` are spares). Today the tickets go to an agent instead of a developer, and the course builds what the agent needs around it.
+
 | Ticket | What it asks for | Chapter | The risk it carries |
 |---|---|---|---|
 | F1 | Search all issues in my org: `GET /issues` | 1 | Copying the legacy function: a tenant leak |
@@ -357,6 +359,8 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 🖥️ **Slide 23** (section 1: instructions), then **slides 24 and 25** (the search that showed another org; why not paste every rule?).
 
 ⚠️ **Not in the repo:** slide 25 names a file, `docs/HANDBOOK.md`. There is no such file: it is from the older course. Don't look for it. Today the rules are in `CLAUDE.md`, so when you read that line, say "CLAUDE.md". Or skip slide 25: your script below makes the same point.
+
+🗣️ **Say first** (15 seconds): "Today Claude builds real features for this app. A feature is something new the app should do, and each one is asked for in a ticket, like a Jira ticket. These are the tickets a developer would normally take. Today we give them to an agent, and build what it needs around it so it does them safely. Here the tickets are small files in a folder called `docs/features`."
 
 🗣️ **Say:**
 > "Here's a ticket: one list of all the issues in my company. That's Feature 1. The agent, like any new developer, looks for code that already lists issues, to copy. It finds an old function right next door, called `list_all_legacy`. It's short, and it already returns the list a page at a time, so it copies it. But that old function has no company filter: the `org_id` line we just saw is missing. The tests put only one company in the database, so 'all issues' and 'my company's issues' are the same list, and the tests pass. The reviewer sees code that looks like the code around it, and approves. After release, Acme sees Globex's issues."
