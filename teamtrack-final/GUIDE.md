@@ -1191,6 +1191,14 @@ This is a fresh conversation, right? If you can see anything I said before this,
 
 👉 **Do:** if "Not accepted" appears, stop talking and let the room read it. That message is the chapter.
 
+**If Claude ends by offering to fix or commit something** ("Want me to fix…, then commit?"), say no: commits happen in 4.6. Send:
+
+```text
+Don't change anything yet. Show me feature_list.json and the gate's last verdict.
+```
+
+**If the gate refuses because of a lint problem in the harness's own files** (for example `harness/gate.py`): the linter checks the whole project, so this holds up the feature too. Let Claude fix only that file, and allow the edit when it asks: it's a real problem in the gate, not a way around it.
+
 **If nothing happens at all** and `passes` stays false, the Stop hook did not load (new conversation?), or the gate can't read `feature_list.json`:
 
 ↩️ **Push back**
