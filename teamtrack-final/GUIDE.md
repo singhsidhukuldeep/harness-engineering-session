@@ -1435,6 +1435,7 @@ Slop to watch for in learners' splits:
 - **"Does this work with Cursor, Codex or Copilot?"** The ideas do. The map is `AGENTS.md` there, and skills follow an open specification. Hooks and permission rules are specific to each tool.
 - **"Where are the traces? The slides mention LangSmith."** The measured course traced its own agent with LangSmith. Here the evidence is local: `.harness/scope-log.jsonl` (every block and revert), `.harness/gate-last.json` (the last verdict), `feature_list.json` (the evidence for a pass), and each A/B arm's `bare.json` and `harness.json` (cost, turns, the final answer).
 - **"How would this run in CI?"** `check_docs.py`, `init.py` and `gate.py --report` are plain commands: run them on every pull request. Keep the referee's tests in a place the agent's job can't read.
+- **"If `progress.md` and `session-handoff.md` are committed, whose session do they describe? Won't two people's clash?"** A session here is one Claude Code conversation, not a person: these files carry the state of the work from one conversation to the next, on the same branch. In class, everyone has their own clone and branch on their own laptop, and nothing is pushed, so nothing is shared. In a team, the single files fit one person or agent per branch at a time. With several people, keep the state per feature or per branch, like the plan files in `docs/exec-plans/`: a shared handoff file would be overwritten or cause merge conflicts, like any file two people edit.
 
 ### E. Numbers measured on the reference build
 
