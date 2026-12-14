@@ -10,6 +10,10 @@
 
 ### The failure this layer is for
 
+**Feature 4, in one sentence:** two people edit the same issue, the same row in the database, at
+the same time, and the second save is refused instead of silently wiping out the first. Each issue
+has a version number that goes up on every save; the app checks it.
+
 An illustrative ticket: *Feature 4, version checks on issue edits, with a list of files to change.*
 
 1. The feature needs a new error: 412, "precondition failed".

@@ -872,6 +872,8 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 
 ⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and there are no arms until chapter 5. Where the slide says handbook, read it as our `CLAUDE.md`. Ignore "both arms" for now: arms come in chapter 5.
 
+🗣️ **Say first** (15 seconds): "This chapter's ticket is Feature 4, in one sentence: two people edit the same issue, the same row in the database, at the same time, and the second save is refused instead of silently wiping out the first. Each issue has a version number that goes up on every save; the app checks it."
+
 🗣️ **Say:**
 > "Feature 4: version checks. If two people edit the same issue at the same time, the second save should be refused, instead of silently wiping out the first person's change. Refusing needs a new kind of error: status 412, 'your copy is out of date'. The team's rules say errors live in one shared file, `app/services/errors.py`. So the agent adds it there. Small change, tests pass, approved. But every endpoint in the app uses that file, so a change made for one can change what all the others answer. A month later an unrelated endpoint starts answering with the wrong status, and nobody connects it to this change."
 >
