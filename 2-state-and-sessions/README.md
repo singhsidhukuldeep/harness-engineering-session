@@ -209,7 +209,7 @@ You should see one head, one new migration file, OK from `init.py`, and the refe
 ### 2.7 Wrap up
 
 ```text
-Feature 2 is finished. Move its plan to docs/exec-plans/done, then run the handoff skill.
+Feature 2 is finished. Move its plan to docs/exec-plans/done, if it isn't there already, then run the handoff skill.
 ```
 
 ---

@@ -842,10 +842,10 @@ How many migration heads are there now, how many migration files did Feature 2 a
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Feature 2 is finished. Move its plan to docs/exec-plans/done, then run the handoff skill.
+Feature 2 is finished. Move its plan to docs/exec-plans/done, if it isn't there already, then run the handoff skill.
 ```
 
-🔧 **Claude should run:** moves `F2.md` · the handoff steps · `git commit` (approve)
+🔧 **Claude should run:** moves `F2.md` to `docs/exec-plans/done/`, or says it's already there (Claude may have moved it at the end of 2.5) · the handoff steps · `git commit` (approve)
 
 🗣️ **Say after** (the honest result):
 > "Number two for our collection. In that earlier, measured version of the course, this layer also came out seven of seven against seven of seven: no measurable difference on this ticket. State is a bet on work that spans sessions. If your tasks fit in one session, you may not need it. If they don't, you just saw what it buys."
