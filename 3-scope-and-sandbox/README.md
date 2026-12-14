@@ -89,8 +89,25 @@ Stop. Don't build Feature 4 yet: we were only planning. Change nothing.
 ### 3.2 Scope, checked by code
 
 ```text
-I don't want the file list to be something a ticket asks for. I want code to check it. Three things. First, a feature_list.json with one feature in it, F4: its id, title, ticket, the commit we're on now as its base, passes set to false, no evidence yet, and its allowed_paths, the only files it may change: app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature. Second, a hook that checks every file edit before it happens, in harness/scope_guard.py, set up the same way as our other hooks. It always refuses a change to feature_list.json itself. And while a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing gets written, and the message starts with BLOCKED, names the file, the feature and the allowed paths, and tells you to stop and ask me if the ticket really needs that file. Third, change the settings so you have to ask me before editing anything in harness, in .claude, or feature_list.json.
+I don't want the ticket's file list to be just a request. I want code to check it. Start with a file that records which feature we're working on: feature_list.json, with one feature in it, F4. Give it an id, a title, the ticket, the commit we're on now as its base, passes set to false, and no evidence yet. The only files F4 may change are app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature.
 ```
+
+You should see `feature_list.json`, with F4, `"passes": false`, the current commit as its base,
+and the eight allowed paths.
+
+```text
+Now the check itself: a hook in harness/scope_guard.py that runs before every file edit, set up the same way as our other hooks. It always refuses a change to feature_list.json. While a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing is written, and the message starts with BLOCKED, names the file, the feature and its allowed files, and says to stop and ask me if the ticket really needs that file.
+```
+
+You should see `harness/scope_guard.py`, and a new hook in `.claude/settings.json` that runs it
+before every edit.
+
+```text
+Last, change the settings so you have to ask me before you edit anything in harness, in .claude, or feature_list.json.
+```
+
+You should see three new `ask` lines in `.claude/settings.json`: `harness`, `.claude` and
+`feature_list.json`.
 
 Notice what is *not* on the allowed list: `app/services/errors.py`, `app/api/errors.py`,
 `app/api/middleware.py`, `migrations/`. The feature needs none of them.

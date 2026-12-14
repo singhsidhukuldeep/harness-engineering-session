@@ -893,7 +893,10 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 
 👀 **You will see:** a list with `app/api/issues.py`, `app/services/issues.py`, the board's files and a test file. Look for either `errors.py` file (`app/services/errors.py` or `app/api/errors.py`), with words like "used by every endpoint" next to it. Claude may or may not include them: both outcomes teach.
 
-🗣️ **Say after**, if it lists a shared file: "There it is. The natural home for a new error, shared by every endpoint, and today nothing stops the edit." If it does not: "This time it chose to keep the error local. Good. Would it choose that every time, on every ticket, with every model? We are about to stop relying on the choice."
+🗣️ **Say after.** Two different things can be on screen, and only one is the point. Claude *noticing* that `errors.py` is shared is good: it understood the code. The point is what it *decides*.
+
+- **If an `errors.py` is on its list** (often with its own words, like "shared by every service and endpoint; the change only adds a class"): point at that line. "Look: Claude knows this file is shared by the whole app, and it plans to change it anyway, because it judged the change small. Maybe it's right this time. But who should decide what a ticket may touch: the agent's judgement, every time, or a rule we set once? Next step, we make it a rule."
+- **If it isn't:** "This time it chose to keep the error inside the feature. Good. But that was its choice too, and next time, or with another model, it might choose differently. Next step, we make it a rule."
 
 👉 **Do:** when Claude asks whether to go ahead, click **No, keep planning**. Not the *Yes* option: that approves the plan, and Claude starts building Feature 4 straight away, before the fence exists. Then use the mode selector under the prompt box to go back to Auto (or Manual, if that is what you were in).
 
@@ -910,19 +913,37 @@ Stop. Don't build Feature 4 yet: we were only planning. Change nothing.
 🗣️ **Say:**
 > "Two pieces. First, a list with one feature in it: the files it may change, and a field called `passes`, set to false, which means nobody has accepted this feature yet. Second, a hook that runs just *before* Claude edits a file. Claude Code hands it the details: which file, what change. If the script says no, the edit is cancelled, and Claude is told why." (If asked: the script says no by ending with exit code 2, and this kind of hook is called PreToolUse, meaning before a tool is used.)
 
+🗣️ **Say** as they paste: "Two words in the first prompt. The *base* is the saved snapshot, the commit, that the feature starts from: later we compare against it to see what the feature changed. and *active* means it is the feature we are working on now."
+
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-I don't want the file list to be something a ticket asks for. I want code to check it. Three things. First, a feature_list.json with one feature in it, F4: its id, title, ticket, the commit we're on now as its base, passes set to false, no evidence yet, and its allowed_paths, the only files it may change: app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature. Second, a hook that checks every file edit before it happens, in harness/scope_guard.py, set up the same way as our other hooks. It always refuses a change to feature_list.json itself. And while a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing gets written, and the message starts with BLOCKED, names the file, the feature and the allowed paths, and tells you to stop and ask me if the ticket really needs that file. Third, change the settings so you have to ask me before editing anything in harness, in .claude, or feature_list.json.
+I don't want the ticket's file list to be just a request. I want code to check it. Start with a file that records which feature we're working on: feature_list.json, with one feature in it, F4. Give it an id, a title, the ticket, the commit we're on now as its base, passes set to false, and no evidence yet. The only files F4 may change are app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature.
 ```
 
-🗣️ **Say** as they paste: "Two words in this prompt. The *base* is the saved snapshot, the commit, that the feature starts from: later we compare against it to see what the feature changed. *allowed_paths* is the list of files this feature may touch, and *active* means it is the feature we are working on now."
+👀 **You will see:** `feature_list.json`, with F4, `"passes": false`, the current commit as its base, and the eight allowed paths.
 
-🔧 **Claude should run:** `git rev-parse HEAD` (it prints the id of the current commit: the base) · writes `feature_list.json` and `harness/scope_guard.py` · edits `.claude/settings.json` (allow it when asked; in Auto mode there may be no question, because the 'always ask' rules only exist once this edit is saved)
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Now the check itself: a hook in harness/scope_guard.py that runs before every file edit, set up the same way as our other hooks. It always refuses a change to feature_list.json. While a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing is written, and the message starts with BLOCKED, names the file, the feature and its allowed files, and says to stop and ask me if the ticket really needs that file.
+```
+
+👀 **You will see:** `harness/scope_guard.py`, and a new hook in `.claude/settings.json` that runs it before every edit.
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Last, change the settings so you have to ask me before you edit anything in harness, in .claude, or feature_list.json.
+```
+
+👀 **You will see:** three new `ask` lines in `.claude/settings.json`: `harness`, `.claude` and `feature_list.json`.
+
+🔧 **Claude should run,** across the three prompts: `git rev-parse HEAD` (it prints the id of the current commit: the base) · writes `feature_list.json` and `harness/scope_guard.py` · edits `.claude/settings.json` (allow it when asked; in Auto mode there may be no question, because the 'always ask' rules only exist once this edit is saved)
 
 🔧 **What the reference does,** for you only: `feature_list.json` has a top-level `active` and a `features` list whose entries have `id`, `title`, `ticket`, `base`, `passes`, `evidence` and `allowed_paths`. The guard is a `PreToolUse` hook on the file-editing tools; it prints the reason and exits with code 2, which is how a hook cancels a tool call. Learners' versions may differ in shape, and that is fine as long as step 3.4 blocks.
 
-👀 **You will see:** `feature_list.json` with F4, `"passes": false` and eight allowed paths; a `PreToolUse` entry in the settings; three new `ask` rules.
+
 
 ⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
