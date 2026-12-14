@@ -269,7 +269,9 @@ Hey, can you check this codebase is ready? Install everything, run the tests, an
 👀 **You will see:** `144 passed`; `Contracts: 2 kept, 0 broken.`; `0001_initial (head)`.
 
 🗣️ **Say after:**
-> "A hundred and forty-four tests in a few seconds, no network, no API key. The layering check is house rule 6, and one migration head is house rule 7. Claude ran all of that without asking you, because the project's settings allow those commands. That settings file is part of the harness too, and you will add to it three times today."
+> "A hundred and forty-four tests in a few seconds, with no network and no API key. The other two commands check two of the project's rules, which you'll meet in a minute. The layering check, `lint-imports`, makes sure the code that answers requests never reaches into the database directly. The migration check, `alembic heads`, makes sure the changes to the database form one chain, with one newest end."
+>
+> "In Manual mode, Claude asked before each command in step 0.1, but not this time. The difference is a file in this project, `.claude/settings.json`. It lists the commands Claude may run without asking, says to ask before any commit, and says never to read `.env`. In Auto mode nothing asked either time, but the file still matters: its 'ask first' and 'never' lines hold in every mode, Auto included. That file is part of the harness too, and we add to it in chapters 2, 3 and 4."
 
 Anyone still installing pairs with a neighbour for chapter 1.
 

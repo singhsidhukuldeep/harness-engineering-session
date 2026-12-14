@@ -78,9 +78,15 @@ Claude installs the libraries, runs the tests, and runs the project's two other 
 
 If all four match, you are ready.
 
-Claude ran `uv sync` and the tests without asking you. That is not luck:
+The two other checks each guard one of the project's rules. `lint-imports` checks the layering:
+the code that answers requests never reaches into the database directly. `alembic heads` checks
+that the changes to the database form one chain, with one newest end.
+
+In Manual mode, Claude asked before each command in 0.1, but not here. That is not luck:
 [`teamtrack/.claude/settings.json`](../teamtrack/.claude/settings.json) allows those commands, asks
-before a commit, and denies reading `.env`. You will extend that file in chapters 2 to 4.
+before a commit, and denies reading `.env`. In Auto mode nothing asked either time, but the file
+still matters: its "ask" and "deny" lines hold in every mode, Auto included. You will extend that
+file in chapters 2 to 4.
 
 ---
 
