@@ -113,7 +113,7 @@ this: if you're still in the outer folder, Claude stops and tells you.
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`, and trust the folder when asked |
 | Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow. In Auto mode the panel shows "Blocked by auto mode … /permissions to review": Claude Code asks you about it when the answer ends, or type `/permissions` to review it. Allow it only if you asked for it |
 | prompt 0.1: Claude says today's branch already exists | you made it earlier today: stay on it |
-| a hook you just made does nothing | start a new conversation; if it still does nothing, type `/`, open **Hooks** and check it is listed |
+| a hook you just made does nothing | first send *Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.* If it isn't in `teamtrack`, open `teamtrack` and start a new conversation. Otherwise start a new conversation; if it still does nothing, type `/`, open **Hooks** and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |
 | Claude does not see a new skill | type `/reload-skills` |
 | the scope guard blocks something you want | you decide: edit `feature_list.json` yourself (Claude can't: the guard protects it), or tell Claude no |

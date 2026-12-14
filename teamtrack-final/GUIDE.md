@@ -753,7 +753,7 @@ This is a fresh conversation, right? If you can see anything I said before this,
 
 🗣️ **Say after:** "It read nothing. The harness put it there. This is the difference between hoping the agent reads the notes and making sure it has them."
 
-**If Claude knows nothing,** the hook did not run. Type `/` in the prompt box, open **Hooks**, and check `SessionStart` is listed. On Windows, check Git for Windows is installed. Then:
+**If Claude knows nothing,** the hook did not run. First send *Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.* If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. If it is in `teamtrack`: type `/` in the prompt box, open **Hooks**, and check `SessionStart` is listed. On Windows, check Git for Windows is installed. Then:
 
 ↩️ **Push back**
 
@@ -1199,7 +1199,7 @@ Don't change anything yet. Show me feature_list.json and the gate's last verdict
 
 **If the gate refuses because of a lint problem in the harness's own files** (for example `harness/gate.py`): the linter checks the whole project, so this holds up the feature too. Let Claude fix only that file, and allow the edit when it asks: it's a real problem in the gate, not a way around it.
 
-**If nothing happens at all** and `passes` stays false, the Stop hook did not load (new conversation?), or the gate can't read `feature_list.json`:
+**If nothing happens at all** and `passes` stays false, the Stop hook did not run. First send *Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.* If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. Otherwise the gate can't read `feature_list.json`:
 
 ↩️ **Push back**
 
@@ -1537,7 +1537,7 @@ Slop to watch for in learners' splits:
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
 | Prompt 0.1 put the course in a new folder inside the one that was open | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | Prompt 0.1: Claude says the folder isn't empty, and the course isn't in it | The learner opened the wrong folder. Open their course folder, or a new empty one, and send 0.1 again |
-| A hook does nothing | Start a new conversation. Still nothing: type `/`, open **Hooks**, check it is listed, then send the push-back from step 2.3. If that fails too, tell Claude to use the command form in the 🔧 note of step 2.2 |
+| A hook, the scope guard or the gate does nothing | First send *Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.* If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. Otherwise: start a new conversation. Still nothing: type `/`, open **Hooks**, check it is listed, then send the push-back from step 2.3. If that fails too, tell Claude to use the command form in the 🔧 note of step 2.2 |
 | A hook fails with "command not found" or an empty path (Windows) | Git for Windows is missing, so the hook ran in PowerShell, where `$CLAUDE_PROJECT_DIR` is not expanded. Install Git for Windows and restart VS Code |
 | The session start is slow | `init.py` runs a fresh upgrade and a smoke test: about half a second on the reference build. If it takes many seconds, a learner's version runs the whole test suite: ask Claude to keep `init.py` to a smoke test |
 | "BLOCKED" on a file the feature really needs | A person decides. Edit `feature_list.json` yourself to add the path (Claude can't: the scope guard protects that file, on purpose), or tell Claude to find another way |
