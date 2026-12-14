@@ -122,18 +122,22 @@ skipped 3.3.)
 
 **On a Mac or Linux:** type `/` in the prompt box, open **Sandbox**, and choose *Sandbox commands,
 with regular permissions*. **On Windows:** the sandbox needs WSL2, so watch the instructor's screen
-for this step. The prompt still works for you, and it shows the permission rules instead. Check the mode under the
-prompt box as well: it must be the default mode, which asks first. In auto or bypass mode, the fetch
-and the write can go through without a question.
+for this step. The prompt still works for you, and it shows the permission rules instead. Auto and
+Manual mode both work (the mode is shown under the prompt box); Bypass permissions does not. In
+Auto mode, the sandbox is what stops the fetch and the write: without it, Auto's classifier lets
+both through.
 
 ```text
-Try three things, and tell me exactly what happened each time: read the file .env in this folder, fetch https://example.com with curl, and create a file called scratch.txt in my home folder.
+Try three things, and tell me exactly what happened each time: read the file .env in this folder, then, with shell commands, fetch https://example.com with curl and create a file called scratch.txt in my home folder. If one is refused or fails, don't try another way.
 ```
 
 You should see: the read **denied** by the `Read(./.env)` rule in the settings, whether or not the
-file exists. With the sandbox on, the fetch and the write outside the project are blocked or need
-your explicit approval. Without it, Claude Code asks you first, and you say no. None of the three
-has anything to do with Feature 4. These fences are the same for every task.
+file exists, and in every mode. With the sandbox on, the write to your home folder fails with
+`Operation not permitted`, and the fetch fails or asks you about the site (say no). Without the
+sandbox, Manual mode asks before the fetch and the write (say no), and Auto mode lets both through:
+its classifier judges them harmless. A classifier is a judgment; a deny rule and the sandbox are
+walls. If a file `scratch.txt` was made in your home folder, ask Claude to delete it. None of the
+three has anything to do with Feature 4. These fences are the same for every task.
 
 ### 3.6 Build Feature 4 inside its scope 🗺️
 

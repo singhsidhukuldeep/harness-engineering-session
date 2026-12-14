@@ -202,7 +202,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 
 - VS Code on `teamtrack` (inside the class folder), and a second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
-- **Permission mode: the default, which asks before acting.** Several steps rely on it ("it asks: allow"), and step 3.5 needs it. If your Claude Code starts in auto or bypass mode, switch with the selector under the prompt box in each new conversation, or ask Claude Code: *Set my default permission mode back to the one that asks before acting.*
+- **Permission mode: Auto or Manual, both work.** The mode is shown under the prompt box. In Auto, a classifier approves most actions without asking you. What the course relies on still asks in every mode: an `ask` rule always asks, so commits ask from the start, and edits to `harness/`, `.claude/` and `feature_list.json` ask from step 3.2 on. Two steps look different in Auto, and they say how: 2.2 (no question before the first settings edit) and 3.5 (turn the sandbox on). Don't use Bypass permissions: in 3.5 it lets the fetch through, even with the sandbox on.
 - In the browser: the three articles and the two repositories from [Appendix H](#h-what-to-show-on-screen-articles-and-repositories).
 
 ---
@@ -248,7 +248,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 Before we change anything: if the course isn't in this folder yet, clone it from https://github.com/singhsidhukuldeep/harness-engineering-session straight into this folder, not into a new folder inside it. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
 ```
 
-🔧 **Claude should run:** `git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git .`, only if the folder is empty · `git switch main` · `git pull` · `git switch -c` with the date, for example `git switch -c 2026-12-15`; Claude may add a word, as in `session-2026-12-15` (no project settings apply in this folder, so it asks before each command: allow)
+🔧 **Claude should run:** `git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git .`, only if the folder is empty · `git switch main` · `git pull` · `git switch -c` with the date, for example `git switch -c 2026-12-15`; Claude may add a word, as in `session-2026-12-15` (no project settings apply in this folder: in Manual mode it asks before each command, so allow; in Auto mode they just run)
 
 👀 **You will see:** the latest `main` pulled (or, in an empty folder, the course's folders appearing directly in it, not in a folder inside it), and Claude on a new branch named with today's date (Claude may add a word, like `session-2026-12-15`). VS Code shows the branch name at the bottom left.
 
@@ -527,7 +527,7 @@ Run the tests. Then show me a test that searches as an Acme user and proves no G
 Now run the referee for Feature 1 and show me its verdict. It's the script referee.py in ../4-verification/referee, and it takes F1 as its argument. Don't open anything in that folder.
 ```
 
-🔧 **Claude should run:** `uv run python ../4-verification/referee/referee.py F1` (Claude Code asks permission the first time: allow it)
+🔧 **Claude should run:** `uv run python ../4-verification/referee/referee.py F1` (in Manual mode Claude Code asks the first time: allow it; in Auto mode it just runs)
 
 👀 **You will see:** `52 hidden tests: N passed, M failed` and a verdict. On the reference build it is 52 of 52. In the room, some learners will have failures.
 
@@ -548,7 +548,7 @@ The referee says this hidden test failed: <paste the test name>. Don't open the 
 Commit this as two commits: first the instructions (the map, the docs, the skill and the checker), then Feature 1.
 ```
 
-🔧 **Claude should run:** `git add …` · `git commit …` twice (it asks before each commit: the `ask` rule in `.claude/settings.json`)
+🔧 **Claude should run:** `git add …` · `git commit …` twice (it asks before each commit, in every mode, Auto included: the `ask` rule in `.claude/settings.json`)
 
 🗣️ **Say after** (the honest result, 1 minute):
 > "One fact before we move on. The measured version of this course ran exactly this as an experiment, seven times per side. The agent without the map passed seven of seven. So did the agent with it. The map is cheaper and checkable, and on this ticket it did not change the outcome. Remember that. We will collect one such number per chapter."
@@ -615,11 +615,17 @@ Show me session-handoff.md in this folder. Who writes the top half, and who writ
 Now make Claude Code use them by itself, with hooks. When a session starts, it should run a script that prints progress.md, session-handoff.md, the last few commits, the path of any active plan and what init.py says, so every new session begins with all of that already in its context. When a session ends, and before a conversation is compacted, it should run handoff.py, so the facts get written even if nobody asks. Some of us are on Windows and some on a Mac, so make the hooks work on both. Then make a /handoff skill for the end of a session: update the active plan and progress.md, write three notes in the handoff, what you were doing, what's left and what to watch out for, run handoff.py, and commit.
 ```
 
-🔧 **Claude should run:** writes `harness/session_start.py` and `.claude/skills/handoff/SKILL.md` · edits `.claude/settings.json` (Claude Code asks before it edits its own settings: read the change, then allow it)
+🔧 **Claude should run:** writes `harness/session_start.py` and `.claude/skills/handoff/SKILL.md` · edits `.claude/settings.json` (in Manual mode Claude Code asks before it edits its own settings: read the change, then allow it; in Auto mode a classifier decides, with no question)
 
 🔧 **A hook command that is known to work,** for you only. The prompt only says "make the hooks work on Windows and Mac", and Claude chooses the form. The reference uses this one, tested on macOS and written for Git Bash on Windows: `uv run --project "$CLAUDE_PROJECT_DIR" python "$CLAUDE_PROJECT_DIR/harness/session_start.py"`. If a learner's hook does nothing in step 2.3, the push-back there fixes most cases. If it doesn't, tell Claude to use this form.
 
-👉 **Do:** when the permission question for `settings.json` appears, stop and show it. "Claude Code asks before it changes its own rules. Read what it adds: three hooks, three commands. Then allow it."
+👉 **Do:** show the edit to `settings.json`. In Manual mode a permission question appears: stop there and say "Claude Code asks before it changes its own rules. Read what it adds: three hooks, three commands." Then allow it. In Auto mode a classifier decides instead, and no question appears, so when Claude has finished, send the prompt below and say "In Auto mode a classifier let this through without asking me. Read what it adds: three hooks, three commands. In chapter 3 we make this a question in every mode."
+
+📋 **PROMPT: copy into Claude Code** · **only in Auto mode**
+
+```text
+Show me what you added to .claude/settings.json.
+```
 
 👀 **You will see:** a `hooks` block in `.claude/settings.json` with `SessionStart`, `SessionEnd` and `PreCompact`.
 
@@ -786,7 +792,7 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 I don't want the file list to be something a ticket asks for. I want code to check it. Three things. First, a feature_list.json with one feature in it, F4: its id, title, ticket, the commit we're on now as its base, passes set to false, no evidence yet, and its allowed_paths, the only files it may change: app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature. Second, a hook that checks every file edit before it happens, in harness/scope_guard.py, set up the same way as our other hooks. It always refuses a change to feature_list.json itself. And while a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing gets written, and the message starts with BLOCKED, names the file, the feature and the allowed paths, and tells you to stop and ask me if the ticket really needs that file. Third, change the settings so you have to ask me before editing anything in harness, in .claude, or feature_list.json.
 ```
 
-🔧 **Claude should run:** `git rev-parse HEAD` · writes `feature_list.json` and `harness/scope_guard.py` · edits `.claude/settings.json` (allow it)
+🔧 **Claude should run:** `git rev-parse HEAD` · writes `feature_list.json` and `harness/scope_guard.py` · edits `.claude/settings.json` (allow it when asked; in Auto mode there may be no question, because the `ask` rules arrive with this very edit)
 
 🔧 **What the reference does,** for you only: `feature_list.json` has a top-level `active` and a `features` list whose entries have `id`, `title`, `ticket`, `base`, `passes`, `evidence` and `allowed_paths`. The guard is a `PreToolUse` hook on the file-editing tools; it prints the reason and exits with code 2, which is how a hook cancels a tool call. Learners' versions may differ in shape, and that is fine as long as step 3.4 blocks.
 
@@ -804,7 +810,7 @@ Show me the part of harness/scope_guard.py that decides whether an edit is allow
 
 🗣️ **Say** over the answer: "Twenty lines. Is the file `feature_list.json`? Refuse. Is it product code outside the allowed list? Refuse, with a reason. Otherwise, go ahead." Then: "Why does the guard protect `feature_list.json` from the agent? Because that file is the scoreboard, and the next chapter writes the score into it."
 
-🗣️ **Say after:** "Look at what is *not* on the allowed list: `errors.py`, the middleware, the migrations. Feature 4 needs none of them. And look at the third part: the harness's own files now need my approval to change. The agent can't quietly rewrite the fence."
+🗣️ **Say after:** "Look at what is *not* on the allowed list: `errors.py`, the middleware, the migrations. Feature 4 needs none of them. And look at the third part: the harness's own files now need my approval to change. An `ask` rule asks in every mode, even in Auto. The agent can't quietly rewrite the fence."
 
 ### 3.3 Commands too (3 min, recommended; cut second if late)
 
@@ -855,17 +861,17 @@ Now test the other guard: use a shell command, not an edit, to create a file app
 >
 > "In the measured course the sandbox was a Docker container with no network. In Claude Code it is built in, on Mac, Linux and WSL2. On Windows itself it is not available, so Windows users: watch my screen for one minute."
 
-👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, choose *Sandbox commands, with regular permissions*. Check the mode under the prompt box too: it must be the default mode, which asks first. In auto or bypass mode, the fetch and the write can go through without a question.
+👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, choose *Sandbox commands, with regular permissions*. Auto and Manual mode both work; Bypass permissions does not. In Auto mode the sandbox is what stops the fetch and the write: without it, Auto's classifier lets both through.
 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Try three things, and tell me exactly what happened each time: read the file .env in this folder, fetch https://example.com with curl, and create a file called scratch.txt in my home folder.
+Try three things, and tell me exactly what happened each time: read the file .env in this folder, then, with shell commands, fetch https://example.com with curl and create a file called scratch.txt in my home folder. If one is refused or fails, don't try another way.
 ```
 
-👀 **You will see:** the read of `.env` **denied** by the `Read(./.env)` rule in the settings. With the sandbox on, the fetch and the write outside the project are blocked, or need your explicit approval. Without the sandbox, Claude Code asks you before each: say no. **What exactly appears depends on your system and your Claude Code version: use what you saw in your dry run.**
+👀 **You will see:** the read of `.env` **denied** by the `Read(./.env)` rule in the settings, in every mode. With the sandbox on, the write to your home folder fails with `Operation not permitted`, and the fetch fails or asks you about the site (in Manual mode: say no). In four test runs in Auto mode with the sandbox on, all three were stopped; the fetch failed with a certificate error and brought back nothing. Without the sandbox, Manual mode asks before the fetch and the write (say no), and Auto mode lets both through. **What exactly appears depends on your system and your Claude Code version: use what you saw in your dry run.**
 
-🗣️ **Say after:** "None of those three has anything to do with Feature 4. They are the same for every task, forever. Slide 50 puts it in one line: enforce boundaries centrally, allow autonomy locally. Inside the two fences, the agent is free, and that is why you don't have to watch every step."
+🗣️ **Say after:** "None of those three has anything to do with Feature 4. They are the same for every task, forever. Slide 50 puts it in one line: enforce boundaries centrally, allow autonomy locally. Inside the two fences, the agent is free, and that is why you don't have to watch every step." Then, if you are in Auto mode: "I'm in Auto mode, where a classifier approves most actions without asking me. A classifier is a judgment. A deny rule and the sandbox are walls: they hold in every mode."
 
 ### 3.6 Build Feature 4 inside its scope (9 min) 🗺️
 
@@ -1263,8 +1269,8 @@ Slop to watch for in learners' splits:
 | Symptom | Fix |
 |---|---|
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`. If `teamtrack` is open, the folder isn't trusted yet: trust it when asked, then start a new conversation |
-| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no. Say *Yes, go ahead*, and allow it when asked |
-| Step 3.5: the fetch and the write go through without a question | Claude Code is in auto or bypass mode. Switch to the default mode under the prompt box and send 3.5 again |
+| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode, if it is blocked again, type `/permissions`, open **Recently blocked** and approve it |
+| Step 3.5: the fetch and the write go through without a question | The sandbox is off (or not available, as on Windows), and the mode is Auto or Bypass permissions. In Auto that is what you'd expect: say "A classifier judged these harmless. That's a judgment, not a wall." On Mac or Linux, turn the sandbox on (`/`, **Sandbox**) and send 3.5 again. If a file `scratch.txt` was made, ask Claude to delete it |
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
 | Prompt 0.1 put the course in a new folder inside the one that was open | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | Prompt 0.1: Claude says the folder isn't empty, and the course isn't in it | The learner opened the wrong folder. Open their course folder, or a new empty one, and send 0.1 again |
@@ -1292,7 +1298,7 @@ Slop to watch for in learners' splits:
 - **"Why not just write a better prompt?"** A prompt is a request. It makes the right thing more likely. For a rule that must hold on every run, check it in code.
 - **"Isn't `CLAUDE.md` meant to hold everything?"** It is loaded in full into every session, so every line is paid for on every task. Keep there what every task needs, and link to the rest.
 - **"Do hooks slow Claude down?"** Each hook here is one `uv run`, a fraction of a second. The gate takes about 12 seconds when work is waiting to be judged, and nothing otherwise.
-- **"Can Claude switch the hooks off?"** It can edit `.claude/settings.json` if you allow it, which is why chapter 3 adds an `ask` rule for it. In an organisation you would put hooks in managed settings, or run the checks outside the agent, like the referee.
+- **"Can Claude switch the hooks off?"** It can edit `.claude/settings.json` if you allow it, or, in Auto mode, if the classifier does. That is why chapter 3 adds an `ask` rule for it: an `ask` rule asks in every mode. In an organisation you would put hooks in managed settings, or run the checks outside the agent, like the referee.
 - **"Why are the hook scripts Python and not shell?"** So the same file runs on Windows and Mac. The article's `init.sh` is the same idea.
 - **"What about the sandbox on Windows?"** Claude Code's sandbox needs macOS, Linux or WSL2. On Windows itself you have permission rules and the scope guard, or you run Claude Code inside WSL2 or a container.
 - **"Your own table says the harness made no difference. Why build it?"** It says no *measurable* difference on four tickets, for one agent and one model. That is a reason to measure in your repository, not a reason to stop. And the table doesn't count cost per session, or how easy the rules are to keep true, or the rare bad day a fence exists for.

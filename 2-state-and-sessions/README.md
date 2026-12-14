@@ -91,7 +91,15 @@ Show me session-handoff.md in this folder. Who writes the top half, and who writ
 Now make Claude Code use them by itself, with hooks. When a session starts, it should run a script that prints progress.md, session-handoff.md, the last few commits, the path of any active plan and what init.py says, so every new session begins with all of that already in its context. When a session ends, and before a conversation is compacted, it should run handoff.py, so the facts get written even if nobody asks. Some of us are on Windows and some on a Mac, so make the hooks work on both. Then make a /handoff skill for the end of a session: update the active plan and progress.md, write three notes in the handoff, what you were doing, what's left and what to watch out for, run handoff.py, and commit.
 ```
 
-Claude Code asks before it edits its own settings. Read what it wants to add, then allow it.
+In Manual mode, Claude Code asks before it edits its own settings: read what it wants to add, then
+allow it. In Auto mode a classifier decides instead of asking, and usually lets the edit through,
+so when Claude has finished, ask:
+
+```text
+Show me what you added to .claude/settings.json.
+```
+
+Either way, you should see three hooks: `SessionStart`, `SessionEnd` and `PreCompact`.
 
 ### 2.3 Prove the hook works 🆕
 

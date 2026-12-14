@@ -103,7 +103,7 @@ finished solution and the referee's hidden tests, which Claude should not see.
 |---|---|
 | `uv` is not found | open a new terminal, and restart VS Code, after installing it |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`, and trust the folder when asked |
-| Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow |
+| Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow. In Auto mode, if it is blocked again, type `/permissions`, open **Recently blocked** and approve it |
 | prompt 0.1: Claude says today's branch already exists | you made it earlier today: stay on it |
 | a hook you just made does nothing | start a new conversation; if it still does nothing, type `/hooks` and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |

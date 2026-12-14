@@ -42,11 +42,11 @@ VS Code: *File → Open Folder* (the dialog has a *New Folder* button). Open the
 Before we change anything: if the course isn't in this folder yet, clone it from https://github.com/singhsidhukuldeep/harness-engineering-session straight into this folder, not into a new folder inside it. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
 ```
 
-Claude asks before each command: allow them. You should see the course arrive directly in the
-folder you opened (`0-setup` to `5-measure-it`, `teamtrack`, `teamtrack-final`), not in a new folder
-inside it, and Claude on a new branch named with the date, like `2026-12-15` (Claude may add a word, as in
-`session-2026-12-15`). VS Code shows the
-branch name at the bottom left. Everything you build goes on that branch, so `main` stays exactly
+In Manual mode Claude asks before each command: allow them. In Auto mode they just run. You should
+see the course arrive directly in the folder you opened (`0-setup` to `5-measure-it`, `teamtrack`,
+`teamtrack-final`), not in a new folder inside it, and Claude on a new branch named with the date,
+like `2026-12-15` (Claude may add a word, as in `session-2026-12-15`). VS Code shows the branch name
+at the bottom left. Everything you build goes on that branch, so `main` stays exactly
 as it is on GitHub.
 
 The session starts with this same prompt, in this same folder. The course is already there, so
