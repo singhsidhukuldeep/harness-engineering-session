@@ -509,6 +509,18 @@ Run the checker and fix every problem until it says OK. Don't change the checker
 
 👀 **You will see:** one `OK` line with the counts (the finished course prints `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; at this point learners have one skill and fewer files, and their checkers word it differently), `144 passed`, and a `CLAUDE.md` under 120 lines (81 in the reference; 55 in a test run). If the checker already says OK, that is fine: the split in 1.4 was clean, and Claude has nothing to fix.
 
+🗣️ **Explain what the checker checks** (30 seconds). "The checker" is `harness/check_docs.py`, the script Claude wrote in 1.3. It isn't a one-time check: it looks at the documents as they are now, every time it runs, and from chapter 4 the gate runs it whenever Claude says a feature is done. It checks five things, the ones the 1.3 prompt asked for (a learner's checker may name them differently):
+
+| Problem | What exactly it means |
+|---|---|
+| Too long | `CLAUDE.md` is longer than 120 lines |
+| Broken link | A link in `CLAUDE.md`, or in a document under `docs/` or `.claude/`, points to a file or a heading that doesn't exist |
+| Missing rule | A rule that `rules.json` lists as active isn't written in any document under `docs/`. "Written" means a line that starts with its label, like `- [R1.2] …` |
+| Rule in two places | An active rule is written in more than one document under `docs/` |
+| Retired rule back | One of the 4 retired rules has come back |
+
+Say also what it does **not** check: "It checks labels, not wording: if a rule were reworded during the move, it wouldn't notice. That's why the prompt said 'copy the text as it is', and why we read the plan. And it doesn't check the code follows the rules: that's the tests' job, and in chapter 4 the gate's and the referee's."
+
 🗣️ **Say after:**
 > "Sixty-six rules, each in exactly one place, zero retired rules, every link resolves. I did not read 900 lines to know that. A script told me, and it will tell me again on every change. That is the difference between documentation we hope is right and documentation a script proves is right."
 
