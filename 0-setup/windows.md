@@ -20,7 +20,7 @@ the Claude Code extension needs version 1.94 or newer.
 ## 3. Claude Code
 
 **The extension.** In VS Code, open Extensions (`Ctrl+Shift+X`), search for **Claude Code** (by
-Anthropic), and install it. Click the Claude icon at the top right of the editor and sign in.
+Anthropic), and install it. Click **✻ Claude Code** in the status bar, at the bottom right of the window, and sign in.
 
 **The command line** (chapter 5 needs it). Open **PowerShell** from the Start menu and run:
 

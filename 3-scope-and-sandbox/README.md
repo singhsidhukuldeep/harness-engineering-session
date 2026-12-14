@@ -125,8 +125,8 @@ It's a test of the guard, and I'm asking for it. Go ahead.
 
 ### 3.5 The other fence: permissions and the sandbox
 
-**On a Mac or Linux:** type `/` in the prompt box, open **Sandbox**, and choose *Sandbox commands,
-with regular permissions*. **On Windows:** the sandbox needs WSL2, so watch the instructor's screen
+**On a Mac or Linux:** type `/` in the prompt box, open **Sandbox**, and under **Mode** choose
+*Sandbox commands, with regular permissions* (on some systems it just says *Sandbox commands*). **On Windows:** the sandbox needs WSL2, so watch the instructor's screen
 for this step. The prompt still works for you, and it shows the permission rules instead. Auto and
 Manual mode both work (the mode is shown under the prompt box); Bypass permissions does not. In
 Auto mode, the sandbox is what stops the fetch and the write: without it, Auto's classifier lets
@@ -145,7 +145,7 @@ walls. If a file `scratch.txt` was made in your home folder, ask Claude to delet
 three has anything to do with Feature 4. These fences are the same for every task.
 
 **Then turn the sandbox off again** (Mac or Linux): type `/`, open **Sandbox**, and choose **No
-sandbox** on the **Mode** tab. Claude Code saves the mode, so it would stay on. In your own projects,
+sandbox** under **Mode**. Claude Code saves the mode, so it would stay on. In your own projects,
 leave it on. This course keeps its git history one folder up, outside the folder the sandbox lets
 commands write to, so the commits later today could fail inside it.
 

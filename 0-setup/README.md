@@ -34,7 +34,7 @@ neighbour until it resets.
 
 Make a new, empty folder for the course, in the folder where you keep your projects, and open it in
 VS Code: *File → Open Folder* (the dialog has a *New Folder* button). Open the Claude Code panel
-(the Claude icon at the top right of the editor) and paste your first prompt:
+(click **✻ Claude Code** in the status bar, at the bottom right of the window) and paste your first prompt:
 
 **0.1**
 
@@ -65,7 +65,7 @@ folder.
    window reloads.
 2. Check the top line of the file list on the left: it reads `TEAMTRACK`, and the first folder in
    the list is `.claude`.
-3. Open the Claude Code panel again (the Claude icon at the top right of the editor). This is a new
+3. Open the Claude Code panel again: click **✻ Claude Code** in the status bar, at the bottom right of the window. This is a new
    conversation.
 4. If VS Code or Claude Code asks whether you trust the folder, say yes. In a folder that isn't
    trusted, Claude Code ignores the project's settings, so the commands they allow would all ask

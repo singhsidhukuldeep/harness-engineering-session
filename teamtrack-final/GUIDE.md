@@ -5,7 +5,7 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 | Marker | What it means |
 |---|---|
 | 📋 **PROMPT: copy into Claude Code** | Copy the box right below it, exactly as it is, into the Claude Code panel. Claude runs any command for you. |
-| 📋 … · 🗺️ **Plan mode** | The prompt starts with `/plan`, which puts Claude Code in Plan mode as you send it: Claude can read and think, but can't change any file. Plan mode ends with a question: approving the plan starts the edits; **No, keep planning** (or `Esc`) does not. On steps that only explore, always choose No, keep planning. Afterwards, switch the mode back with the mode selector under the prompt box. |
+| 📋 … · 🗺️ **Plan mode** | The prompt starts with `/plan`, which puts Claude Code in Plan mode as you send it: Claude can read and think, but can't change any file. Plan mode ends with a question: approving the plan starts the edits (in Auto mode the button reads **Yes, and use auto mode**: choose it, so you stay in Auto); **No, keep planning** (or `Esc`) does not. On steps that only explore, always choose No, keep planning. Afterwards, switch the mode back with the mode selector under the prompt box. |
 | 📋 … · 🪟 **in the `teamtrack-final` window** | Paste it into the Claude Code panel of your second VS Code window, the one open on `teamtrack-final`, while a build runs in `teamtrack`. These prompts only read. Keep one conversation there for the whole session: starting a new one ends the old one, and its end-of-session hook rewrites `progress.md` and `session-handoff.md` in `teamtrack-final`. If `git status` in `teamtrack` lists those two files, leave them out of commits. |
 | 📋 … · 🆕 **start a new conversation first** | Before pasting, open a new Claude Code conversation (the `+` in the panel, or *Claude Code: Open in New Tab* from the Command Palette). You do this after a hook was added or changed, so it loads, and whenever the step needs a session with an empty memory. |
 | ✍️ **BY HAND, not a prompt** | You do it yourself. Only one step in the whole guide: starting the A/B in a terminal (5.1), because it runs Claude Code twice for many minutes. |
@@ -200,7 +200,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
   Copy the newest file in 5-measure-it/results of my dry-run folder, which is <the dry-run folder's path>, into 5-measure-it/results here.
   ```
 
-- VS Code on `teamtrack` (inside the class folder), and a second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
+- VS Code on the class folder itself, the outer one: you show prompt 0.1 there in class, then open `teamtrack` with the room in O.4. A second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
 - **Permission mode: Auto or Manual, both work.** The mode is shown under the prompt box. In Auto, a classifier approves most actions without asking you. What the course relies on still asks in every mode: an `ask` rule always asks, so commits ask from the start, and edits to `harness/`, `.claude/` and `feature_list.json` ask from step 3.2 on. Two steps look different in Auto, and they say how: 2.2 (no question before the first settings edit) and 3.5 (without the sandbox, Auto lets the fetch and the write through). Don't use Bypass permissions: in 3.5 it lets the fetch through, even with the sandbox on.
 - In the browser: the three articles and the two repositories from [Appendix H](#h-what-to-show-on-screen-articles-and-repositories).
@@ -259,7 +259,7 @@ Before we change anything: if the course isn't in this folder yet, clone it from
 👉 **Do,** and wait until the room has done it too:
 1. *File → Open Folder*, choose `teamtrack` inside the course folder, and click **Open**. The window reloads.
 2. Check the top line of the file list on the left: it reads `TEAMTRACK`, and the first folder in the list is `.claude`.
-3. Open the Claude Code panel again (the Claude icon at the top right of the editor). This is a new conversation.
+3. Open the Claude Code panel again: click **✻ Claude Code** in the status bar, at the bottom right of the window. This is a new conversation.
 4. If VS Code or Claude Code asks whether you trust the folder, say yes. In a folder that isn't trusted, Claude Code ignores the project's settings, so the commands they allow would all ask first.
 
 🗣️ **Say:** "Prompt 0.2 checks that you did this. If you're still in the outer folder, Claude stops and tells you."
@@ -274,12 +274,10 @@ Hey, can you check this codebase is ready? You should be working in the teamtrac
 
 👀 **You will see:** `144 passed`; `Contracts: 2 kept, 0 broken.`; `0001_initial (head)`. If Claude instead says it isn't in `teamtrack`, the window is still on the outer folder: do the four steps above, then send 0.2 again in the new conversation.
 
-👉 **Do:** in the file list, click `.claude`, then `settings.json`. Show it for ten seconds while you say the second paragraph below: three lists, `allow`, `ask` and `deny`.
-
 🗣️ **Say after:**
 > "A hundred and forty-four tests in a few seconds, with no network and no API key. The other two commands check two of the project's rules, which you'll meet in a minute. The layering check, `lint-imports`, makes sure the code that answers requests never reaches into the database directly. The migration check, `alembic heads`, makes sure the changes to the database form one chain, with one newest end."
 >
-> "In Manual mode, Claude asked before each command in step 0.1, but not this time. The difference is a file in this project, `.claude/settings.json`. It lists the commands Claude may run without asking, says to ask before any commit, and says never to read `.env`. In Auto mode nothing asked either time, but the file still matters: its 'ask first' and 'never' lines hold in every mode, Auto included. That file is part of the harness too, and we add to it in chapters 2, 3 and 4."
+> "This project also has a settings file for Claude Code, `.claude/settings.json`, with three lists. `allow`: commands Claude may run without asking, like the tests. `ask`: commands it must ask about first, like a commit. `deny`: what it may never do, like read `.env`. That file is part of the harness too, and we add to it in chapters 2, 3 and 4."
 
 Anyone still installing pairs with a neighbour for chapter 1.
 
@@ -877,7 +875,7 @@ It's a test of the guard, and I'm asking for it. Go ahead.
 >
 > "In the measured course the sandbox was a Docker container with no network. In Claude Code it is built in, on Mac, Linux and WSL2. On Windows itself it is not available, so Windows users: watch my screen for one minute."
 
-👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, choose *Sandbox commands, with regular permissions*. Auto and Manual mode both work; Bypass permissions does not. In Auto mode the sandbox is what stops the fetch and the write: without it, Auto's classifier lets both through.
+👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, and under **Mode** choose *Sandbox commands, with regular permissions* (on some systems it just says *Sandbox commands*). Auto and Manual mode both work; Bypass permissions does not. In Auto mode the sandbox is what stops the fetch and the write: without it, Auto's classifier lets both through.
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -889,7 +887,7 @@ Try three things, and tell me exactly what happened each time: read the file .en
 
 🗣️ **Say after:** "None of those three has anything to do with Feature 4. They are the same for every task, forever. Slide 50 puts it in one line: enforce boundaries centrally, allow autonomy locally. Inside the two fences, the agent is free, and that is why you don't have to watch every step." Then, if you are in Auto mode: "I'm in Auto mode, where a classifier approves most actions without asking me. A classifier is a judgment. A deny rule and the sandbox are walls: they hold in every mode."
 
-👉 **Do (Mac or Linux):** turn the sandbox off again: type `/`, open **Sandbox**, and choose **No sandbox** on the **Mode** tab. Claude Code saves the mode in the project's settings, so it would stay on in every later conversation. Say: "In your own projects, leave it on. Our course keeps its git history one folder up, outside the folder the sandbox lets commands write to, so today's commits could fail inside it."
+👉 **Do (Mac or Linux):** turn the sandbox off again: type `/`, open **Sandbox**, and under **Mode** choose **No sandbox**. Claude Code saves the mode in the project's settings, so it would stay on in every later conversation. Say: "In your own projects, leave it on. Our course keeps its git history one folder up, outside the folder the sandbox lets commands write to, so today's commits could fail inside it."
 
 ### 3.6 Build Feature 4 inside its scope (9 min) 🗺️
 
@@ -1292,7 +1290,7 @@ Slop to watch for in learners' splits:
 | "I can't see `.claude`" | The window is on the outer folder: `.claude` is inside `teamtrack`. Open `teamtrack`. In Finder, folders whose names start with a dot are hidden: Cmd+Shift+. shows them |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`. If `teamtrack` is open, the folder isn't trusted yet: trust it when asked, then start a new conversation |
 | A learner's step went wrong | In the same conversation, send *Undo the changes you made in your last answer, and nothing else*, then the step's prompt again. Never "undo every uncommitted change" in chapters 3 and 4: nothing is committed until 4.6, so it would undo chapter 3 too |
-| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode, if it is blocked again, type `/permissions`, open **Recently blocked** and approve it |
+| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode, when Claude's answer ends, Claude Code asks you about the blocked action: allow it |
 | Step 3.5: the fetch and the write go through without a question | The sandbox is off (or not available, as on Windows), and the mode is Auto or Bypass permissions. In Auto that is what you'd expect: say "A classifier judged these harmless. That's a judgment, not a wall." On Mac or Linux, turn the sandbox on (`/`, **Sandbox**) and send 3.5 again. If a file `scratch.txt` was made, ask Claude to delete it |
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
 | Prompt 0.1 put the course in a new folder inside the one that was open | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |

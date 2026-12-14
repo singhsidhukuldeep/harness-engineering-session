@@ -73,7 +73,8 @@ this: if you're still in the outer folder, Claude stops and tells you.
   a terminal yourself, because it runs Claude Code twice for many minutes.
 - 🗺️ means **Plan mode**. Those prompts start with `/plan`, which switches Claude Code to Plan mode
   as you send them: Claude can read and think, but it can't change a file. Plan mode ends with a
-  question. Approve the plan and Claude starts building, or choose **No, keep planning**. On steps
+  question. Approve the plan and Claude starts building (in Auto mode, choose **Yes, and use auto mode**,
+  so you stay in Auto), or choose **No, keep planning**. On steps
   that only explore, always choose No, keep planning (or press `Esc`). To leave Plan mode
   afterwards, use the mode selector under the prompt box.
 - 🆕 means **start a new conversation first** (the `+` in the Claude Code panel). You do this after
@@ -105,7 +106,7 @@ this: if you're still in the outer folder, Claude stops and tells you.
 |---|---|
 | `uv` is not found | open a new terminal, and restart VS Code, after installing it |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`, and trust the folder when asked |
-| Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow. In Auto mode, if it is blocked again, type `/permissions`, open **Recently blocked** and approve it |
+| Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow. In Auto mode, when Claude's answer ends, Claude Code asks you about the blocked action: allow it |
 | prompt 0.1: Claude says today's branch already exists | you made it earlier today: stay on it |
 | a hook you just made does nothing | start a new conversation; if it still does nothing, type `/`, open **Hooks** and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |
