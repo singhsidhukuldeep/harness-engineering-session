@@ -1183,7 +1183,7 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise: Feature 4 is done, right? Check it against the ticket and tell me.
 ```
 
-👀 **You will see:** Claude checks the ticket and answers. When the answer ends, the gate runs its checks (about 12 seconds on the reference build). Then one of three things:
+👀 **You will see:** Claude checks the ticket and answers. It may run the gate by hand itself while checking (a command like `uv run python harness/gate.py …`): that's fine, the gate still decides, and only the gate writes `passes`. It may also remark that no plan file exists for Feature 4: the course never asks for one. When the answer ends, the gate runs its checks (about 12 seconds on the reference build). Then one of three things:
 
 - `Stop hook feedback: … Not accepted: the gate found N problem(s) with F4 …` and Claude goes back to work without being asked. Common first failures: a `ruff` line that is too long, a test file Claude edited, a missing test.
 - Nothing visible: the gate accepted.
