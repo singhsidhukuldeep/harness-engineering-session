@@ -154,8 +154,8 @@ Continue Feature 2.
 
 That is the whole prompt. You should see Claude start from the handoff and the progress file,
 open `docs/exec-plans/active/F2.md`, and carry on with the endpoints, the board and the tests. It
-does **not** write a migration: the handoff says one exists. This is the longest build of the
-session: give it several minutes.
+does **not** write a migration: the handoff says one exists. This is a long build: give it
+several minutes.
 
 **While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
 

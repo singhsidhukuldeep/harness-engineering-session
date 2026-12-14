@@ -80,7 +80,7 @@ code passes the tests. Mutants tell you whether the tests are worth passing.
 ### 4.1 Build the gate
 
 ```text
-Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand to see the verdict without changing anything. Only the gate may write feature_list.json.
+Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
 ```
 
 Claude Code asks before it edits `harness/` and the settings: that is the `ask` rule from chapter 3.
@@ -153,14 +153,17 @@ house-rules-reviewer to review Feature 4.*
 Show me the house-rules-reviewer in .claude/agents. What are the first two things it does? Don't change anything.
 ```
 
-### 4.6 Decide, fix, and let the gate decide again
+### 4.6 Decide, fix, and check again
 
 You now have three lists: the referee's failed tests, the surviving mutants, and the reviewer's
 findings. Some findings will be wrong. You decide which are real.
 
 ```text
-So that's what the referee, the planted bugs and the reviewer found. For each finding you agree with, first write a test of our own that fails because of it, then fix the code. Don't open the referee's files. Then finish, and let the gate decide.
+So that's what the referee, the planted bugs and the reviewer found. For each finding you agree with, first write a test of our own that fails because of it, then fix the code. Don't open the referee's files. Then run all our tests.
 ```
+
+If Feature 4 has not passed yet, the gate checks again when Claude stops. If it already passed, the
+gate stays quiet: it judges a feature until it passes. The referee's second run is then the verdict.
 
 ```text
 Run the referee for Feature 4 once more. Then commit Feature 4 together with the harness changes, and run the handoff skill.

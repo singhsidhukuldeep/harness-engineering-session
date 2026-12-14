@@ -121,7 +121,7 @@ keeps only the caller's org. Forget it once, and Acme reads Globex's issues.
 | 0.1: Claude says the folder isn't empty, and the course isn't in it | Make a new, empty folder, open it, and send 0.1 again |
 | 0.1: Claude says today's branch already exists | You made it earlier today: stay on it |
 | `uv sync` fails behind a company proxy | Ask your IT team for the proxy setting, then set `HTTPS_PROXY` before `uv sync` |
-| The tests fail | Run `git status`. If files are changed, run `git restore .` and try again |
+| The tests fail | Send: *Undo every uncommitted change, then run the tests again.* Nothing of yours is lost: you haven't started yet |
 
 ---
 

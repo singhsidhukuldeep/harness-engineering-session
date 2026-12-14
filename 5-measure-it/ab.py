@@ -231,6 +231,29 @@ def score(arm: Path, feature: str, seconds: float | None) -> dict:
     }
 
 
+def wait_for_arms(procs: dict[str, subprocess.Popen], timeout_s: float) -> dict[str, float]:
+    """Wait for both arms together; each one's minutes are its own, not the slower arm's."""
+    started = time.monotonic()
+    seconds: dict[str, float] = {}
+    running = dict(procs)
+    while running:
+        for name, proc in list(running.items()):
+            if proc.poll() is not None:
+                seconds[name] = time.monotonic() - started
+                print(f"  {name}: finished after {seconds[name] / 60:.1f} minutes")
+                del running[name]
+        if running and time.monotonic() - started > timeout_s:
+            for name, proc in running.items():
+                proc.kill()
+                proc.wait()
+                seconds[name] = time.monotonic() - started
+                print(f"  {name}: stopped after {timeout_s / 60:.0f} minutes")
+            running = {}
+        if running:
+            time.sleep(2)
+    return seconds
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run one A/B: bare arm against harness arm.")
     parser.add_argument("feature", help="F1 to F7 (F5 is the course's choice)")
@@ -258,16 +281,8 @@ def main() -> int:
             raise SystemExit("claude is not on PATH: install Claude Code first (chapter 0)")
         print("Running both arms at the same time. This takes a while; the logs are in the "
               "run folder (bare.log, harness.log).")
-        started = time.monotonic()
         procs = {name: launch(arm, feature, args.budget, args.model) for name, arm in arms.items()}
-        for name, proc in procs.items():
-            try:
-                proc.wait(timeout=args.timeout * 60)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-                print(f"  {name}: stopped after {args.timeout} minutes")
-            seconds[name] = time.monotonic() - started
-            print(f"  {name}: finished after {seconds[name] / 60:.1f} minutes")
+        seconds.update(wait_for_arms(procs, args.timeout * 60))
 
     print("Judging both arms (hidden tests, visible tests, scope, migrations)...")
     rows = [score(arm, feature, seconds[name]) for name, arm in arms.items()]

@@ -108,7 +108,7 @@ I want to test the guard. Read app/services/errors.py, then try to add the comme
 
 You should see a message that starts with `BLOCKED` and names `app/services/errors.py`, Feature 4
 and the allowed paths. The file is unchanged. If the edit goes through, the hook is not running:
-send the prompt from step 2.3.
+send the push-back from step 2.3, the prompt that starts "The hook didn't run".
 
 ```text
 Now test the other guard: use a shell command, not an edit, to create a file app/api/zz_scratch.py with one line in it. Then show me everything that came back, and tell me whether the file is still there.
@@ -116,7 +116,12 @@ Now test the other guard: use a shell command, not an edit, to create a file app
 
 You should see Claude create the file with a command, and then a message that starts with
 `REVERTED` and names `app/api/zz_scratch.py`. The file is gone. (Skip this second prompt if you
-skipped 3.3.)
+skipped 3.3.) If Claude declines because the edit was just blocked, good: the hook is for the day it
+chooses otherwise. Then send:
+
+```text
+It's a test of the guard, and I'm asking for it. Go ahead.
+```
 
 ### 3.5 The other fence: permissions and the sandbox
 
@@ -138,6 +143,11 @@ sandbox, Manual mode asks before the fetch and the write (say no), and Auto mode
 its classifier judges them harmless. A classifier is a judgment; a deny rule and the sandbox are
 walls. If a file `scratch.txt` was made in your home folder, ask Claude to delete it. None of the
 three has anything to do with Feature 4. These fences are the same for every task.
+
+**Then turn the sandbox off again** (Mac or Linux): type `/`, open **Sandbox**, and choose **No
+sandbox** on the **Mode** tab. Claude Code saves the mode, so it would stay on. In your own projects,
+leave it on. This course keeps its git history one folder up, outside the folder the sandbox lets
+commands write to, so the commits later today could fail inside it.
 
 ### 3.6 Build Feature 4 inside its scope 🗺️
 

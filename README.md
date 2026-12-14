@@ -55,7 +55,7 @@ Then make a new, empty folder for the course, in the folder where you keep your 
 in VS Code, and give Claude Code [prompt 0.1](0-setup/README.md#get-the-course-on-a-branch-for-the-day).
 It gets the course into that folder, with the latest `main`, on a branch named with the date. Then
 open the `teamtrack` folder inside it and run the check, prompt 0.2: it must end with
-**`144 passed`**. No network, no key, about 5 seconds.
+**`144 passed`**. The tests need no network and no key, and take about 5 seconds.
 
 From then on, open the **`teamtrack`** folder in VS Code, not the outer folder; prompt 0.1 is the
 only one you give in the outer folder. Claude Code works on the folder
@@ -88,7 +88,8 @@ finished solution and the referee's hidden tests, which Claude should not see.
   own build runs: it shows you the finished version of what you are building. These prompts only
   read. Keep one conversation in that window all session. Its end-of-session hook changes two
   files in `teamtrack-final`: leave those out of your commits.
-- **Commit at the end of every chapter.** Later chapters compare your work against the last commit.
+- **Commit at the end of each chapter,** except chapter 3: its work is committed at the end of
+  chapter 4, once it has been checked. Later chapters compare your work against the last commit.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
 
 | Ask Claude Code | It runs |
@@ -97,7 +98,7 @@ finished solution and the referee's hidden tests, which Claude should not see.
 | *Check the layering.* | `uv run lint-imports` |
 | *How many migration heads are there?* | `uv run alembic heads` |
 | *Run the referee for Feature 1: referee.py in ../4-verification/referee, with F1.* | `uv run python ../4-verification/referee/referee.py F1` |
-| *Undo every uncommitted change.* | `git restore .` then `git clean -fd` |
+| *Undo the changes you made in your last answer, and nothing else.* | `git restore` on the files that answer changed, and deletes the files it created |
 
 | If… | then… |
 |---|---|
@@ -105,7 +106,7 @@ finished solution and the referee's hidden tests, which Claude should not see.
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`, and trust the folder when asked |
 | Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow. In Auto mode, if it is blocked again, type `/permissions`, open **Recently blocked** and approve it |
 | prompt 0.1: Claude says today's branch already exists | you made it earlier today: stay on it |
-| a hook you just made does nothing | start a new conversation; if it still does nothing, type `/hooks` and check it is listed |
+| a hook you just made does nothing | start a new conversation; if it still does nothing, type `/`, open **Hooks** and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |
 | Claude does not see a new skill | type `/reload-skills` |
 | the scope guard blocks something you want | you decide: edit `feature_list.json` yourself (Claude can't: the guard protects it), or tell Claude no |
@@ -113,11 +114,14 @@ finished solution and the referee's hidden tests, which Claude should not see.
 
 ### If a step goes wrong
 
-Undo it, then run the step's prompt again:
+In the same conversation, undo that step, then run its prompt again:
 
 ```text
-Undo every uncommitted change.
+Undo the changes you made in your last answer, and nothing else.
 ```
+
+Don't ask Claude to undo every uncommitted change: in chapters 3 and 4 nothing is committed until
+the end of chapter 4, so that would undo chapter 3 as well.
 
 If you fall a whole chapter behind, pair with a neighbour and follow on their screen until the
 next chapter starts. Don't copy from `teamtrack-final`: building it yourself, through Claude Code,
