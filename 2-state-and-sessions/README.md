@@ -35,7 +35,7 @@ session clean from what was written.
 | File | Job | Who writes it |
 |---|---|---|
 | `harness/init.py` | Is the project workable right now? One migration head, a fresh upgrade, a smoke test. Run it before any code | The harness |
-| `progress.md` | Done, in progress, next, and a log of sessions | Both |
+| `progress.md` | Done, in progress, next | The agent |
 | The exec plan, `docs/exec-plans/active/F2.md` | The steps, the decisions, the surprises, and where to restart | The agent |
 | `session-handoff.md` | What the last session left behind | Two owners: the harness writes the facts, the agent writes its notes |
 
@@ -74,7 +74,7 @@ from only the plan and no other work.*
 Stay in the same conversation, the one you started at 1.7. The next new one is at 2.3.
 
 ```text
-Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next, and a session log at the bottom; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it adds one line to the session log, never touches your notes, and it has to be quick. Run both and show me what they print.
+Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it never touches your notes, and it has to be quick. Run both and show me what they print.
 ```
 
 You should see one line from `init.py` that says OK and names the one migration head,
@@ -86,11 +86,11 @@ a new worker starting a new shift, so the old shift leaves notes.
 
 | File | Think of it as | What's inside |
 |---|---|---|
-| `progress.md` | The whiteboard on the wall | Three lists: **Done**, **In progress**, **Next**. At the bottom, a log: one line each time the facts are printed |
+| `progress.md` | The whiteboard on the wall | Three lists, written by Claude: **Done**, **In progress**, **Next** |
 | `session-handoff.md` | The handover note | **Top half:** facts, printed by a script from git (recent commits, changes not committed yet). **Bottom half:** Claude's own notes for the next shift |
 | `docs/exec-plans/` | The job folder | One plan per feature. Empty for now: the first plan is written in 2.4 |
 | `harness/init.py` | The safety check before work starts | Checks the project works. Prints `OK`, or `FAILED` and why |
-| `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note, and adds the line to the log |
+| `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note |
 
 **How the two scripts work.** They are plain programs, not AI. Claude wrote them, but once written they run without Claude and follow fixed steps, so the same project always gives the same result. That is why the facts come from scripts and the notes from Claude.
 
@@ -106,7 +106,6 @@ a new worker starting a new shift, so the old shift leaves notes.
 1. It asks git three questions: which branch am I on, what are the last five commits, which files are changed but not committed.
 2. It reads the migration heads from the `migrations` folder.
 3. It writes those answers, with the time, into the top half of `session-handoff.md`: it finds its own section and replaces only that, so Claude's notes stay untouched.
-4. It adds one line to the log at the bottom of `progress.md`.
 
 No AI and no memory: just git and the files. That's why it can't forget or make anything up.
 

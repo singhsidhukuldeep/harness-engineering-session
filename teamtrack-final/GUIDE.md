@@ -658,7 +658,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next, and a session log at the bottom; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it adds one line to the session log, never touches your notes, and it has to be quick. Run both and show me what they print.
+Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it never touches your notes, and it has to be quick. Run both and show me what they print.
 ```
 
 🔧 **Claude should run:** writes `progress.md`, `session-handoff.md`, `docs/exec-plans/README.md`, `harness/init.py`, `harness/handoff.py` · `uv run python harness/init.py` · `uv run python harness/handoff.py`
@@ -669,11 +669,11 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 
 | File | Think of it as | What's inside |
 |---|---|---|
-| `progress.md` | The whiteboard on the wall | Three lists: **Done**, **In progress**, **Next**. At the bottom, a log: one line each time the facts are printed |
+| `progress.md` | The whiteboard on the wall | Three lists, written by Claude: **Done**, **In progress**, **Next** |
 | `session-handoff.md` | The handover note | **Top half:** facts, printed by a script from git (recent commits, changes not committed yet). **Bottom half:** Claude's own notes for the next shift |
 | `docs/exec-plans/` | The job folder | One plan per feature. Empty for now: the first plan is written in 2.4 |
 | `harness/init.py` | The safety check before work starts | Checks the project works. Prints `OK`, or `FAILED` and why |
-| `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note, and adds the line to the log |
+| `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note |
 
 🗣️ **How the two scripts work.** They are plain programs, not AI. Claude wrote them, but once written they run without Claude and follow fixed steps, so the same project always gives the same result. That is why the facts come from scripts and the notes from Claude.
 
@@ -689,12 +689,13 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 1. It asks git three questions: which branch am I on, what are the last five commits, which files are changed but not committed.
 2. It reads the migration heads from the `migrations` folder.
 3. It writes those answers, with the time, into the top half of `session-handoff.md`: it finds its own section and replaces only that, so Claude's notes stay untouched.
-4. It adds one line to the log at the bottom of `progress.md`.
 
 No AI and no memory: just git and the files. That's why it can't forget or make anything up.
 
 🗣️ **Say:**
 > "Claude forgets everything between conversations, like a new worker starting a new shift. So the old shift leaves notes. A whiteboard: done, doing, next. A handover note: the top half is facts a script prints from git, so they're there even if Claude is cut off mid-sentence; the bottom half is Claude's own notes. A folder with the plan for each feature. And a safety check that has to say OK before anyone starts work. Right now Claude ran the two scripts because we asked. In the next step we make them run by themselves."
+
+**For you, if asked who keeps the handover note's two halves apart:** three things. The 2.1 prompt told Claude ("a machine summary that only a script writes, and notes from the agent"); Claude writes labels saying so into the file itself, and from 2.2 every new session is shown that file at the start; and the script only ever replaces its own half, so if Claude edited the top half, the next run would overwrite it with fresh facts.
 
 **For you, if asked:** the safety check means exactly one migration head, the migrations run on a fresh empty database, and the app starts. The scripts live in `harness/`, the two notes in the `teamtrack` folder itself, the plans in `docs/exec-plans/`; all are committed with the chapter and stay on the laptop. If the handover note lists commits that aren't the learner's: git history belongs to the whole course folder, so the course's own latest commits show up too.
 
