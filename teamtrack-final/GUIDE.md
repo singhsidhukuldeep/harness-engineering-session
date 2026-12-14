@@ -929,6 +929,12 @@ Make a file, feature_list.json, that says we're working on Feature 4: the files 
 
 👀 **You will see:** `feature_list.json`, with F4, `"passes": false`, the current commit as its base, and the eight allowed paths.
 
+👉 **Do, before the next prompt:** read the list aloud and check it matches the ticket's list. **`errors.py` must not be on it.** "A fence is only as good as the list behind it: if the agent writes its own list, it can give itself permission for anything. The list comes from the ticket, and we check it." If the list has anything else on it, send:
+
+```text
+Take out of feature_list.json every file that isn't in the ticket's list.
+```
+
 📋 **PROMPT: copy into Claude Code**
 
 ```text
@@ -1101,10 +1107,37 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 🗣️ **Say:**
 > "The first evaluator is a gate. Claude Code has a hook called Stop: it runs every time Claude finishes a turn. If that hook exits with code 2, Claude Code doesn't let the turn end. It hands the hook's message back to Claude, and Claude keeps working. So saying 'done' no longer ends anything. It starts a check."
 
+🗣️ **Explain the eight checks before the first prompt** (one minute): this is what "all our checks" means.
+
+| Check | What it means | Where it comes from |
+|---|---|---|
+| Files on the allowed list | Every changed file under `app/`, `migrations/` or `tests/` is on the feature's list in `feature_list.json` | Chapter 3's permit |
+| New tests were added | The change includes at least one new test | So "done" comes with proof |
+| No old test changed | No existing test was edited or deleted | So Claude can't pass by weakening a test |
+| The tests pass | The whole test suite runs green | The tests |
+| Layering check | The code that answers requests never talks to the database directly | House rule 6, the check from 0.2 |
+| `init.py` | One migration head, the migrations run on an empty database, the app starts | House rule 7, chapter 2's health check |
+| Docs checker | Rules complete and in one place, links working, `CLAUDE.md` short | Chapter 1's checker |
+| Linter | Code style is clean, for example no lines too long | The linter, run since 1.8 |
+
+It runs every time Claude finishes an answer, and skips itself if the feature has already passed or no code has changed.
+
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file under app, migrations or tests is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
+Right now you decide when a feature is done. Let's add a check you don't own: a script, harness/gate.py, that runs as a hook every time you finish an answer. If the active feature hasn't passed yet and its code has changed since the starting commit, it runs all our checks: the changed files are on the feature's allowed list, new tests were added and no old test was changed, and the tests, the layering check, init.py, the docs checker and the linter all pass.
+```
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+If a check fails, you don't get to stop: the gate says Not accepted, with what failed, and you keep working. After three refusals in a row it lets you stop and marks the feature as not accepted. If everything passes, the gate, not you, sets passes to true in feature_list.json, with the time, the commit and the test counts.
+```
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Last, keep the gate's latest verdict in a file, and give me a way to run the gate by hand.
 ```
 
 🔧 **Claude should run:** writes `harness/gate.py` · edits `.claude/settings.json` to add the `Stop` hook (it asks for both, because of chapter 3's `ask` rule: read, then allow)
@@ -1112,6 +1145,17 @@ Right now you decide when a feature is done, and you grade your own work. Let's 
 🔧 **What the reference does,** for you only: a `Stop` hook that prints "Not accepted …" and exits with code 2, which is how a hook keeps Claude working; the last verdict in `.harness/gate-last.json`; and `uv run python harness/gate.py --report` to run it by hand.
 
 👀 **You will see:** `harness/gate.py` and a `Stop` hook in the settings. Claude Code may load the new hook at once: then the gate already runs when this answer ends, and either says "Not accepted" (Claude keeps working) or accepts and sets `passes` to true. Both are fine: 4.2 shows where it stands.
+
+🗣️ **Explain what 4.1 created** (30 seconds):
+
+| File | What it is | When it's used | At work: push? |
+|---|---|---|---|
+| `harness/gate.py` | The gate: it checks the feature when Claude says it's done | By itself, every time Claude finishes an answer: a hook in `.claude/settings.json` (the `Stop` hook) runs it | **Yes**, the team reviews it like code |
+| A verdict file (in the reference, `.harness/gate-last.json`) | The gate's latest result: accepted or not, and why | You read it, or run the gate by hand | **No**: scratch, ignored by git |
+| `.claude/settings.json` | Gains one hook: run the gate when Claude stops | Claude Code reads it at the start of every conversation, so the gate runs from the next new conversation | **Yes** |
+| `feature_list.json` | Not new. The gate writes `passes: true` and the evidence into it, when every check passes | Read by the guard and the gate | **No**: one person's current ticket |
+
+In class nothing is pushed: learners commit on their laptop in 4.6.
 
 ⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
@@ -1123,7 +1167,7 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 
 👀 **You will see:** eight checks: scope, tests added, existing tests unchanged, the tests, layering, migrations, docs, lint.
 
-🗣️ **Say** as you read the list aloud, slowly: "Eight checks, cheapest first. Notice what kind they are. Chapter 1's checker is in here (Claude may call it `docs`). Chapter 2's `init.py` is in here (`r7-migrations`: house rule 7). Chapter 3's scope is in here. The gate is where the other layers get enforced at the one moment that matters." Then: "And notice the last sentence of the prompt. Claude can't write `feature_list.json`: the scope guard refuses it. The gate is a script, not Claude, so it can. The score is written by the gate, a script, not by the player."
+🗣️ **Say** as you read the list aloud, slowly: "Eight checks, cheapest first. Notice what kind they are. Chapter 1's checker is in here (Claude may call it `docs`). Chapter 2's `init.py` is in here (`r7-migrations`: house rule 7). Chapter 3's scope is in here. The gate is where the other layers get enforced at the one moment that matters." Then: "And notice who writes the result. Claude can't write `feature_list.json`: the scope guard refuses it. The gate is a script, not Claude, so it can. The score is written by the gate, a script, not by the player."
 
 🙋 **Ask the room:** "Why does the gate give up after three refusals?" (A check that can never be satisfied would loop forever. It lets the session stop, and records the feature as *not accepted*: an honest failure beats a hung session.)
 
@@ -1175,7 +1219,7 @@ Show me feature_list.json and the gate's last verdict.
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Now the referee, which neither you nor the gate can see into. Run it for Feature 4 and show me the verdict: referee.py in ../4-verification/referee, with F4. Don't open anything in that folder.
+Now run the referee for Feature 4 and show me its verdict: referee.py in ../4-verification/referee, with F4. Don't open anything in that folder.
 ```
 
 👀 **You will see:** `67 hidden tests: N passed, M failed`, the names of failed tests, and `Verdict: PASS` or `FAIL`. The reference build passes 67 of 67. In the room, expect a spread. If Claude already ran the referee on its own earlier (it may, after seeing you run it in chapters 1 and 2), say so: it chose to look, and the gate still can't see those tests.
@@ -1184,6 +1228,8 @@ Now the referee, which neither you nor the gate can see into. Run it for Feature
 
 🗣️ **Say after:**
 > "This is the result the measured course got, and it is the most important number of the day. With all four layers on, on this ticket, four agent runs each failed at least one hidden test: zero of four passed. (Our reference build passes because it is the worked answer, not an agent's run.) The gate passed everything it could see. The hidden tests still found something. A gate built from visible checks can't see what those checks don't cover. That is not an argument against gates. It is the argument for keeping some checks where the agent can't reach them."
+
+🗣️ **No new files in 4.3 and 4.4:** the referee and the planted bugs work on a temporary copy of the project, somewhere else, and change nothing in it.
 
 ### 4.4 Planted bugs: would the tests notice? (3 min, cut fourth if late)
 
@@ -1194,7 +1240,7 @@ Now the referee, which neither you nor the gate can see into. Run it for Feature
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Would our tests even notice a bug? In the same folder as the referee there's mutants.py: run it with F4. It plants small bugs one at a time and runs our tests against each one. Show me the result, and for every bug that survived, tell me which test we're missing.
+Would our tests even notice a bug? Run mutants.py, next to the referee, with F4. It plants small bugs one at a time and runs our tests against each. Show me the result, and for each bug our tests missed, tell me which test we should add.
 ```
 
 👀 **You will see:** `Mutants for F4: N of 6 planted bugs caught`, with one line per mutant: *caught*, *survived* or *skipped* (skipped: the line it plants the bug in isn't in the learner's code any more). The reference build catches 6 of 6. It takes about 10 seconds.
@@ -1208,14 +1254,16 @@ Would our tests even notice a bug? In the same folder as the referee there's mut
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Make a subagent called house-rules-reviewer: a reviewer with a fresh context that never edits a file. It reviews the uncommitted change against the house rules and the team's conventions, starting from the map in CLAUDE.md, quotes file:line and the rule's tag for every finding, and rates each one must-fix, should-fix or nit. Then ask it to review Feature 4.
+Make a reviewer: a subagent called house-rules-reviewer that never edits files. It reviews our uncommitted changes against the house rules in our docs, and for each problem gives the file and line, the rule, and how serious it is. Then ask it to review Feature 4.
 ```
 
-🗣️ **Say:** "A fresh context means it starts with an empty memory. A nit is a small style point."
+🗣️ **Say:** "A subagent is a separate Claude with its own instructions and an empty memory. This one only reads and reports."
 
 🔧 **Claude should run:** writes `.claude/agents/house-rules-reviewer.md` (it asks: allow) · starts the subagent, which runs `git status`, `git diff` and reads files
 
 👀 **You will see:** a table of findings with severity, rule tag and file:line, and a one-line verdict. A new subagent is picked up within a few seconds; if Claude says it can't find it, or uses Claude Code's built-in helper instead of your reviewer, start a new conversation and send: *Ask the house-rules-reviewer to review Feature 4.*
+
+🗣️ **Explain the new file:** `.claude/agents/house-rules-reviewer.md` is the reviewer: a short instruction file. Claude Code picks up anything in `.claude/agents/` by itself, as a subagent Claude can call. It reads the change and the rules, reports, and never edits. At work it is pushed with the other tools, so the whole team has the same reviewer.
 
 ⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
@@ -1251,7 +1299,7 @@ So that's what the referee, the planted bugs and the reviewer found. For each fi
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Add a short section to CLAUDE.md about our harness: what's in the harness folder, how to run the checker, init and the gate by hand, and that feature_list.json, harness and .claude must never be edited to get a change through. Keep CLAUDE.md under 120 lines, then run the checker.
+Add a short section to CLAUDE.md about our harness: what's in the harness folder, and how to run each check by hand. Keep CLAUDE.md under 120 lines, then run the docs checker.
 ```
 
 🔧 **Claude should run:** edits `CLAUDE.md` · `uv run python harness/check_docs.py`
@@ -1265,6 +1313,8 @@ Run the referee for Feature 4 once more. Then commit Feature 4 together with the
 ```
 
 🔧 **Claude should run:** the referee · `git add` and `git commit` (approve) · the handoff steps
+
+🗣️ **What 4.6 changes:** new test files under `tests/visible/` (first a failing test for each finding, then the fix in the code), a short harness section in `CLAUDE.md`, and the commits. At work, the tests go in the feature's pull request and the `CLAUDE.md` section with the tools; in class, all of it stays on the laptop.
 
 🖥️ **Slide 65** (questions). **Bridge:** "Four layers. Each one cost us time today, and costs the agent time on every task. Was it worth it? We started an experiment an hour ago. Let's read it."
 

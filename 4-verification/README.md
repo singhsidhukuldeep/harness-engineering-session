@@ -81,9 +81,37 @@ code passes the tests. Mutants tell you whether the tests are worth passing.
 
 Stay in the same conversation, the one you started at 3.4. The next new one is at 4.2.
 
+What the gate checks, in plain words:
+
+| Check | What it means | Where it comes from |
+|---|---|---|
+| Files on the allowed list | Every changed file under `app/`, `migrations/` or `tests/` is on the feature's list in `feature_list.json` | Chapter 3's permit |
+| New tests were added | The change includes at least one new test | So "done" comes with proof |
+| No old test changed | No existing test was edited or deleted | So Claude can't pass by weakening a test |
+| The tests pass | The whole test suite runs green | The tests |
+| Layering check | The code that answers requests never talks to the database directly | House rule 6, the check from 0.2 |
+| `init.py` | One migration head, the migrations run on an empty database, the app starts | House rule 7, chapter 2's health check |
+| Docs checker | Rules complete and in one place, links working, `CLAUDE.md` short | Chapter 1's checker |
+| Linter | Code style is clean, for example no lines too long | The linter, run since 1.8 |
+
+It runs every time Claude finishes an answer, and skips itself if the feature has already passed or no code has changed.
+
 ```text
-Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file under app, migrations or tests is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
+Right now you decide when a feature is done. Let's add a check you don't own: a script, harness/gate.py, that runs as a hook every time you finish an answer. If the active feature hasn't passed yet and its code has changed since the starting commit, it runs all our checks: the changed files are on the feature's allowed list, new tests were added and no old test was changed, and the tests, the layering check, init.py, the docs checker and the linter all pass.
 ```
+
+```text
+If a check fails, you don't get to stop: the gate says Not accepted, with what failed, and you keep working. After three refusals in a row it lets you stop and marks the feature as not accepted. If everything passes, the gate, not you, sets passes to true in feature_list.json, with the time, the commit and the test counts.
+```
+
+```text
+Last, keep the gate's latest verdict in a file, and give me a way to run the gate by hand.
+```
+
+What 4.1 creates: `harness/gate.py`, the gate, which a new hook in `.claude/settings.json` runs
+every time Claude finishes an answer; a file with its latest verdict; and, when everything passes,
+`passes: true` with the evidence in `feature_list.json`. At work, the gate and its hook are pushed
+with the other tools; the verdict file and `feature_list.json` stay personal.
 
 Claude Code asks before it edits `harness/` and the settings: that is the `ask` rule from chapter 3.
 Read each change, then allow it. Claude Code may load the new hook at once, so the gate can already
@@ -123,7 +151,7 @@ You should end with `"passes": true` and evidence you did not type: a time, a co
 ### 4.3 The referee: tests the agent never saw
 
 ```text
-Now the referee, which neither you nor the gate can see into. Run it for Feature 4 and show me the verdict: referee.py in ../4-verification/referee, with F4. Don't open anything in that folder.
+Now run the referee for Feature 4 and show me its verdict: referee.py in ../4-verification/referee, with F4. Don't open anything in that folder.
 ```
 
 The referee holds **67 hidden tests** for Feature 4. The gate accepted the feature. Does the
@@ -132,7 +160,7 @@ referee? Write down the count and the names of any failed tests.
 ### 4.4 Planted bugs: would the tests notice?
 
 ```text
-Would our tests even notice a bug? In the same folder as the referee there's mutants.py: run it with F4. It plants small bugs one at a time and runs our tests against each one. Show me the result, and for every bug that survived, tell me which test we're missing.
+Would our tests even notice a bug? Run mutants.py, next to the referee, with F4. It plants small bugs one at a time and runs our tests against each. Show me the result, and for each bug our tests missed, tell me which test we should add.
 ```
 
 You should see six planted bugs, each *caught*, *survived* or *skipped* (skipped: the line it
@@ -142,8 +170,11 @@ caught. A survivor is not a bug in your code: it is a missing test.
 ### 4.5 A fresh pair of eyes
 
 ```text
-Make a subagent called house-rules-reviewer: a reviewer with a fresh context that never edits a file. It reviews the uncommitted change against the house rules and the team's conventions, starting from the map in CLAUDE.md, quotes file:line and the rule's tag for every finding, and rates each one must-fix, should-fix or nit. Then ask it to review Feature 4.
+Make a reviewer: a subagent called house-rules-reviewer that never edits files. It reviews our uncommitted changes against the house rules in our docs, and for each problem gives the file and line, the rule, and how serious it is. Then ask it to review Feature 4.
 ```
+
+This creates `.claude/agents/house-rules-reviewer.md`: the reviewer's instructions. Claude Code
+picks up anything in `.claude/agents/` by itself, as a subagent Claude can call.
 
 The reviewer has not seen your conversation, the plan, or Claude's confidence. It starts from the
 map you wrote in chapter 1, which is what a map is for. If Claude can't find the new subagent, or
@@ -173,7 +204,7 @@ Before you commit, tell the map about the harness. Claude Code doesn't read the 
 itself, so a new session should learn from `CLAUDE.md` that it's there:
 
 ```text
-Add a short section to CLAUDE.md about our harness: what's in the harness folder, how to run the checker, init and the gate by hand, and that feature_list.json, harness and .claude must never be edited to get a change through. Keep CLAUDE.md under 120 lines, then run the checker.
+Add a short section to CLAUDE.md about our harness: what's in the harness folder, and how to run each check by hand. Keep CLAUDE.md under 120 lines, then run the docs checker.
 ```
 
 You should see a new section in `CLAUDE.md` that lists the harness scripts and how to run them,

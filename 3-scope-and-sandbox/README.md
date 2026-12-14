@@ -97,7 +97,12 @@ Make a file, feature_list.json, that says we're working on Feature 4: the files 
 ```
 
 You should see `feature_list.json`, with F4, `"passes": false`, the current commit as its base,
-and the eight allowed paths.
+and the eight allowed paths. Check the list matches the ticket's list: `app/services/errors.py`
+must not be on it. If anything else is on it, send this before the next prompt:
+
+```text
+Take out of feature_list.json every file that isn't in the ticket's list.
+```
 
 ```text
 Now add a hook, in harness/scope_guard.py, that runs before every file edit. It blocks any change to the app, the migrations or the tests that the active feature isn't allowed to make, and any change to feature_list.json. When it blocks, the message starts with BLOCKED and says which file, and which files are allowed.
