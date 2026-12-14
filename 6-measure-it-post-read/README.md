@@ -81,7 +81,7 @@ builds anything). The full run builds a whole feature twice, takes up to an hour
 US$5 per arm on your own plan:
 
 ```shell
-uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final --dry-run
+uv run python ../6-measure-it-post-read/ab.py F5 --project ../teamtrack-final --dry-run
 ```
 
 **Then the full run.** This is the one step you type yourself. The script starts Claude Code twice and builds a whole feature in
@@ -90,10 +90,10 @@ each, so it runs for a while and should not depend on a conversation staying ope
 `teamtrack` folder:
 
 ```shell
-uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final
+uv run python ../6-measure-it-post-read/ab.py F5 --project ../teamtrack-final
 ```
 
-It copies the project twice into `6-measure-it/runs/`, turns one copy into the bare arm, starts
+It copies the project twice into `6-measure-it-post-read/runs/`, turns one copy into the bare arm, starts
 both agents on [Feature 5, bulk close](../teamtrack/docs/features/f5.md), waits, and judges both.
 Each arm is capped at US$5 (`--budget`), and uses your Claude Code plan or API credit.
 
@@ -111,7 +111,7 @@ Try the dry run first, to see the table.
 Back in the Claude Code panel:
 
 ```text
-Read the newest file in ../6-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
+Read the newest file in ../6-measure-it-post-read/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
 ```
 
 Read each column as a question:
@@ -130,7 +130,7 @@ hidden tests failing.
 ### 6.3 Look at what each arm did
 
 ```text
-Compare what the two arms actually changed. The newest run is in ../6-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
+Compare what the two arms actually changed. The newest run is in ../6-measure-it-post-read/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
 ```
 
 Each arm folder is a git repository: the first commit is where the agent started, so comparing

@@ -1350,11 +1350,11 @@ Ten minutes of wrap-up, then twelve for questions: the twelve minutes the A/B us
 
 🙋 **Ask the room** (2 minutes, in the chat): "Which one layer would you add to your own repository first, and which failure have you actually seen that it answers?"
 
-🗣️ **Taking it to work: [chapter 5](#chapter-5--take-it-to-work-a-post-read-not-taught-in-class), a post-read.** Don't teach it; point to [`5-take-it-to-work/README.md`](../5-take-it-to-work/README.md) and say: "Chapter 5 is for after class: what to put in your team's repository and what to keep to yourself. In one line: share the tools, keep the notes personal. The map, the rules, the skills, the settings with the hooks, and the scripts go to the team. The notes, the plans and the current ticket stay with each person, and the tools create them when they're missing."
+🗣️ **Taking it to work: [chapter 5](#chapter-5--take-it-to-work-a-post-read-not-taught-in-class), a post-read.** Don't teach it; point to [`5-take-it-to-work-post-read/README.md`](../5-take-it-to-work-post-read/README.md) and say: "Chapter 5 is for after class: what to put in your team's repository and what to keep to yourself. In one line: share the tools, keep the notes personal. The map, the rules, the skills, the settings with the hooks, and the scripts go to the team. The notes, the plans and the current ticket stay with each person, and the tools create them when they're missing."
 
 **Homework**, on screen from the chapter READMEs:
 
-1. (Chapter 6, a post-read) Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../6-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
+1. (Chapter 6, a post-read) Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../6-measure-it-post-read/ab.py F5 --project .`, three times, and write the result as counts.
 2. Run prompt 6.4 in a repository of your own.
 3. Pick one "Try at home" from the chapter you found hardest.
 4. Read chapter 5 before adding a harness to your own repository.
@@ -1365,7 +1365,7 @@ Ten minutes of wrap-up, then twelve for questions: the twelve minutes the A/B us
 
 ## Chapter 5 · Take it to work (a post-read, not taught in class)
 
-Learners' page: [`5-take-it-to-work/README.md`](../5-take-it-to-work/README.md). No class time: learners read it after the session. You only point to it in the wrap-up.
+Learners' page: [`5-take-it-to-work-post-read/README.md`](../5-take-it-to-work-post-read/README.md). No class time: learners read it after the session. You only point to it in the wrap-up.
 
 **The short summary,** for you and for questions:
 
@@ -1386,7 +1386,7 @@ Learners' page: [`5-take-it-to-work/README.md`](../5-take-it-to-work/README.md).
 
 **Not taught in class.** Learners can run it after class; so can you, if you want a number of your own to mention.
 
-Learners' page: [`6-measure-it/README.md`](../6-measure-it/README.md). 🖥️ **Slides 66 to 71.**
+Learners' page: [`6-measure-it-post-read/README.md`](../6-measure-it-post-read/README.md). 🖥️ **Slides 66 to 71.**
 
 **The point of the chapter:** every layer is a bet on something the model can't do alone. A bet is checked, not believed: same ticket, same model, with and without, one referee, and the answer read as a count.
 
@@ -1395,7 +1395,7 @@ Learners' page: [`6-measure-it/README.md`](../6-measure-it/README.md). 🖥️ *
 ✍️ **BY HAND, not a prompt.** In VS Code, *Terminal → New Terminal* (it opens in `teamtrack`):
 
 ```shell
-uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final
+uv run python ../6-measure-it-post-read/ab.py F5 --project ../teamtrack-final
 ```
 
 🗣️ **If learners ask about it:** "Chapter 6 is an experiment you can run after class: the same ticket twice, once with the harness and once without, judged by the same hidden tests."
@@ -1422,7 +1422,7 @@ It copies `teamtrack-final`, so the harness arm gets the finished harness, not y
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Read the newest file in ../6-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
+Read the newest file in ../6-measure-it-post-read/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
 ```
 
 👀 **You will see:** two rows. Read them as questions, column by column:
@@ -1447,7 +1447,7 @@ Read the newest file in ../6-measure-it/results and give me a table with one row
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Compare what the two arms actually changed. The newest run is in ../6-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
+Compare what the two arms actually changed. The newest run is in ../6-measure-it-post-read/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
 ```
 
 👀 **You will see:** two file lists and a comparison. Each arm folder is a git repository, so the difference from its first commit is exactly what that agent did.
@@ -1481,8 +1481,8 @@ your course folder/          the repository, cloned by prompt 0.1
 ├── 2-state-and-sessions/     README.md
 ├── 3-scope-and-sandbox/      README.md
 ├── 4-verification/           README.md, and referee/: hidden tests, planted bugs, two scripts
-├── 5-take-it-to-work/        README.md: a post-read: what to commit and push, what stays personal
-├── 6-measure-it/             a post-read: README.md, ab.py, bare/ (what the bare arm gets), results/
+├── 5-take-it-to-work-post-read/        README.md: a post-read: what to commit and push, what stays personal
+├── 6-measure-it-post-read/             a post-read: README.md, ab.py, bare/ (what the bare arm gets), results/
 ├── teamtrack/                the starter: learners open this folder
 └── teamtrack-final/          the finished version (this guide lives here)
 ```
@@ -1565,7 +1565,7 @@ Slop to watch for in learners' splits:
 | Claude does not find the new subagent | Wait a few seconds, or start a new conversation |
 | Claude does not see a new skill | Type `/reload-skills` |
 | The A/B stops at once with "claude is not on PATH" | The command-line Claude Code is not installed: chapter 0, step 3 |
-| The A/B arms finish in seconds with an error | Ask Claude Code: *Show me the end of bare.log in the newest run in ../6-measure-it/runs.* Usually Claude Code is not signed in for the command line: run `claude` once in a terminal and sign in |
+| The A/B arms finish in seconds with an error | Ask Claude Code: *Show me the end of bare.log in the newest run in ../6-measure-it-post-read/runs.* Usually Claude Code is not signed in for the command line: run `claude` once in a terminal and sign in |
 | A learner hits a usage limit | Pair them with a neighbour. They keep their commits and continue later |
 | A learner is more than one chapter behind | Pair them until the next chapter. Don't copy code from the final folder: building it is the point |
 

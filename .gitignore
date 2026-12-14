@@ -36,6 +36,6 @@ Thumbs.db
 # A/B: runs/ holds two full project copies per run, with their own .venv.
 # results/ holds one small file per run; ignoring it keeps your results on your machine
 # whichever branch you switch to.
-6-measure-it/runs/
-6-measure-it/results/*
-!6-measure-it/results/.gitkeep
+6-measure-it-post-read/runs/
+6-measure-it-post-read/results/*
+!6-measure-it-post-read/results/.gitkeep

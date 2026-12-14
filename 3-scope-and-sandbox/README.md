@@ -239,7 +239,7 @@ Feature 3 both arms passed 7 of 7
 **Try at home**
 
 - Read `.harness/scope-log.jsonl`: every block and revert, with a time. How often did the guard fire during Feature 4?
-- Start Feature 3 with your harness: add an F3 entry to `feature_list.json` yourself (the scope guard keeps Claude out of that file) with the paths in [`6-measure-it/ab.py`](../6-measure-it/ab.py), and make it active.
+- Start Feature 3 with your harness: add an F3 entry to `feature_list.json` yourself (the scope guard keeps Claude out of that file) with the paths in [`6-measure-it-post-read/ab.py`](../6-measure-it-post-read/ab.py), and make it active.
 - Make the "don't open the referee's files" request a fence: add a `Read` deny rule for the `4-verification` folder.
 
 ---

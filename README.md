@@ -27,8 +27,8 @@ whether it earned its place: the same ticket, with and without it.
 | [`2-state-and-sessions/`](2-state-and-sessions/README.md) | Progress, an exec plan, a handoff, and hooks that load them. Build Feature 2 across two sessions |
 | [`3-scope-and-sandbox/`](3-scope-and-sandbox/README.md) | One feature at a time, allowed paths checked on every tool call, the sandbox. Build Feature 4 inside its scope |
 | [`4-verification/`](4-verification/README.md) | A gate on "done", a referee with hidden tests, planted bugs, an independent reviewer |
-| [`5-take-it-to-work/`](5-take-it-to-work/README.md) | **After class, a post-read.** What to commit and push to your team's repository, what to keep to yourself, and what runs by itself |
-| [`6-measure-it/`](6-measure-it/README.md) | **After class, a post-read.** One A/B: a bare arm against the harness arm, judged the same way |
+| [`5-take-it-to-work-post-read/`](5-take-it-to-work-post-read/README.md) | **After class, a post-read.** What to commit and push to your team's repository, what to keep to yourself, and what runs by itself |
+| [`6-measure-it-post-read/`](6-measure-it-post-read/README.md) | **After class, a post-read.** One A/B: a bare arm against the harness arm, judged the same way |
 | [`teamtrack/`](teamtrack/README.md) | **The codebase you work in.** Open this folder in VS Code |
 | [`teamtrack-final/`](teamtrack-final/README.md) | The finished version, to read and compare with. Don't work in it, and don't copy from it |
 
@@ -97,7 +97,7 @@ this: if you're still in the outer folder, Claude stops and tells you.
 - **Commit, but don't push.** Everything you build, the harness files, `progress.md`,
   `session-handoff.md` and the plans included, is committed like code, on today's branch, and stays
   on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work: share the tools, keep the notes
-  personal. [Chapter 5](5-take-it-to-work/README.md), a post-read, says exactly what that means.)
+  personal. [Chapter 5](5-take-it-to-work-post-read/README.md), a post-read, says exactly what that means.)
 
 | Ask Claude Code | It runs |
 |---|---|

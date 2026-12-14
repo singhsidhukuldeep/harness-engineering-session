@@ -43,7 +43,7 @@ Before we change anything: if the course isn't in this folder yet, clone it from
 ```
 
 In Manual mode Claude asks before each command: allow them. In Auto mode they just run. You should
-see the course arrive directly in the folder you opened (`0-setup` to `6-measure-it`, `teamtrack`,
+see the course arrive directly in the folder you opened (`0-setup` to `6-measure-it-post-read`, `teamtrack`,
 `teamtrack-final`), not in a new folder inside it, and Claude on a new branch named with the date,
 like `2026-12-15` (Claude may add a word, as in `session-2026-12-15`). VS Code shows the branch name
 at the bottom left. Everything you build goes on that branch, and stays on your laptop: commit,
