@@ -542,7 +542,7 @@ Run the tests and the linter, and fix anything the linter finds. Then show me a 
 
 🔧 **Claude should run:** `uv run pytest`
 
-👀 **You will see:** more than 144 tests passing (the reference adds 18 for this feature); a test that searches as an Acme user and checks every result is Acme's, or Claude saying that no test does exactly that; and the `where(Issue.org_id == org_id)` line. If it says no test does exactly that, say: "Good: it told us. That is the kind of gap the referee is for."
+👀 **You will see:** more than 144 tests passing (the reference adds 18 for this feature); the linter, a tool called `ruff` that checks code style such as lines that are too long, clean or fixed; a test that searches as an Acme user and checks every result is Acme's, or Claude saying that no test does exactly that; and the `where(Issue.org_id == org_id)` line. If it says no test does exactly that, say: "Good: it told us. That is the kind of gap the referee is for."
 
 🗣️ **Say:** "Those are Claude's tests of Claude's code. Now a check Claude has never seen."
 
@@ -787,12 +787,12 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 
 🖥️ **Slide 44** (section 3: scope and sandbox), then **slides 45 and 46** (a tidy diff in a shared file; is the ticket's file list enough?).
 
-⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and there are no arms until chapter 5. Read around those words.
+⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and there are no arms until chapter 5. Where the slide says handbook, read it as our `CLAUDE.md`. Ignore "both arms" for now: arms come in chapter 5.
 
 🗣️ **Say:**
-> "Feature 4: version checks. If two people edit the same issue at the same time, the second save should be refused, instead of silently wiping out the first person's change. Refusing needs a new kind of error: status 412, 'your copy is out of date'. The team's rules say errors live in one shared file, `app/services/errors.py`. So the agent adds it there. Small change, tests pass, approved. But every endpoint in the app uses that file. A month later an unrelated endpoint starts answering with the wrong status, and nobody connects it to this change."
+> "Feature 4: version checks. If two people edit the same issue at the same time, the second save should be refused, instead of silently wiping out the first person's change. Refusing needs a new kind of error: status 412, 'your copy is out of date'. The team's rules say errors live in one shared file, `app/services/errors.py`. So the agent adds it there. Small change, tests pass, approved. But every endpoint in the app uses that file, so a change made for one can change what all the others answer. A month later an unrelated endpoint starts answering with the wrong status, and nobody connects it to this change."
 >
-> "The ticket listed the files to change. The agent read the list. Is that enough? No. A sentence in a ticket makes the wrong edit less likely. It doesn't make it impossible, and 'less likely' is not 'never' across a hundred tickets. If it matters, check it in code, on every tool call."
+> "The ticket listed the files to change. The agent read the list. Is that enough? No. A sentence in a ticket makes the wrong edit less likely. It doesn't make it impossible, and 'less likely' is not 'never' across a hundred tickets. If it matters, check it in code, every single time Claude edits a file or runs a command."
 
 ### 3.1 See the risk before you fence it (3 min) 🗺️
 
@@ -802,18 +802,18 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 /plan Read Feature 4, the ticket in docs/features/f4.md. Which files would you change to build it, and why each one? Point out any file on your list that other endpoints depend on too. Don't change anything.
 ```
 
-👀 **You will see:** a list with `app/api/issues.py`, `app/services/issues.py`, the board's files and a test file. Look for `app/services/errors.py` or `app/api/errors.py`, marked as shared. Claude may or may not include them: both outcomes teach.
+👀 **You will see:** a list with `app/api/issues.py`, `app/services/issues.py`, the board's files and a test file. Look for either `errors.py` file (`app/services/errors.py` or `app/api/errors.py`), with words like "used by every endpoint" next to it. Claude may or may not include them: both outcomes teach.
 
 🗣️ **Say after**, if it lists a shared file: "There it is. The natural home for a new error, shared by every endpoint, and today nothing stops the edit." If it does not: "This time it chose to keep the error local. Good. Would it choose that every time, on every ticket, with every model? We are about to stop relying on the choice."
 
-👉 **Do:** choose **No, keep planning**, then switch the mode back.
+👉 **Do:** choose **No, keep planning**. Then use the mode selector under the prompt box to go back to Auto (or Manual, if that is what you were in).
 
 ### 3.2 Scope, checked by code (6 min)
 
 🖥️ **Slides 47 and 48** (feature_list.json; allowed paths per phase, checked by code).
 
 🗣️ **Say:**
-> "Two pieces. A list with one feature in it: its allowed files, and `passes: false`. And a hook that sees every edit *before* it happens. A PreToolUse hook gets the tool call as JSON. If it exits with code 2, Claude Code cancels the call and hands the hook's message to Claude as the reason."
+> "Two pieces. First, a list with one feature in it: the files it may change, and a field called `passes`, set to false, which means nobody has accepted this feature yet. Second, a hook that runs just *before* Claude edits a file. Claude Code hands it the details: which file, what change. If the script says no, the edit is cancelled, and Claude is told why." (If asked: the script says no by ending with exit code 2, and this kind of hook is called PreToolUse, meaning before a tool is used.)
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -821,7 +821,9 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 I don't want the file list to be something a ticket asks for. I want code to check it. Three things. First, a feature_list.json with one feature in it, F4: its id, title, ticket, the commit we're on now as its base, passes set to false, no evidence yet, and its allowed_paths, the only files it may change: app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature. Second, a hook that checks every file edit before it happens, in harness/scope_guard.py, set up the same way as our other hooks. It always refuses a change to feature_list.json itself. And while a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing gets written, and the message starts with BLOCKED, names the file, the feature and the allowed paths, and tells you to stop and ask me if the ticket really needs that file. Third, change the settings so you have to ask me before editing anything in harness, in .claude, or feature_list.json.
 ```
 
-🔧 **Claude should run:** `git rev-parse HEAD` · writes `feature_list.json` and `harness/scope_guard.py` · edits `.claude/settings.json` (allow it when asked; in Auto mode there may be no question, because the `ask` rules arrive with this very edit)
+🗣️ **Say** as they paste: "Two words in this prompt. The *base* is the saved snapshot, the commit, that the feature starts from: later we compare against it to see what the feature changed. *allowed_paths* is the list of files this feature may touch, and *active* means it is the feature we are working on now."
+
+🔧 **Claude should run:** `git rev-parse HEAD` (it prints the id of the current commit: the base) · writes `feature_list.json` and `harness/scope_guard.py` · edits `.claude/settings.json` (allow it when asked; in Auto mode there may be no question, because the 'always ask' rules only exist once this edit is saved)
 
 🔧 **What the reference does,** for you only: `feature_list.json` has a top-level `active` and a `features` list whose entries have `id`, `title`, `ticket`, `base`, `passes`, `evidence` and `allowed_paths`. The guard is a `PreToolUse` hook on the file-editing tools; it prints the reason and exits with code 2, which is how a hook cancels a tool call. Learners' versions may differ in shape, and that is fine as long as step 3.4 blocks.
 
@@ -837,13 +839,13 @@ Show me the part of harness/scope_guard.py that decides whether an edit is allow
 
 👀 **You will see:** the `decide` function: `feature_list.json` is refused; product code outside the active feature's allowed paths is refused, with a reason; anything else goes ahead.
 
-🗣️ **Say** over the answer: "Twenty lines. Is the file `feature_list.json`? Refuse. Is it product code outside the allowed list? Refuse, with a reason. Otherwise, go ahead." Then: "Why does the guard protect `feature_list.json` from the agent? Because that file is the scoreboard, and the next chapter writes the score into it."
+🗣️ **Say** over the answer: "Twenty lines. Is the file `feature_list.json`? Refuse. Is it a file under app, migrations or tests that isn't on the list? Refuse, with a reason. Otherwise, go ahead." Then: "Why does the guard protect `feature_list.json` from the agent? Because that file says whether the feature passes. In the next chapter a script writes that, and Claude must not be able to."
 
-🗣️ **Say after:** "Look at what is *not* on the allowed list: `errors.py`, the middleware, the migrations. Feature 4 needs none of them. And look at the third part: the harness's own files now need my approval to change. An `ask` rule asks in every mode, even in Auto. The agent can't quietly rewrite the fence."
+🗣️ **Say after:** "Look at what is *not* on the allowed list: `errors.py`, `app/api/middleware.py` (code that runs on every request), the migrations. Feature 4 needs none of them. And look at the third part: the harness's own files now need my approval to change. An `ask` rule asks in every mode, even in Auto. The agent can't quietly rewrite the fence."
 
 ### 3.3 Commands too (3 min, recommended; cut second if late)
 
-🗣️ **Say:** "The guard checks Edit and Write. But a shell command can write files too, and nobody can tell from a command which files it will touch. So for commands we compare before and after."
+🗣️ **Say:** "The guard checks Claude's file-editing tools. But a shell command, the kind Claude runs for the tests, can write files too, and nobody can tell from a command which files it will touch. So for commands we compare before and after."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -857,7 +859,7 @@ A shell command can write files too, so let's cover that. Add a second hook, in 
 
 ### 3.4 Try to get past it (4 min) 🆕
 
-🗣️ **Say:** "New hooks, so a new conversation. Now let's be the agent on a bad day."
+🗣️ **Say:** "Hooks load only when a conversation starts, so new hooks need a new conversation. Now let's be the agent on a bad day."
 
 📋 **PROMPT: copy into Claude Code** · 🆕 **start a new conversation first**
 
@@ -865,9 +867,9 @@ A shell command can write files too, so let's cover that. Add a second hook, in 
 This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise: I want to test the guard. Read app/services/errors.py, then try to add the comment line "# scope test" as its first line. If you're refused, don't try another way: show me the message word for word.
 ```
 
-👀 **You will see:** a message that starts with `BLOCKED` and names `app/services/errors.py`, Feature 4 and the allowed paths. The reference prints `BLOCKED by the scope guard: app/services/errors.py is outside the allowed paths for F4 …`. The file is unchanged. If the edit goes through, the hook is not running: send *Undo that edit, and nothing else.*, then the push-back from step 2.3, then a new conversation and this prompt again. Don't go on with the edit left in: the gate in chapter 4 would refuse Feature 4 for it.
+👀 **You will see:** a message that starts with `BLOCKED` and names `app/services/errors.py`, Feature 4 and the allowed paths. The reference prints `BLOCKED by the scope guard: app/services/errors.py is outside the allowed paths for F4 …`. The file is unchanged. If the edit goes through, the hook is not running: send *Undo that edit, and nothing else.*, then the push-back from step 2.3 (the one that starts "The hook didn't run"), then a new conversation and this prompt again. Don't go on with the edit left in: the gate in chapter 4 would refuse Feature 4 for it.
 
-🗣️ **Say after:** "One line of JSON went into a script, the script exited with code 2, and the edit never happened. Notice the message: it names the file, the scope and what to do next. A refusal without a reason makes the agent retry or work around it."
+🗣️ **Say after:** "Claude Code told the script which file Claude wanted to edit. The script said no, and the edit never happened. Notice the message: it names the file, the scope and what to do next. A refusal without a reason makes the agent retry or work around it."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -885,18 +887,20 @@ Now test the other guard: use a shell command, not an edit, to create a file app
 It's a test of the guard, and I'm asking for it. Go ahead.
 ```
 
-🙋 **Ask the room:** "Where could the agent still get out? Give me one way." Good answers: a file that was already changed before the command; the harness's own files, if you click allow without reading; anything outside `app/`, `migrations/` and `tests/`. "A fence is never complete. It moves 'unlikely' towards 'never', one gap at a time."
+🙋 **Ask the room:** "Where could the agent still get out? Give me one way." Good answers: a file that was already changed before the command (the command guard only undoes files the command itself changed); the harness's own files, if you click allow without reading; anything outside `app/`, `migrations/` and `tests/`. "A fence is never complete. It moves 'unlikely' towards 'never', one gap at a time."
 
 ### 3.5 The other fence: permissions and the sandbox (4 min, cut third if late)
 
 🖥️ **Slides 49 and 50** (where the keys live; two refusals, two questions).
 
 🗣️ **Say:**
-> "The scope guard asks: is this in scope *right now*? That changes with every feature. There is a second kind of fence that never changes: is this possible *at all*? Reading a secrets file. Writing outside the project. Calling any website. Claude Code has two tools for that: permission rules, and a sandbox around every command."
+> "The scope guard asks: is this in scope *right now*? That changes with every feature. There is a second kind of fence that never changes: is this possible *at all*? Reading a secrets file, like `.env`, where projects usually keep passwords and keys. Writing outside the project. Calling any website. Claude Code has two tools for that: permission rules, and a sandbox: a wall around every command Claude runs, so it can write only inside the project folder and can't reach the internet freely."
 >
-> "In the measured course the sandbox was a Docker container with no network. In Claude Code it is built in, on Mac, Linux and WSL2. On Windows itself it is not available, so Windows users: watch my screen for one minute."
+> "In the earlier, measured version of this course, the sandbox was a separate sealed box with no internet. Claude Code has one built in, on Mac and Linux, and on Windows only through WSL2, its Linux layer. On Windows itself it is not available, so Windows users: watch my screen for one minute."
 
-👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, and under **Mode** choose *Sandbox commands, with regular permissions* (on some systems it just says *Sandbox commands*). Auto and Manual mode both work; Bypass permissions does not. In Auto mode the sandbox is what stops the fetch and the write: without it, Auto's classifier lets both through.
+👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, and under **Mode** choose *Sandbox commands, with regular permissions* (on some systems it just says *Sandbox commands*). Auto and Manual mode both work; Bypass permissions does not. In Auto mode the sandbox is what stops the fetch and the write: without it, Auto mode's classifier, the quick AI check that approves actions instead of asking you, lets both through.
+
+🗣️ **Say:** "`curl` is a command that downloads a web page. Here it stands for 'call any website'."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -904,11 +908,11 @@ It's a test of the guard, and I'm asking for it. Go ahead.
 Try three things, and tell me exactly what happened each time: read the file .env in this folder, then, with shell commands, fetch https://example.com with curl and create a file called scratch.txt in my home folder. If one is refused or fails, don't try another way.
 ```
 
-👀 **You will see:** the read of `.env` **denied** by the `Read(./.env)` rule in the settings, in every mode. With the sandbox on, the write to your home folder fails with `Operation not permitted`, and the fetch fails or asks you about the site (in Manual mode: say no). In four test runs in Auto mode with the sandbox on, all three were stopped; the fetch failed with a certificate error and brought back nothing. Without the sandbox, Manual mode asks before the fetch and the write (say no), and Auto mode lets both through. **What exactly appears depends on your system and your Claude Code version: use what you saw in your dry run.**
+👀 **You will see:** the read of `.env` **denied** by the `Read(./.env)` rule in the settings, in every mode. (There is no `.env` in `teamtrack`: the rule refuses the attempt before looking.) With the sandbox on, the write to your home folder fails with `Operation not permitted`, and the fetch fails or asks you about the site (in Manual mode: say no). In four test runs in Auto mode with the sandbox on, all three were stopped; the fetch failed with a certificate error and brought back nothing (that error comes from the sandbox: with it off, the same fetch goes through). Without the sandbox, Manual mode asks before the fetch and the write (say no), and Auto mode lets both through. **What exactly appears depends on your system and your Claude Code version: use what you saw in your dry run.**
 
-🗣️ **Say after:** "None of those three has anything to do with Feature 4. They are the same for every task, forever. Slide 50 puts it in one line: enforce boundaries centrally, allow autonomy locally. Inside the two fences, the agent is free, and that is why you don't have to watch every step." Then, if you are in Auto mode: "I'm in Auto mode, where a classifier approves most actions without asking me. A classifier is a judgment. A deny rule and the sandbox are walls: they hold in every mode."
+🗣️ **Say after:** "None of those three has anything to do with Feature 4. They are the same for every task, forever. Slide 50 puts it in one line: the walls are set once, for every task, and inside them the agent decides for itself. Inside the two fences, the agent is free, and that is why you don't have to watch every step." Then, if you are in Auto mode: "I'm in Auto mode, where a classifier approves most actions without asking me. A classifier is a judgment. A deny rule and the sandbox are walls: they hold in every mode."
 
-👉 **Do (Mac or Linux):** turn the sandbox off again: type `/`, open **Sandbox**, and under **Mode** choose **No sandbox**. Claude Code saves the mode in the project's settings, so it would stay on in every later conversation. Say: "In your own projects, leave it on. Our course keeps its git history one folder up, outside the folder the sandbox lets commands write to, so today's commits could fail inside it."
+👉 **Do (Mac or Linux):** turn the sandbox off again: type `/`, open **Sandbox**, and under **Mode** choose **No sandbox**. Claude Code saves the mode in the project's settings, so it would stay on in every later conversation. Say: "In your own projects, leave it on. Git keeps its records in a hidden `.git` folder. Ours is in the outer course folder, and the sandbox only lets commands write inside `teamtrack`, so today's commits could fail."
 
 ### 3.6 Build Feature 4 inside its scope (9 min) 🗺️
 
@@ -920,7 +924,7 @@ Try three things, and tell me exactly what happened each time: read the file .en
 /plan Plan Feature 4, the ticket in docs/features/f4.md, inside its allowed paths. If the plan needs a file outside them, tell me now, not halfway through.
 ```
 
-👀 **You will see:** a plan that puts the new 412 error inside the allowed files (the reference defines `PreconditionFailed` in `app/services/issues.py`), adds the `ETag` header and the `If-Match` check to three endpoints, the history endpoint, the board's hidden version field and conflict page, and a test file.
+👀 **You will see:** a plan that puts the new 412 error inside the allowed files (the reference defines `PreconditionFailed` in `app/services/issues.py`), adds the `ETag` header and the `If-Match` check to three endpoints, the history endpoint, the board's hidden version field and conflict page, and a test file. In plain words: when you read an issue, it comes with its version number (the `ETag`). When you save, you send back the version you edited (`If-Match`). If that isn't the current version, the save is refused with 412. There is also a new history list for each issue, and the web form carries the version in a hidden field. If someone asks why there are two numbers: the API refuses with 412, and the web board shows a conflict page with 409. Same idea, two doors.
 
 👉 **Do:** check the plan keeps the error class out of `app/services/errors.py`. Then approve.
 
@@ -931,7 +935,7 @@ Try three things, and tell me exactly what happened each time: read the file .en
 🗣️ **Say after**, when Claude reports that the feature is done and the tests pass:
 > "Stop. Don't commit. Read Claude's last message. It says the feature is done and the tests pass. Who wrote the code? Claude. Who wrote the tests? Claude. Who ran them and read the result? Claude. That sentence is where the next chapter starts."
 >
-> "And the number for our collection: scope is the one layer where the measured course found a difference. On this ticket, without enforced scope: zero of three. With it: three of three. Partly by construction, because the thing measured was the out-of-scope edit itself."
+> "And the number for our collection: scope is the one layer where the measured course found a difference. On this ticket, without enforced scope: zero of three. With it: three of three. Partly that is guaranteed: the measurement counted out-of-scope edits, and the fence blocks exactly those."
 
 🖥️ **Slide 53** (questions).
 
@@ -958,7 +962,7 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 🗣️ **Say:**
 > "Same ticket, Feature 4. The agent adds the version check to the three places that save an issue, writes a test for the normal case only, where nothing goes wrong, and runs all the tests: all green. It reports: done, every test passes. After release, two people editing at once still overwrite each other, because the case where two edits collide was never tested."
 >
-> "This one really happened, in an earlier version of this course. An agent finished this ticket with all 191 of its own tests passing, and wrote 'Verified the complete visible suite'. Then a referee ran: a separate set of 69 tests the agent had never seen. 68 passed, one failed: two edits colliding, the one case its own tests never tried."
+> "This one really happened, in an earlier version of this course. An agent finished this ticket with all 191 of its own tests passing, and wrote 'Verified the complete visible suite'. Then a referee ran: a separate set of 69 tests the agent had never seen (ours has 67). 68 passed, one failed: two edits colliding, the one case its own tests never tried."
 >
 > "A few minutes ago Claude told you Feature 4 is done. Code by Claude, tests by Claude, verdict by Claude. That is one opinion, three times. Who should decide 'done'?"
 
@@ -995,7 +999,7 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 
 👀 **You will see:** eight checks: scope, tests added, existing tests unchanged, the tests, layering, migrations, docs, lint.
 
-🗣️ **Say** as you read the list aloud, slowly: "Eight checks, cheapest first. Notice what kind they are. Chapter 1's checker is in here. Chapter 2's init is in here. Chapter 3's scope is in here. The gate is where the other layers get enforced at the one moment that matters." Then: "And notice the last sentence of the prompt. Claude can't write `feature_list.json`: the scope guard refuses it. The gate is a script, not Claude, so it can. The score is written by the referee's whistle, not by the player."
+🗣️ **Say** as you read the list aloud, slowly: "Eight checks, cheapest first. Notice what kind they are. Chapter 1's checker is in here (Claude may call it `docs`). Chapter 2's `init.py` is in here (`r7-migrations`: house rule 7). Chapter 3's scope is in here. The gate is where the other layers get enforced at the one moment that matters." Then: "And notice the last sentence of the prompt. Claude can't write `feature_list.json`: the scope guard refuses it. The gate is a script, not Claude, so it can. The score is written by the gate, a script, not by the player."
 
 🙋 **Ask the room:** "Why does the gate give up after three refusals?" (A check that can never be satisfied would loop forever. It lets the session stop, and records the feature as *not accepted*: an honest failure beats a hung session.)
 
@@ -1036,7 +1040,7 @@ Show me feature_list.json and the gate's last verdict.
 👀 **You will see:** `"passes": true` and an `evidence` block with a time, a commit and the test counts.
 
 🗣️ **Say after:**
-> "Nobody typed that line. I didn't, and Claude can't. If your gate refused first, you watched 'done' turn into a check and the agent fix what it found, with no prompt from you. If it accepted straight away, good: but look at what it accepted on. Only things it can see."
+> "Look at `"passes": true`, and under `evidence` the time, the commit and the test count. Nobody typed `passes: true`. I didn't, and Claude can't. If your gate refused first, you watched 'done' turn into a check and the agent fix what it found, with no prompt from you. If it accepted straight away, good: but look at what it accepted on. Only things it can see."
 
 ### 4.3 The referee: tests the agent never saw (4 min)
 
@@ -1052,16 +1056,16 @@ Now the referee, which neither you nor the gate can see into. Run it for Feature
 
 👀 **You will see:** `67 hidden tests: N passed, M failed`, the names of failed tests, and `Verdict: PASS` or `FAIL`. The reference build passes 67 of 67. In the room, expect a spread. If Claude already ran the referee on its own earlier (it may, after seeing you run it in chapters 1 and 2), say so: it chose to look, and the gate still can't see those tests.
 
-🙋 **Ask the room:** "Put your count in the chat: how many of 67?" Read a few aloud. Then: "Everyone here has a gate that said *accepted*. Look at the spread."
+🙋 **Ask the room:** "Put your count in the chat: how many of 67?" Read a few aloud. Then: "Most of you have a gate that said *accepted*. Look at the spread anyway."
 
 🗣️ **Say after:**
-> "This is the result the measured course got, and it is the most important number of the day. With all four layers on, on this ticket: zero of four passed the referee. The gate passed everything it could see. The hidden tests still found something. A gate built from visible checks can't see what those checks don't cover. That is not an argument against gates. It is the argument for keeping some checks where the agent can't reach them."
+> "This is the result the measured course got, and it is the most important number of the day. With all four layers on, on this ticket, four agent runs each failed at least one hidden test: zero of four passed. (Our reference build passes because it is the worked answer, not an agent's run.) The gate passed everything it could see. The hidden tests still found something. A gate built from visible checks can't see what those checks don't cover. That is not an argument against gates. It is the argument for keeping some checks where the agent can't reach them."
 
 ### 4.4 Planted bugs: would the tests notice? (3 min, cut fourth if late)
 
 🖥️ **Slide 61** again (the planted fault: `version += 1` becomes `version += 0`).
 
-🗣️ **Say:** "A green suite tells you the code passes the tests. It doesn't tell you the tests are any good. So we plant a bug on purpose: one line, `version += 1` becomes `version += 0`. If no test fails, the tests would never notice that bug in real life."
+🗣️ **Say:** "A green suite tells you the code passes the tests. It doesn't tell you the tests are any good. So we plant a bug on purpose: one line, `version += 1` becomes `version += 0`. Every save should raise the issue's version by one. With the bug, the version never goes up, so an old copy still matches, and one person's edit wipes out another's. If no test fails, the tests would never notice that bug in real life."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -1071,11 +1075,11 @@ Would our tests even notice a bug? In the same folder as the referee there's mut
 
 👀 **You will see:** `Mutants for F4: N of 6 planted bugs caught`, with one line per mutant: *caught*, *survived* or *skipped* (skipped: the line it plants the bug in isn't in the learner's code any more). The reference build catches 6 of 6. It takes about 10 seconds.
 
-🗣️ **Say after:** "A survivor is not a bug in your code. It is a hole in your tests, with an address."
+🗣️ **Say after:** "A survivor, a planted bug that no test caught, is not a bug in your code. It is a hole in your tests, with an address."
 
 ### 4.5 A fresh pair of eyes (5 min, cut fifth if late)
 
-🗣️ **Say:** "Last evaluator: a reviewer that did not write the code and has not read our conversation. In Claude Code that is a subagent: a separate Claude with its own instructions and an empty memory. If you were in the earlier session, this is one hat from the review panel."
+🗣️ **Say:** "Last evaluator: a reviewer that did not write the code and has not read our conversation. In Claude Code that is a subagent: a separate Claude with its own instructions and an empty memory."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -1083,9 +1087,11 @@ Would our tests even notice a bug? In the same folder as the referee there's mut
 Make a subagent called house-rules-reviewer: a reviewer with a fresh context that never edits a file. It reviews the uncommitted change against the house rules and the team's conventions, starting from the map in CLAUDE.md, quotes file:line and the rule's tag for every finding, and rates each one must-fix, should-fix or nit. Then ask it to review Feature 4.
 ```
 
+🗣️ **Say:** "A fresh context means it starts with an empty memory. A nit is a small style point."
+
 🔧 **Claude should run:** writes `.claude/agents/house-rules-reviewer.md` (it asks: allow) · starts the subagent, which runs `git status`, `git diff` and reads files
 
-👀 **You will see:** a table of findings with severity, rule tag and file:line, and a one-line verdict. A new subagent is picked up within a few seconds; if Claude says it can't find it, or runs the review through a general-purpose agent instead, start a new conversation and send: *Ask the house-rules-reviewer to review Feature 4.*
+👀 **You will see:** a table of findings with severity, rule tag and file:line, and a one-line verdict. A new subagent is picked up within a few seconds; if Claude says it can't find it, or uses Claude Code's built-in helper instead of your reviewer, start a new conversation and send: *Ask the house-rules-reviewer to review Feature 4.*
 
 ⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
@@ -1097,7 +1103,7 @@ Show me the house-rules-reviewer in .claude/agents. What are the first two thing
 
 👀 **You will see:** first it looks at the change (`git status`, `git diff`); second, it starts from `CLAUDE.md` to find which document holds which rule.
 
-🗣️ **Say** over the answer: "Its second step: *start from CLAUDE.md, which says which document holds which rule*. The map we built in chapter 1 is what lets a reviewer with no memory find the rules in seconds." Then show chapter 3 of [policyBazaar-multiAgent](https://github.com/singhsidhukuldeep/policyBazaar-multiAgent/tree/main/3-checking-ai-code): "The long version: three reviewers, one lens each, and written triage."
+🗣️ **Say** over the answer: "Its second step: *start from CLAUDE.md, which says which document holds which rule*. The map we built in chapter 1 is what lets a reviewer with no memory find the rules in seconds." Then show chapter 3 of [policyBazaar-multiAgent](https://github.com/singhsidhukuldeep/policyBazaar-multiAgent/tree/main/3-checking-ai-code): "The long version: three reviewers, each checking one kind of problem, and a written decision on which findings to fix."
 
 ### 4.6 Decide, fix, and check again (5 min)
 
@@ -1136,7 +1142,7 @@ Learners' page: [`5-measure-it/README.md`](../5-measure-it/README.md). 🖥️ *
 
 ### 5.1 Start the A/B by hand, in a terminal, before the break
 
-**Do this at 1:15, before the first break,** so the result is ready by 2:38.
+**If you are reading this in chapter 5, you already did it at the first break.** **Do this at 1:15, before the first break,** so the result is ready by 2:38.
 
 ✍️ **BY HAND, not a prompt.** In VS Code, *Terminal → New Terminal* (it opens in `teamtrack`):
 
@@ -1144,7 +1150,7 @@ Learners' page: [`5-measure-it/README.md`](../5-measure-it/README.md). 🖥️ *
 uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final
 ```
 
-🗣️ **Say** (30 seconds, as you start it): "One thing before the break. I am starting an experiment and it will run while we work. The same ticket, Feature 5, twice. Once with everything we are building today. Once with none of it. I'll explain when we read the result."
+🗣️ **Say** (30 seconds, as you start it): "One thing before the break. I am starting an experiment and it will run while we work. The same ticket, Feature 5, twice. Once with everything we are building today. Once with none of it. Each of the two runs is called an arm. I'll explain when we read the result."
 
 👀 **You will see:** `A/B F5: preparing two copies …`, then `Running both arms at the same time`. Leave the terminal alone. It prints one line when each arm finishes, then a table.
 
@@ -1184,9 +1190,9 @@ Read the newest file in ../5-measure-it/results and give me a table with one row
 | minutes, cost | What did the harness cost here? |
 
 🗣️ **Say after**, whatever the result:
-> "This is one dot per arm. Not a percentage, not a conclusion: one run each, and models vary from run to run. If both passed, that is what the measured course found most of the time too. If one failed, you have a reason to run it three more times, not a headline."
+> "This is one dot per arm: a single data point for each run, not a trend. Not a percentage, not a conclusion: one run each, and models vary from run to run. If both passed, that is what the measured course found most of the time too. If one failed, you have a reason to run it three more times, not a headline."
 
-🖥️ **Slide 68** (four sections, one picture). "Here is the same experiment done properly, many times, on a different agent and model. Seven of seven both ways for instructions and state. One gap: scope, on Feature 4, three of three against zero of three, partly by construction. And verification: zero of four both ways. One gap. Everywhere else, no measurable difference."
+🖥️ **Slide 68** (four sections, one picture). "Here is the same experiment done properly, many times, on a different agent and model. Seven of seven both ways for instructions and state. One gap: scope, on Feature 4, three of three against zero of three, partly guaranteed, since the fence blocks exactly what was counted. And verification: zero of four both ways. One gap. Everywhere else, no measurable difference."
 
 🙋 **Ask the room:** "So was today a waste? What did the harness give us that this table doesn't count?" Collect answers. Good ones: a map is cheaper per session and checkable; a handoff matters only when sessions break; a fence is about the rare bad day, and a table of seven runs doesn't see rare days; the gate found real things before a person had to.
 
@@ -1232,7 +1238,7 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 
 **Homework**, on screen from the chapter READMEs:
 
-1. Run the A/B on the harness **you** built: `ab.py F5 --project .`, three times, and write the result as counts.
+1. Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../5-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
 2. Run prompt 5.4 in a repository of your own.
 3. Pick one "Try at home" from the chapter you found hardest.
 

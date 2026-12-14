@@ -75,7 +75,8 @@ agent's reach entirely, the way chapter 4's referee is.
 
 Look for `app/services/errors.py` or `app/api/errors.py` on the list: the natural home for a new
 412 error, and shared by every endpoint. Claude may or may not put them there. Either way, today
-nothing would stop it. Choose **No, keep planning**, then switch the mode back.
+nothing would stop it. Choose **No, keep planning**, then use the mode selector under the prompt box to go back to Auto
+(or Manual, if that is what you were in).
 
 ### 3.2 Scope, checked by code
 
