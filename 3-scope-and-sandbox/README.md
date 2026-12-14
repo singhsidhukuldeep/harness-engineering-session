@@ -153,7 +153,7 @@ three has anything to do with Feature 4. These fences are the same for every tas
 
 **Then turn the sandbox off again** (Mac or Linux): type `/`, open **Sandbox**, and choose **No
 sandbox** under **Mode**. Claude Code saves the mode, so it would stay on. In your own projects,
-leave it on. This course keeps its git history one folder up, outside the folder the sandbox lets
+consider leaving it on. This course keeps its git history one folder up, outside the folder the sandbox lets
 commands write to, so the commits later today could fail inside it.
 
 ### 3.6 Build Feature 4 inside its scope 🗺️
