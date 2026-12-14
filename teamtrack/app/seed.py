@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
 
+from app.repositories import comments as comments_repo
 from app.repositories import issues as issues_repo
 from app.repositories import members as members_repo
 from app.repositories import orgs as orgs_repo
@@ -54,6 +55,7 @@ _TITLES = [
     "Broken link in footer",
 ]
 _PRIORITIES = ["low", "medium", "high"]
+_COMMENT_BODIES = {False: "I can reproduce this.", True: "Thanks, I will look into it."}
 
 
 def seed(session: Session) -> None:
@@ -93,4 +95,16 @@ def seed(session: Session) -> None:
                     spec.admin,
                 )
                 assert issue.id == next(issue_ids)
+    # Two comments per org on its first issue: the member first, then the admin (ids 1-4).
+    comment_ids = iter(range(1, 5))
+    for spec, _name, _projects in _ORGS:
+        for author_id in (spec.member, spec.admin):
+            comment = comments_repo.add(
+                session,
+                spec.org_id,
+                spec.issues[0],
+                author_id,
+                _COMMENT_BODIES[author_id == spec.admin],
+            )
+            assert comment.id == next(comment_ids)
     session.commit()
