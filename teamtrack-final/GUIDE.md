@@ -437,6 +437,8 @@ I count 66 active rules and 4 retired ones. A tag counts once, where it's writte
 
 🗣️ **Say after:** "Nothing has moved yet. We wrote the check first, and it fails on purpose: `CLAUDE.md` is 900 lines, and none of the 66 rules lives in its own document yet. A failing check first, then the work, then a passing check: the same order as test-first. The split is finished when this prints OK."
 
+🗣️ **Say,** pointing at the new `harness` folder in the file list on the left: "See this new folder, `harness`? It wasn't here before: Claude just created it, because the prompt asked for `harness/rules.json` and `harness/check_docs.py`. It's our own folder for the scripts we build around the agent today, and that's what 'harness' means: everything around the agent that keeps it on track. It's not a Claude Code standard, and Claude Code doesn't read it by itself. A script in it runs only when we ask for it, or, from chapter 2, when a hook tells Claude Code to run it. At the end of chapter 4 we write it into `CLAUDE.md`, so every new session knows it's there."
+
 🗣️ **Explain the three files** (30 seconds), because the room will use them all day:
 
 | File | What it is | What happens to it |
@@ -444,8 +446,6 @@ I count 66 active rules and 4 retired ones. A tag counts once, where it's writte
 | `CLAUDE.md` | The file Claude Code reads at the start of every conversation. Today: a 900-line manual with all the rules | In 1.4 it becomes a short map, about 100 lines: where to look for what, the seven house rules in one line each with a link, the code never to copy, the commands. The rules move into documents under `docs/` |
 | `harness/rules.json` | The inventory: the label of every rule, 66 active and 4 retired, taken from today's `CLAUDE.md` before anything moves | It doesn't change. In 1.5 the prompt forbids editing it, so nobody can pass the check by editing the list |
 | `harness/check_docs.py` | The checker: `CLAUDE.md` at most 120 lines; every link points to something that exists; each active rule written in exactly one document under `docs/`; no retired rule back | Fails now; must say OK after the split (1.5). In chapter 4 the gate runs it every time Claude says "done" |
-
-**How you will know it has split:** in 1.4, new documents appear under `docs/` in the file list on the left (security, architecture, reliability and so on), next to `docs/features`; in 1.5, this checker says OK and `CLAUDE.md` is under 120 lines.
 
 🖥️ **Slide 29** (mechanical checks keep the map true).
 
@@ -1143,6 +1143,18 @@ So that's what the referee, the planted bugs and the reviewer found. For each fi
 🗣️ **Say**, if the gate stayed quiet: "The gate judges a feature until it passes, and then it stops. In a real setup, any new change would reopen the feature. Today, the referee's second run is our check."
 
 **A note to say aloud:** "By telling Claude the names of failed hidden tests, we leak a little of the referee. That is a choice. In a strict setup the agent would learn nothing from the referee, and a person would turn each failure into a visible test. We do it this way today because we have five minutes."
+
+🗣️ **Say:** "One last thing before we commit. Our map, `CLAUDE.md`, still says nothing about the harness we built today: the `harness` folder, the checker, init, the gate. Claude Code doesn't read that folder by itself, so a new session should be told it's there."
+
+📋 **PROMPT: copy into Claude Code**
+
+```text
+Add a short section to CLAUDE.md about our harness: what's in the harness folder, how to run the checker, init and the gate by hand, and that feature_list.json, harness and .claude must never be edited to get a change through. Keep CLAUDE.md under 120 lines, then run the checker.
+```
+
+🔧 **Claude should run:** edits `CLAUDE.md` · `uv run python harness/check_docs.py`
+
+👀 **You will see:** a new section in `CLAUDE.md` that lists the harness scripts and how to run them, `CLAUDE.md` still under 120 lines, and the checker saying OK. The finished version has the same kind of section: `teamtrack-final/CLAUDE.md`, *The harness: state, scope, done*.
 
 📋 **PROMPT: copy into Claude Code**
 

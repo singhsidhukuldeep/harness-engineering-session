@@ -104,6 +104,12 @@ If your counts are not 66 and 4, push back:
 I count 66 active rules and 4 retired ones. A tag counts once, where it's written in square brackets. Check rules.json again and tell me which tags you had wrong.
 ```
 
+**The new `harness` folder.** It wasn't there before: Claude just created it for `rules.json` and
+`check_docs.py`. It's our own folder for the scripts we build around the agent today (that's what
+"harness" means). It's not a Claude Code standard, and Claude Code doesn't read it by itself: a script
+in it runs only when you ask for it, or, from chapter 2, when a hook runs it. At the end of chapter 4
+you add it to `CLAUDE.md`, so every new session knows it's there.
+
 ### 1.4 Plan the split, then build it 🗺️
 
 ```text

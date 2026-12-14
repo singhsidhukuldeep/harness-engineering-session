@@ -167,6 +167,16 @@ So that's what the referee, the planted bugs and the reviewer found. For each fi
 If Feature 4 has not passed yet, the gate checks again when Claude stops. If it already passed, the
 gate stays quiet: it judges a feature until it passes. The referee's second run is then the verdict.
 
+Before you commit, tell the map about the harness. Claude Code doesn't read the `harness` folder by
+itself, so a new session should learn from `CLAUDE.md` that it's there:
+
+```text
+Add a short section to CLAUDE.md about our harness: what's in the harness folder, how to run the checker, init and the gate by hand, and that feature_list.json, harness and .claude must never be edited to get a change through. Keep CLAUDE.md under 120 lines, then run the checker.
+```
+
+You should see a new section in `CLAUDE.md` that lists the harness scripts and how to run them,
+`CLAUDE.md` still under 120 lines, and the checker saying OK.
+
 ```text
 Run the referee for Feature 4 once more. Then commit Feature 4 together with the harness changes, and run the handoff skill.
 ```
