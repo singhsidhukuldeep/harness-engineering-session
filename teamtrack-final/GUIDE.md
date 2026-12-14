@@ -129,6 +129,7 @@ The measured version of this course (the `old-content` branch) ran every layer a
 | 2:05 | Chapter 4 · Verification | 33 | 56–65 |
 | 2:38 | Chapter 5 · Measure it | 12 | 66–71 |
 | 2:50 | Wrap-up and questions | 10 | 72–77 |
+| after class | Chapter 6 · Take it to work (a post-read) | 0 | none |
 
 **The step times in this guide are estimates.** The scripts, hooks, referee and A/B setup were all run and checked ([Appendix E](#e-numbers-measured-on-the-reference-build)). How long Claude Code takes to *build* each piece was timed once, headless (dry-run item 7), but not in a live conversation in VS Code. Your dry run is where you find out, and you should write your own times in the margin.
 
@@ -1334,7 +1335,7 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 
 🙋 **Ask the room** (2 minutes, in the chat): "Which one layer would you add to your own repository first, and which failure have you actually seen that it answers?"
 
-🗣️ **Taking it to work: chapter 6, a post-read.** Don't teach it; point to [`6-take-it-to-work/README.md`](../6-take-it-to-work/README.md) and say: "Chapter 6 is for after class: what to put in your team's repository and what to keep to yourself. In one line: share the tools, keep the notes personal. The map, the rules, the skills, the settings with the hooks, and the scripts go to the team. The notes, the plans and the current ticket stay with each person, and the tools create them when they're missing."
+🗣️ **Taking it to work: [chapter 6](#chapter-6--take-it-to-work-a-post-read-not-taught-in-class), a post-read.** Don't teach it; point to [`6-take-it-to-work/README.md`](../6-take-it-to-work/README.md) and say: "Chapter 6 is for after class: what to put in your team's repository and what to keep to yourself. In one line: share the tools, keep the notes personal. The map, the rules, the skills, the settings with the hooks, and the scripts go to the team. The notes, the plans and the current ticket stay with each person, and the tools create them when they're missing."
 
 **Homework**, on screen from the chapter READMEs:
 
@@ -1344,6 +1345,19 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 4. Read chapter 6 before adding a harness to your own repository.
 
 🖥️ **Slides 74 and 75** (the sources): every one is linked from the chapter READMEs. 🖥️ **Slides 76 and 77** (questions; thank you).
+
+---
+
+## Chapter 6 · Take it to work (a post-read, not taught in class)
+
+Learners' page: [`6-take-it-to-work/README.md`](../6-take-it-to-work/README.md). No class time: learners read it after the session. You only point to it in the wrap-up.
+
+**The short summary,** for you and for questions:
+
+- **The rule:** share the tools, keep the notes personal.
+- **Push to the team's repository:** `CLAUDE.md`, the rules in `docs/`, `.claude/settings.json` (permissions and hooks), `.claude/skills/`, `.claude/agents/`, and the scripts in `harness/`.
+- **Keep out of it, with `.gitignore`:** `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/`, and `feature_list.json` (one person's current ticket). The harness creates the notes for each person when they are missing.
+- **By hand, and only this:** install and trust the folder once; for each ticket, make a branch and write `feature_list.json`; type `/handoff` at the end of a work session. Everything else runs by itself, through the hooks in `.claude/settings.json`.
 
 ---
 
