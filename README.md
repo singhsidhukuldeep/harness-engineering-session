@@ -96,8 +96,9 @@ this: if you're still in the outer folder, Claude stops and tells you.
 - **Commit, but don't push.** Everything you build, the harness files, `progress.md`,
   `session-handoff.md` and the plans included, is committed like code, on today's branch, and stays
   on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work,
-  these files go into your team's repository with the code, so the next session, on any machine,
-  finds them.)
+  `session-handoff.md` and `progress.md` are one person's working memory: keep them on your own
+  branch, or out of the shared repository, for example with `.gitignore`. The per-feature plan is
+  the part that can be worth sharing, for example in the pull request.)
 
 | Ask Claude Code | It runs |
 |---|---|
