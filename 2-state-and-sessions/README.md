@@ -145,8 +145,15 @@ This is a fresh conversation, right? If you can see anything I said before this,
 You should see Claude describe the progress file (Feature 1 done), the handoff and the `init`
 result, and say they came from the session start. It read no file: the hook put them there.
 
-If it knows nothing, the hook did not run. Type `/` and open *Hooks* to check that `SessionStart`
-is listed, then send:
+If it knows nothing, the hook did not run. First check the folder:
+
+```text
+Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.
+```
+
+If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new
+conversation, and send 2.3 again. If it is in `teamtrack`: type `/` and open *Hooks* to check that
+`SessionStart` is listed, then send:
 
 ```text
 The hook didn't run. Look at the hooks in .claude/settings.json: each one should run its script with uv from this project's folder, whichever folder you happen to be in, and it has to work in Git Bash on Windows as well as on a Mac. Fix it and tell me what you changed.

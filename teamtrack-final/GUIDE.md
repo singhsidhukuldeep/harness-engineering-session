@@ -753,7 +753,15 @@ This is a fresh conversation, right? If you can see anything I said before this,
 
 🗣️ **Say after:** "It read nothing. The harness put it there. This is the difference between hoping the agent reads the notes and making sure it has them."
 
-**If Claude knows nothing,** the hook did not run. First send *Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.* If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. If it is in `teamtrack`: type `/` in the prompt box, open **Hooks**, and check `SessionStart` is listed. On Windows, check Git for Windows is installed. Then:
+**If Claude knows nothing,** the hook did not run. First check the folder:
+
+↩️ **Push back**
+
+```text
+Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.
+```
+
+If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. If it is in `teamtrack`: type `/` in the prompt box, open **Hooks**, and check `SessionStart` is listed. On Windows, check Git for Windows is installed. Then:
 
 ↩️ **Push back**
 
@@ -1199,7 +1207,15 @@ Don't change anything yet. Show me feature_list.json and the gate's last verdict
 
 **If the gate refuses because of a lint problem in the harness's own files** (for example `harness/gate.py`): the linter checks the whole project, so this holds up the feature too. Let Claude fix only that file, and allow the edit when it asks: it's a real problem in the gate, not a way around it.
 
-**If nothing happens at all** and `passes` stays false, the Stop hook did not run. First send *Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.* If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. Otherwise the gate can't read `feature_list.json`:
+**If nothing happens at all** and `passes` stays false, the Stop hook did not run. First check the folder:
+
+↩️ **Push back**
+
+```text
+Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.
+```
+
+If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new conversation, and send the step again. Otherwise the gate can't read `feature_list.json`:
 
 ↩️ **Push back**
 

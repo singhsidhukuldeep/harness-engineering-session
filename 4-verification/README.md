@@ -134,7 +134,14 @@ This is a fresh conversation, right? If you can see anything I said before this,
 Watch the end of Claude's answer. The gate needs a few seconds for its checks. Either you see
 `Stop hook feedback: Not accepted: …` and Claude goes back to work without being asked, or the gate
 accepts silently, or Claude says Feature 4 already passes: the gate accepted at the end of 4.1, as
-soon as its hook was in place. If nothing happens at all and `passes` stays false, send:
+soon as its hook was in place. If nothing happens at all and `passes` stays false, first check the folder:
+
+```text
+Which folder were you started in? If it isn't the teamtrack folder itself, say so: our hooks only run when you're started in teamtrack.
+```
+
+If Claude says it isn't in `teamtrack`: *File → Open Folder* → `teamtrack`, then a new
+conversation, and send 4.2 again. If it is, send:
 
 ```text
 Run the gate by hand and show me the verdict.
