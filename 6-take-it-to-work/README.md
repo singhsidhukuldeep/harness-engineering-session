@@ -39,6 +39,18 @@ feature_list.json
 .harness/
 ```
 
+**If these files are already committed, `.gitignore` is not enough.** Git keeps tracking any file it
+already has, and keeps showing its changes. In the course they *are* committed (the `/handoff` skill
+commits the notes, and chapter 4 commits `feature_list.json`). So first tell git to stop tracking
+them, while keeping your copies. Ask Claude:
+
+```text
+Stop tracking progress.md, session-handoff.md, the plans in docs/exec-plans/active and done, and feature_list.json in git, but keep the files on my disk. Then add them to .gitignore and commit.
+```
+
+Claude runs `git rm --cached` on them and commits. From then on git leaves them out. Their old
+versions stay in git's history.
+
 ---
 
 ## What you do by hand, and only this

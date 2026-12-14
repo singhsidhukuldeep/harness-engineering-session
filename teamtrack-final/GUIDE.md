@@ -1356,7 +1356,7 @@ Learners' page: [`6-take-it-to-work/README.md`](../6-take-it-to-work/README.md).
 
 - **The rule:** share the tools, keep the notes personal.
 - **Push to the team's repository:** `CLAUDE.md`, the rules in `docs/`, `.claude/settings.json` (permissions and hooks), `.claude/skills/`, `.claude/agents/`, and the scripts in `harness/`.
-- **Keep out of it, with `.gitignore`:** `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/`, and `feature_list.json` (one person's current ticket). The harness creates the notes for each person when they are missing.
+- **Keep out of it, with `.gitignore`:** `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/`, and `feature_list.json` (one person's current ticket). The harness creates the notes for each person when they are missing. If they are already committed, as they are after the course, `.gitignore` alone does nothing: first stop tracking them (`git rm --cached`, keeping the files on disk) and commit. Their old versions stay in git's history.
 - **By hand, and only this:** install and trust the folder once; for each ticket, make a branch and write `feature_list.json`; type `/handoff` at the end of a work session. Everything else runs by itself, through the hooks in `.claude/settings.json`.
 
 ---
