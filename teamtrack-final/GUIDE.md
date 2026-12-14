@@ -259,7 +259,7 @@ Before we change anything: if the course isn't in this folder yet, clone it from
 
 👀 **You will see:** the latest `main` pulled (or, in an empty folder, the course's folders appearing directly in it, not in a folder inside it), and Claude on a new branch named with today's date (Claude may add a word, like `session-2026-12-15`). VS Code shows the branch name at the bottom left.
 
-🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as it is on GitHub."
+🗣️ **Say after:** "Everything we build today goes on this branch, and it stays on your laptop: we commit, we never push. `main` stays exactly as it is on GitHub."
 
 🗣️ **Say:** "Now we leave the outer folder for good. It also holds the finished solution and the referee's hidden tests, and Claude must not see those. Claude Code works on the folder VS Code has open, and it reads the project's settings only from that folder. So open `teamtrack` itself."
 
@@ -665,7 +665,7 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 
 👀 **You will see:** one line from `init.py` that says OK and names the one migration head, `0001_initial` (the reference prints `init: OK: one migration head (0001_initial); …`), and a machine summary that lists the two commits from chapter 1.
 
-🗣️ **Explain what was just made** (about a minute): five things, and who writes each. The point of the design is the third column.
+🗣️ **Explain what was just made** (about a minute): five things, and who writes each. The point of the design is the third column. Only the two scripts live in `harness/`; `progress.md` and `session-handoff.md` sit in the `teamtrack` folder itself, and the plans in `docs/exec-plans/`. All of them get committed with the chapter, like code (the `/handoff` skill does it in 2.4), and stay on the laptop: nobody pushes.
 
 | File | What it is | Who writes it | When it's used |
 |---|---|---|---|

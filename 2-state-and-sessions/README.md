@@ -81,7 +81,9 @@ You should see one line from `init.py` that says OK and names the one migration 
 `0001_initial`, and a machine summary that lists
 your two commits from chapter 1.
 
-What was just made, and who writes each:
+What was just made, and who writes each. Only the two scripts live in `harness/`; `progress.md` and
+`session-handoff.md` sit in the `teamtrack` folder itself, and the plans in `docs/exec-plans/`. All of
+them get committed with the chapter, like code, and stay on your laptop: don't push.
 
 | File | What it is | Who writes it | When it's used |
 |---|---|---|---|

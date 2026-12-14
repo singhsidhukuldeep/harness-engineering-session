@@ -93,6 +93,11 @@ this: if you're still in the outer folder, Claude stops and tells you.
 - **Commit at the end of each chapter,** except chapter 3: its work is committed at the end of
   chapter 4, once it has been checked. Later chapters compare your work against the last commit.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
+- **Commit, but don't push.** Everything you build, the harness files, `progress.md`,
+  `session-handoff.md` and the plans included, is committed like code, on today's branch, and stays
+  on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work,
+  these files go into your team's repository with the code, so the next session, on any machine,
+  finds them.)
 
 | Ask Claude Code | It runs |
 |---|---|

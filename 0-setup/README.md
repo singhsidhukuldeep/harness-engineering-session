@@ -46,8 +46,8 @@ In Manual mode Claude asks before each command: allow them. In Auto mode they ju
 see the course arrive directly in the folder you opened (`0-setup` to `5-measure-it`, `teamtrack`,
 `teamtrack-final`), not in a new folder inside it, and Claude on a new branch named with the date,
 like `2026-12-15` (Claude may add a word, as in `session-2026-12-15`). VS Code shows the branch name
-at the bottom left. Everything you build goes on that branch, so `main` stays exactly
-as it is on GitHub.
+at the bottom left. Everything you build goes on that branch, and stays on your laptop: commit,
+but don't push. `main` stays exactly as it is on GitHub.
 
 **On class day,** open the course folder itself, the outer one, not `teamtrack` (VS Code may reopen
 `teamtrack`, because you used it last). Send this same prompt: the course is already there, so Claude
