@@ -915,12 +915,14 @@ Stop. Don't build Feature 4 yet: we were only planning. Change nothing.
 🗣️ **Say:**
 > "Two pieces. First, a list with one feature in it: the files it may change, and a field called `passes`, set to false, which means nobody has accepted this feature yet. Second, a hook that runs just *before* Claude edits a file. Claude Code hands it the details: which file, what change. If the script says no, the edit is cancelled, and Claude is told why." (If asked: the script says no by ending with exit code 2, and this kind of hook is called PreToolUse, meaning before a tool is used.)
 
-🗣️ **Say** as they paste: "Two words in the first prompt. The *base* is the saved snapshot, the commit, that the feature starts from: later we compare against it to see what the feature changed. and *active* means it is the feature we are working on now."
+🗣️ **Explain the three prompts first** (30 seconds): "Three short steps. First, a permit: a file that says which feature we're on and the only files it may change. The list comes from the ticket. Second, a guard: a script that runs before every edit Claude makes and checks it against the permit. Third, a lock: Claude has to ask us before it changes the permit, the guard or the settings, so it can't move its own fence."
+
+🗣️ **Say** as they paste: "One word in the first prompt: the commit we're starting from is called the *base*, the saved snapshot the feature starts from: later we compare against it to see what the feature changed."
 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-I don't want the ticket's file list to be just a request. I want code to check it. Start with a file that records which feature we're working on: feature_list.json, with one feature in it, F4. Give it an id, a title, the ticket, the commit we're on now as its base, passes set to false, and no evidence yet. The only files F4 may change are app/api/issues.py, app/api/schemas.py, app/services/issues.py, app/repositories/issues.py, app/services/audit.py, app/repositories/audit.py, everything under app/web, and everything under tests/visible. Mark F4 as the active feature.
+Make a file, feature_list.json, that says we're working on Feature 4: the files its ticket allows, the commit we're starting from, and that it hasn't passed yet.
 ```
 
 👀 **You will see:** `feature_list.json`, with F4, `"passes": false`, the current commit as its base, and the eight allowed paths.
@@ -928,7 +930,7 @@ I don't want the ticket's file list to be just a request. I want code to check i
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Now the check itself: a hook in harness/scope_guard.py that runs before every file edit, set up the same way as our other hooks. It always refuses a change to feature_list.json. While a feature is active, it refuses any change under app, migrations or tests that isn't on that feature's list. When it refuses, nothing is written, and the message starts with BLOCKED, names the file, the feature and its allowed files, and says to stop and ask me if the ticket really needs that file.
+Now add a hook, in harness/scope_guard.py, that runs before every file edit. It blocks any change to the app, the migrations or the tests that the active feature isn't allowed to make, and any change to feature_list.json. When it blocks, the message starts with BLOCKED and says which file, and which files are allowed.
 ```
 
 👀 **You will see:** `harness/scope_guard.py`, and a new hook in `.claude/settings.json` that runs it before every edit.
@@ -936,7 +938,7 @@ Now the check itself: a hook in harness/scope_guard.py that runs before every fi
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Last, change the settings so you have to ask me before you edit anything in harness, in .claude, or feature_list.json.
+And make yourself ask me before you change the harness, the settings, or feature_list.json.
 ```
 
 👀 **You will see:** three new `ask` lines in `.claude/settings.json`: `harness`, `.claude` and `feature_list.json`.
