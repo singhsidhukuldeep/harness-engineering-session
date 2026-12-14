@@ -107,7 +107,7 @@ You should see `harness/scope_guard.py`, and a new hook in `.claude/settings.jso
 before every edit.
 
 ```text
-And make yourself ask me before you change the harness, the settings, or feature_list.json.
+Last, change the settings so you have to ask me before you change the harness, anything in the .claude folder, or feature_list.json.
 ```
 
 You should see three new `ask` lines in `.claude/settings.json`: `harness`, `.claude` and

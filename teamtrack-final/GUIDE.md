@@ -915,6 +915,8 @@ Stop. Don't build Feature 4 yet: we were only planning. Change nothing.
 🗣️ **Say:**
 > "Two pieces. First, a list with one feature in it: the files it may change, and a field called `passes`, set to false, which means nobody has accepted this feature yet. Second, a hook that runs just *before* Claude edits a file. Claude Code hands it the details: which file, what change. If the script says no, the edit is cancelled, and Claude is told why." (If asked: the script says no by ending with exit code 2, and this kind of hook is called PreToolUse, meaning before a tool is used.)
 
+🗣️ **If someone says "we don't block files in real projects":** "Right: in a human team, nobody locks files. You catch changes outside the ticket in review, or a rule like GitHub's CODEOWNERS makes the file's owner approve. An agent changes a lot, fast, and you won't read every line. So we move that review question earlier: before the agent touches a file outside the ticket, it has to stop and ask you. It's code review, moved to before the edit."
+
 🗣️ **Explain the three prompts first** (30 seconds): "Three short steps. First, a permit: a file that says which feature we're on and the only files it may change. The list comes from the ticket. Second, a guard: a script that runs before every edit Claude makes and checks it against the permit. Third, a lock: Claude has to ask us before it changes the permit, the guard or the settings, so it can't move its own fence."
 
 🗣️ **Say** as they paste: "One word in the first prompt: the commit we're starting from is called the *base*, the saved snapshot the feature starts from: later we compare against it to see what the feature changed."
@@ -938,7 +940,7 @@ Now add a hook, in harness/scope_guard.py, that runs before every file edit. It 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-And make yourself ask me before you change the harness, the settings, or feature_list.json.
+Last, change the settings so you have to ask me before you change the harness, anything in the .claude folder, or feature_list.json.
 ```
 
 👀 **You will see:** three new `ask` lines in `.claude/settings.json`: `harness`, `.claude` and `feature_list.json`.
@@ -1513,6 +1515,7 @@ Slop to watch for in learners' splits:
 - **"Where are the traces? The slides mention LangSmith."** The measured course traced its own agent with LangSmith. Here the evidence is local: `.harness/scope-log.jsonl` (every block and revert), `.harness/gate-last.json` (the last verdict), `feature_list.json` (the evidence for a pass), and each A/B arm's `bare.json` and `harness.json` (cost, turns, the final answer).
 - **"How would this run in CI?"** `check_docs.py`, `init.py` and `gate.py --report` are plain commands: run them on every pull request. Keep the referee's tests in a place the agent's job can't read.
 - **"If `progress.md` and `session-handoff.md` are committed, whose session do they describe? Won't two people's clash?"** A session here is one Claude Code conversation, not a person: these files carry the state of the work from one conversation to the next, on the same branch. In class, everyone has their own clone and branch on their own laptop, and nothing is pushed, so nothing is shared. In a team, the rule is: share the tools, keep the notes personal. Push the tools (the scripts in `harness/`, the hooks in `.claude/settings.json`, the skill, the map): they contain nobody's session, and they say who writes which part. Keep the notes (`session-handoff.md`, `progress.md`, the plans in `docs/exec-plans/`) and `feature_list.json`, which is one person's current ticket, out of the shared repository with `.gitignore`. The tools create the notes for each person when they are missing (the start-of-session script learners build in 2.2 does it when a conversation starts; `handoff.py` does it at the latest when the first conversation ends), so nobody starts from scratch. The details are in chapter 6, a post-read.
+- **"Nobody blocks files in a real project. Why do it here?"** In a human team, changes outside the ticket are caught after the fact, in review or by rules like GitHub's CODEOWNERS. An agent makes many changes fast and you won't read every line, so the guard moves that review question to before the edit: outside the ticket's files, the agent must stop and ask. It isn't a ban, and it's optional: build it only if you've seen an agent wander outside a ticket.
 
 ### E. Numbers measured on the reference build
 
