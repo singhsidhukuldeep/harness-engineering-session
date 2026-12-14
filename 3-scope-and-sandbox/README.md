@@ -69,6 +69,8 @@ agent's reach entirely, the way chapter 4's referee is.
 
 ### 3.1 See the risk before you fence it 🗺️
 
+Stay in the same conversation, the one you started at 2.5. The next new one is at 3.4.
+
 ```text
 /plan Read Feature 4, the ticket in docs/features/f4.md. Which files would you change to build it, and why each one? Point out any file on your list that other endpoints depend on too. Don't change anything.
 ```

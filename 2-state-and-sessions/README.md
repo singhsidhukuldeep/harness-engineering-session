@@ -71,6 +71,8 @@ from only the plan and no other work.*
 
 ### 2.1 The state files and two scripts
 
+Stay in the same conversation, the one you started at 1.7. The next new one is at 2.3.
+
 ```text
 Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next, and a session log at the bottom; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it adds one line to the session log, never touches your notes, and it has to be quick. Run both and show me what they print.
 ```

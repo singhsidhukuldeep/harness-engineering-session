@@ -79,6 +79,8 @@ code passes the tests. Mutants tell you whether the tests are worth passing.
 
 ### 4.1 Build the gate
 
+Stay in the same conversation, the one you started at 3.4. The next new one is at 4.2.
+
 ```text
 Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file under app, migrations or tests is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
 ```

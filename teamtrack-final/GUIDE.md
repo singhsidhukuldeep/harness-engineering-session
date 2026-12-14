@@ -7,7 +7,7 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 | 📋 **PROMPT: copy into Claude Code** | Copy the box right below it, exactly as it is, into the Claude Code panel. Claude runs any command for you. |
 | 📋 … · 🗺️ **Plan mode** | The prompt starts with `/plan`, which puts Claude Code in Plan mode as you send it: Claude can read and think, but can't change any file. Plan mode ends with a question: approving the plan starts the edits (in Auto mode the button reads **Yes, and use auto mode**: choose it, so you stay in Auto); **No, keep planning** (or `Esc`) does not. On steps that only explore, always choose No, keep planning. Afterwards, switch the mode back with the mode selector under the prompt box. |
 | 📋 … · 🪟 **in the `teamtrack-final` window** | Paste it into the Claude Code panel of your second VS Code window, the one open on `teamtrack-final`, while a build runs in `teamtrack`. These prompts only read. Keep one conversation there for the whole session: starting a new one ends the old one, and its end-of-session hook rewrites `progress.md` and `session-handoff.md` in `teamtrack-final`. If `git status` in `teamtrack` lists those two files, leave them out of commits. |
-| 📋 … · 🆕 **start a new conversation first** | Before pasting, open a new Claude Code conversation (the `+` in the panel, or *Claude Code: Open in New Tab* from the Command Palette). You do this after a hook was added or changed, so it loads, and whenever the step needs a session with an empty memory. |
+| 📋 … · 🆕 **start a new conversation first** | Before pasting, open a new Claude Code conversation (the `+` in the panel, or *Claude Code: Open in New Tab* from the Command Palette). You do this after a hook was added or changed, so it loads, and whenever the step needs a session with an empty memory. **A step without 🆕 continues in the conversation you are already in.** |
 | ✍️ **BY HAND, not a prompt** | You do it yourself. Only one step in the whole guide: starting the A/B in a terminal (5.1), because it runs Claude Code twice for many minutes. |
 | 🗣️ **Say** / 🗣️ **Say after** | What to tell the room before the step, and once the result has appeared. |
 | 👀 **You will see** | What should appear. |
@@ -373,6 +373,8 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 
 ### 1.1 Tour the codebase (3 min) 🗺️
 
+👉 **Do,** and say it: "Stay in the same conversation, the one we opened in `teamtrack` at the start. No new one yet: the next is at 1.7."
+
 🗣️ **Say:** "First, understand before you change. This prompt starts with `/plan`: Claude can read and think, but it cannot change anything."
 
 📋 **PROMPT: copy into Claude Code** · 🗺️ **Plan mode** (it starts with `/plan`)
@@ -649,6 +651,8 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 
 ### 2.1 The state files and two scripts (4 min)
 
+👉 **Do,** and say it: "Stay in the same conversation, the one we started at 1.7. No new one yet: the next is at 2.3."
+
 🗣️ **Say:** "Four files, one job each. Listen to who writes which: that is the design."
 
 📋 **PROMPT: copy into Claude Code**
@@ -840,6 +844,8 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 
 ### 3.1 See the risk before you fence it (3 min) 🗺️
 
+👉 **Do,** and say it: "Stay in the same conversation, the one we started at 2.5. No new one yet: the next is at 3.4."
+
 📋 **PROMPT: copy into Claude Code** · 🗺️ **Plan mode** (it starts with `/plan`)
 
 ```text
@@ -1015,6 +1021,8 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 🖥️ **Slide 59** (self-grading and visible tests), with one line: "every agent passes the tests it wrote; tests it never saw still find failures." Skip **slide 60** (test-phase filters): ⚠️ **Not in the repo:** test filters were only in the older course, so there is nothing to show. Then **slide 63** (four checks the agent does not own), early, as the map of the chapter. One difference from the slide: its second check is *test filters*; ours is a *fresh reviewer*. ⚠️ **Not in the repo:** the test filters on slide 63 are not in this repo. Say: "We use a fresh reviewer instead, in step 4.5."
 
 ### 4.1 Build the gate (7 min)
+
+👉 **Do,** and say it: "Stay in the same conversation, the one we started at 3.4. No new one yet: the next is at 4.2."
 
 🖥️ **Slide 62** (the gate on "done" and the separate referee).
 

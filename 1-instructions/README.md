@@ -60,6 +60,8 @@ gives the script something to count.
 
 ### 1.1 Tour the codebase 🗺️
 
+Stay in the same conversation, the one you opened in `teamtrack` for prompt 0.2. The next new one is at 1.7.
+
 ```text
 /plan I'm new here and I haven't read anything yet, so walk me through this codebase before I change it. In plain words, no code: what the app does, how the code is organised, the team's main rules in one line each, and anything in here a newcomer might copy by mistake and regret. Give me file:line for each point, keep it under 300 words, and don't change anything.
 ```

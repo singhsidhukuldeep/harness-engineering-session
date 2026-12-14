@@ -79,7 +79,7 @@ this: if you're still in the outer folder, Claude stops and tells you.
   afterwards, use the mode selector under the prompt box.
 - 🆕 means **start a new conversation first** (the `+` in the Claude Code panel). You do this after
   you add or change a hook, so it loads, and whenever the chapter wants a session with an empty
-  memory.
+  memory. **A step without 🆕 continues in the conversation you are already in.**
 - **Skills and subagents** you create appear by themselves within a few seconds. If a skill does
   not, type `/reload-skills`.
 - **Your work goes on a branch of its own.** The session's first prompt
