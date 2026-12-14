@@ -60,7 +60,8 @@ open the `teamtrack` folder inside it and run the check, prompt 0.2: it must end
 From then on, open the **`teamtrack`** folder in VS Code, not the outer folder; prompt 0.1 is the
 only one you give in the outer folder. Claude Code works on the folder
 you open, and the project's `.claude/` settings only apply there. The outer folder also holds the
-finished solution and the referee's hidden tests, which Claude should not see.
+finished solution and the referee's hidden tests, which Claude should not see. Prompt 0.2 checks
+this: if you're still in the outer folder, Claude stops and tells you.
 
 ---
 

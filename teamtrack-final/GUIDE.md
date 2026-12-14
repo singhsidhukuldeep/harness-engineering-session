@@ -254,19 +254,27 @@ Before we change anything: if the course isn't in this folder yet, clone it from
 
 🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as it is on GitHub."
 
-🗣️ **Say:** "Now open the folder `teamtrack`, inside it, not the outer folder: the outer folder also holds the finished solution and the referee's hidden tests. This is the last time we use the outer folder. Paste this."
+🗣️ **Say:** "Now we leave the outer folder for good. It also holds the finished solution and the referee's hidden tests, and Claude must not see those. Claude Code works on the folder VS Code has open, and it reads the project's settings only from that folder. So open `teamtrack` itself."
 
-👉 **Do:** if VS Code or Claude Code asks whether you trust the folder, say yes. In a folder that isn't trusted, Claude Code ignores the project's settings, so the commands they allow would all ask first.
+👉 **Do,** and wait until the room has done it too:
+1. *File → Open Folder*, choose `teamtrack` inside the course folder, and click **Open**. The window reloads.
+2. Check the top line of the file list on the left: it reads `TEAMTRACK`, and the first folder in the list is `.claude`.
+3. Open the Claude Code panel again (the Claude icon at the top right of the editor). This is a new conversation.
+4. If VS Code or Claude Code asks whether you trust the folder, say yes. In a folder that isn't trusted, Claude Code ignores the project's settings, so the commands they allow would all ask first.
+
+🗣️ **Say:** "Prompt 0.2 checks that you did this. If you're still in the outer folder, Claude stops and tells you."
 
 📋 **PROMPT 0.2: copy into Claude Code**
 
 ```text
-Hey, can you check this codebase is ready? Install everything, run the tests, and run any other checks this project has.
+Hey, can you check this codebase is ready? You should be working in the teamtrack folder itself, not in the course folder around it. If you aren't, stop and tell me, and don't move into teamtrack yourself. Otherwise, install everything, run the tests, and run any other checks this project has.
 ```
 
-🔧 **Claude should run:** `uv sync` · `uv run pytest` · `uv run lint-imports` · `uv run alembic heads`
+🔧 **Claude should run:** `uv sync` · `uv run pytest` · `uv run lint-imports` · `uv run alembic heads`, with no `cd` first
 
-👀 **You will see:** `144 passed`; `Contracts: 2 kept, 0 broken.`; `0001_initial (head)`.
+👀 **You will see:** `144 passed`; `Contracts: 2 kept, 0 broken.`; `0001_initial (head)`. If Claude instead says it isn't in `teamtrack`, the window is still on the outer folder: do the four steps above, then send 0.2 again in the new conversation.
+
+👉 **Do:** in the file list, click `.claude`, then `settings.json`. Show it for ten seconds while you say the second paragraph below: three lists, `allow`, `ask` and `deny`.
 
 🗣️ **Say after:**
 > "A hundred and forty-four tests in a few seconds, with no network and no API key. The other two commands check two of the project's rules, which you'll meet in a minute. The layering check, `lint-imports`, makes sure the code that answers requests never reaches into the database directly. The migration check, `alembic heads`, makes sure the changes to the database form one chain, with one newest end."
@@ -1280,6 +1288,8 @@ Slop to watch for in learners' splits:
 
 | Symptom | Fix |
 |---|---|
+| Claude says it isn't in the `teamtrack` folder, or says it moved into it | VS Code is open on the outer folder, so the project's settings don't apply and Claude can see the referee's hidden tests. *File → Open Folder*, choose `teamtrack`, open the Claude Code panel again, and send 0.2 again |
+| "I can't see `.claude`" | The window is on the outer folder: `.claude` is inside `teamtrack`. Open `teamtrack`. In Finder, folders whose names start with a dot are hidden: Cmd+Shift+. shows them |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`. If `teamtrack` is open, the folder isn't trusted yet: trust it when asked, then start a new conversation |
 | A learner's step went wrong | In the same conversation, send *Undo the changes you made in your last answer, and nothing else*, then the step's prompt again. Never "undo every uncommitted change" in chapters 3 and 4: nothing is committed until 4.6, so it would undo chapter 3 too |
 | Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode, if it is blocked again, type `/permissions`, open **Recently blocked** and approve it |
@@ -1349,6 +1359,7 @@ Measured on 13 December 2026, on macOS, with Claude Code 2.1.340 and uv 0.11.11.
 | Those four real sessions | smallest model, about US$0.017 in total |
 | A/B `--dry-run` | about 20 seconds; both arms 3 of 46 (nobody built the feature) |
 | Every prompt in this guide, run once (14 December, headless, Sonnet, Claude Code 2.1.346) | all worked; builds took 3.2 min for 1.4 (plan 1.8, build 1.4), 1.8 for 1.7, 1.7 for 2.5 and 2.9 for 3.6; about US$7 in total |
+| Prompt 0.2 in Auto mode (14 December, headless, Sonnet, fresh copies of the course) | started in the outer folder: Claude stopped, said it was not in `teamtrack`, and changed nothing; started in `teamtrack`: `144 passed`, 2 contracts kept, `0001_initial (head)` |
 | Step 3.5 in Auto mode (14 December, headless, Sonnet; sandbox turned on in a settings file) | sandbox on, four runs: `.env` denied, the home-folder write `Operation not permitted`, the fetch failed with a certificate error; nothing retried. Sandbox off: `.env` denied, the fetch and the write went through |
 
 **Not measured.** How long builds take interactively in VS Code, on your own model, and what a learner's Claude produces. A full A/B with two real agents: its minutes, its cost and its outcome. Anything on Windows. Step 3.5 with the sandbox turned on from the menu, and step 2.2 in Auto mode, interactively. Your dry run is where you measure these.

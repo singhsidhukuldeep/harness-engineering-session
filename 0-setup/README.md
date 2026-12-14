@@ -56,15 +56,28 @@ Claude only pulls the latest `main` and makes that day's branch.
 
 ## The check (the same on Windows and Mac)
 
-Now open the **`teamtrack`** folder inside your course folder: *File → Open Folder*. From here on,
-always open `teamtrack`, not the outer folder. Prompt 0.1 is the only one you give in the outer
-folder. If VS Code or Claude Code asks whether you trust the folder, say yes: in a folder that isn't
-trusted, Claude Code ignores the project's settings, so the commands they allow would all ask first.
+Now leave the outer folder for good. It also holds the finished solution and the referee's hidden
+tests, and Claude must not see those. Claude Code works on the folder VS Code has open, and it reads
+the project's settings only from that folder. Prompt 0.1 is the only one you give in the outer
+folder.
+
+1. *File → Open Folder*, choose **`teamtrack`** inside your course folder, and click **Open**. The
+   window reloads.
+2. Check the top line of the file list on the left: it reads `TEAMTRACK`, and the first folder in
+   the list is `.claude`.
+3. Open the Claude Code panel again (the Claude icon at the top right of the editor). This is a new
+   conversation.
+4. If VS Code or Claude Code asks whether you trust the folder, say yes. In a folder that isn't
+   trusted, Claude Code ignores the project's settings, so the commands they allow would all ask
+   first.
+
+Prompt 0.2 checks that you did this: if you're still in the outer folder, Claude stops and tells
+you.
 
 **0.2**
 
 ```text
-Hey, can you check this codebase is ready? Install everything, run the tests, and run any other checks this project has.
+Hey, can you check this codebase is ready? You should be working in the teamtrack folder itself, not in the course folder around it. If you aren't, stop and tell me, and don't move into teamtrack yourself. Otherwise, install everything, run the tests, and run any other checks this project has.
 ```
 
 Claude installs the libraries, runs the tests, and runs the project's two other checks. You should see:
@@ -76,7 +89,8 @@ Claude installs the libraries, runs the tests, and runs the project's two other 
 | `uv run lint-imports` | **`Contracts: 2 kept, 0 broken.`** |
 | `uv run alembic heads` | **`0001_initial (head)`** |
 
-If all four match, you are ready.
+If all four match, you are ready. If Claude instead says it isn't in `teamtrack`, the window is
+still on the outer folder: do the four steps above, then send 0.2 again in the new conversation.
 
 The two other checks each guard one of the project's rules. `lint-imports` checks the layering:
 the code that answers requests never reaches into the database directly. `alembic heads` checks
@@ -122,6 +136,8 @@ keeps only the caller's org. Forget it once, and Acme reads Globex's issues.
 |---|---|
 | `uv` is not found | Open a new terminal and restart VS Code. The installer changed your PATH, and open windows don't see it yet |
 | `git` is not found (Windows) | Install Git for Windows, then restart VS Code |
+| Claude says it isn't in the `teamtrack` folder, or says it moved into it | VS Code is open on the outer folder: *File → Open Folder*, choose `teamtrack`, open the Claude Code panel again, and send 0.2 again |
+| You can't see `.claude` | The window is on the outer folder: `.claude` is inside `teamtrack`. Open `teamtrack`. In Finder, folders whose names start with a dot are hidden: Cmd+Shift+. shows them |
 | Claude asks permission for `uv run pytest` | VS Code is open on the outer folder: open `teamtrack` itself. If `teamtrack` is open, trust the folder when asked, then start a new conversation |
 | 0.1 put the course in a new folder inside the one you opened | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | 0.1: Claude says the folder isn't empty, and the course isn't in it | Make a new, empty folder, open it, and send 0.1 again |
