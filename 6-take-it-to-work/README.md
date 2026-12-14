@@ -20,7 +20,7 @@ work you share the harness with your team, so you need to decide what is shared 
 | The skills and the reviewer | `.claude/skills/`, `.claude/agents/` | **Yes** | Team how-tos |
 | The settings: permissions and hooks | `.claude/settings.json` | **Yes** | This is what makes the hooks run for everyone |
 | The scripts | `harness/` | **Yes** | The tools themselves |
-| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/` | **No** | One person's working memory. The harness creates them when they are missing |
+| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/` | **No** | One person's working memory. The harness creates the two notes when they are missing; Claude writes a plan when you plan a feature |
 | What I'm working on now | `feature_list.json` | **No** | One person's current ticket and its allowed files. Two people on two tickets would fight over one shared file |
 | Personal settings, scratch files | `.claude/settings.local.json`, `.harness/` | **No** | Personal |
 
@@ -48,7 +48,7 @@ them, while keeping your copies. Ask Claude:
 Stop tracking progress.md, session-handoff.md, the plans in docs/exec-plans/active and done, and feature_list.json in git, but keep the files on my disk. Then add them to .gitignore and commit.
 ```
 
-Claude runs `git rm --cached` on them and commits. From then on git leaves them out. Their old
+That step is `git rm --cached`, followed by a commit. From then on git leaves them out. Their old
 versions stay in git's history.
 
 ---
@@ -72,9 +72,9 @@ moment:
 
 | When | Claude Code runs | What happens |
 |---|---|---|
-| A conversation starts | `harness/session_start.py` | Shows Claude the notes, the last commits, the active feature and its plan, and what `init.py` says. The version you build in 2.2 first creates the notes if they are missing |
-| Before every file edit | `harness/scope_guard.py` | Refuses an edit outside the active feature's allowed files, and any edit to `feature_list.json` |
-| Around every shell command | `harness/bash_guard.py` | Puts back any file the command changed outside the allowed files |
+| A conversation starts | `harness/session_start.py` | Shows Claude the notes, the last commits, the active plan, and what `init.py` says. The version you build in 2.2 first creates the notes if they are missing; the finished version also shows the active feature |
+| Before every file edit | `harness/scope_guard.py` | Refuses an edit to a file under `app/`, `migrations/` or `tests/` that isn't on the active feature's list, and any edit to `feature_list.json` |
+| Around every shell command | `harness/bash_guard.py` | Puts back any file under `app/`, `migrations/` or `tests/` that the command changed and that isn't on the active feature's list |
 | Every time Claude finishes an answer | `harness/gate.py` | If the feature isn't passing yet and code has changed, it runs the checks. Any failure: "Not accepted", and Claude keeps working. All pass: it writes `passes: true` |
 | A conversation ends, or is compacted | `harness/handoff.py` | Rewrites the facts half of the handover note, from git, and creates the note if it is missing. So a new person has their notes, at the latest, when their first conversation ends |
 
