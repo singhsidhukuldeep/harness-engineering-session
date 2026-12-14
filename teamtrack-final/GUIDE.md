@@ -493,7 +493,7 @@ Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table
 
 👀 **You will see:** 81 lines; a table of *when you are about to do X, read Y*; the rules in documents under `docs/`; and the skill's three tiers: the description, always seen; the steps, read when the skill is picked; `references/tests.md`, opened only for the tests.
 
-🗣️ **Say** over the answer: "This is where we are heading: 81 lines. A table that says *when you are about to do X, read Y*. Seven rules, one line each, each with a link. A do-not-copy list. The commands." Then, for the skill: "The description at the top is tier one: Claude always sees it. The steps are tier two. And the link to `references/tests.md` is tier three: opened only when it writes the tests." 🖥️ **Slide 28** (the context prefix: small, fixed) fits here: in Claude Code, the fixed prefix is the map plus the list of skill descriptions. ⚠️ **Not in the repo:** slide 28 says `AGENTS.md` and "built once, out of the agent's reach". Here it is `CLAUDE.md`, loaded at the start of every session, and Claude can edit it.
+🗣️ **Say** over the answer: "This is where we are heading: 81 lines. A table that says *when you are about to do X, read Y*. Yours may list the documents by topic instead of by task: both are maps. Seven rules, one line each, each with a link. A do-not-copy list. The commands." Then, for the skill: "The description at the top is tier one: Claude always sees it. The steps are tier two. And the link to `references/tests.md` is tier three: opened only when it writes the tests." 🖥️ **Slide 28** (the context prefix: small, fixed) fits here: in Claude Code, the fixed prefix is the map plus the list of skill descriptions. ⚠️ **Not in the repo:** slide 28 says `AGENTS.md` and "built once, out of the agent's reach". Here it is `CLAUDE.md`, loaded at the start of every session, and Claude can edit it.
 
 🙋 **Ask the room** while it builds: "Open your own project's `CLAUDE.md` or `AGENTS.md` in your head. How long is it? When did someone last delete a line from it?"
 
@@ -502,7 +502,7 @@ Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Run the checker and fix every problem until it says OK. Don't change the checker or rules.json to get there. Then run the tests, and tell me how many lines CLAUDE.md has now.
+Run the docs checker, harness/check_docs.py, and fix every problem until it says OK. Don't change the checker or rules.json to get there. Then run the tests, and tell me how many lines CLAUDE.md has now.
 ```
 
 🔧 **Claude should run:** `uv run python harness/check_docs.py` (several times, with fixes between) · `uv run pytest` · `wc -l CLAUDE.md`
@@ -591,7 +591,7 @@ Now run the referee for Feature 1 and show me its verdict. It's the script refer
 👀 **You will see:** `52 hidden tests: N passed, M failed` and a verdict. On the reference build it is 52 of 52. In the room, some learners will have failures.
 
 🗣️ **Say after:**
-> "The referee keeps hidden tests in a folder outside the one Claude Code has open. It copies your project somewhere else and runs them there. We come back to why in chapter 4. For now: if yours failed a test, you have just seen today's whole subject in one line. Claude said done, its tests were green, and something was still wrong."
+> "The referee copies your project somewhere else and runs its hidden tests there. We come back to why in chapter 4. For now: if yours failed a test, you have just seen today's whole subject in one line. Claude said done, its tests were green, and something was still wrong."
 
 If a learner has failures and time allows, they send this, with the test name from their output:
 

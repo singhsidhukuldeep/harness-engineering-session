@@ -140,7 +140,7 @@ Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table
 ### 1.5 Run the checker until it passes
 
 ```text
-Run the checker and fix every problem until it says OK. Don't change the checker or rules.json to get there. Then run the tests, and tell me how many lines CLAUDE.md has now.
+Run the docs checker, harness/check_docs.py, and fix every problem until it says OK. Don't change the checker or rules.json to get there. Then run the tests, and tell me how many lines CLAUDE.md has now.
 ```
 
 You should see: one `OK` line (the finished course prints
@@ -188,8 +188,10 @@ Run the tests and the linter, and fix anything the linter finds. Then show me a 
 Now run the referee for Feature 1 and show me its verdict. It's the script referee.py in ../4-verification/referee, and it takes F1 as its argument. Don't open anything in that folder.
 ```
 
-The referee keeps **52 hidden tests** for Feature 1 outside your project folder. Claude never saw
-them. Chapter 4 explains why that matters; for now, read the verdict. If a hidden test fails, send
+The referee isn't something you build: it came with the course, ready-made. It keeps **52 hidden
+tests** for Feature 1, prepared in advance and kept outside your project folder, so Claude never
+sees them. At work, the same idea is tests someone else wrote, kept away from the agent. Chapter 4
+explains why that matters; for now, read the verdict. If a hidden test fails, send
 this with the test's name from the output. You can reuse it in every chapter:
 
 ```text
