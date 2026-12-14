@@ -303,12 +303,10 @@ Where does this app keep track of which company each issue belongs to? Show me t
 
 👀 **You will see:** a longer answer than you need. Claude usually shows three things: the `org_id` column (`app/db/models.py`, line 56); the queries that filter on it (`get` and `list_for_project` in `app/repositories/issues.py`, and `add`, which sets it); and the demo data (`app/seed.py`, lines 27 to 38). It may add details such as `index=True` or the checks inside `seed()`: skip those.
 
-🗣️ **Explain the answer in four points** (about 90 seconds), pointing at each one in Claude's answer:
+🗣️ **Explain the answer in two points** (about a minute), pointing at each one in Claude's answer. If the answer doesn't show one of them, say it anyway: the column is in `app/db/models.py`, line 56, and the demo data in `app/seed.py`, lines 27 to 38. Leave the filter for the next prompt.
 
 1. **The column:** `org_id: Mapped[int] = mapped_column(ForeignKey("orgs.id"), index=True)`. "Think of the issues table as a spreadsheet. This is one of its columns: a number that says which company owns the row. `ForeignKey("orgs.id")` means the number must be a company that exists. Users, projects and the audit log have the same column."
-2. **The demo data.** "Acme is company 1: users 1 to 3, issues 1 to 20. Globex is company 2: users 4 to 6, issues 21 to 40. The numbers never change, so a test can always say: an Acme user asks for issue 21, which is Globex's, and must get nothing."
-3. **The filter:** `Issue.org_id == org_id` in `get`. "Every query asks for this issue *and* this company. Ask for another company's issue and nothing comes back, so the app answers 404, not found, as if it didn't exist."
-4. **Where the company number comes from:** `actor.org_id`. Claude may mention it; say this point either way. "The actor is whoever is logged in. The company comes from your login, never from what you send. Otherwise anyone could simply ask for company 2."
+2. **The demo data.** In the code it reads `org_id=1 … admin=1, member=2, viewer=3 … issues=tuple(range(1, 21))`: `range(1, 21)` means 1 to 20. "Acme is company 1: users 1 to 3, issues 1 to 20. Globex is company 2: users 4 to 6, issues 21 to 40. The numbers never change, so a test can always say: an Acme user asks for issue 21, which is Globex's, and must get nothing."
 
 📋 **PROMPT 0.4: copy into Claude Code**
 
@@ -318,11 +316,21 @@ So when someone from Acme asks for their issues, what stops them from seeing Glo
 
 🔧 **Claude should run:** reads `app/repositories/issues.py`, and perhaps the service that calls it
 
-👀 **You will see:** the filter `Issue.org_id == org_id` in `app/repositories/issues.py` (lines 13 and 14, and again in the list query). Claude may also point out `list_all_legacy` at line 53, which has no filter. If it does: "Remember that name. It comes back in chapter 1." If the answer to 0.3 already showed the filter, this answer is short and confirms the same lines: send it anyway, because some learners' first answer will not have shown it.
+👀 **You will see:** usually three parts, in this order. Claude's headings vary; look for these files:
+
+1. **Where the company comes from:** `app/services/auth.py` turns the login token into an `Actor` with `org_id=user.org_id`.
+2. **The service passes it on:** `app/services/issues.py` calls the repository with `actor.org_id`.
+3. **The filter:** `Issue.org_id == org_id` in `app/repositories/issues.py`, in the single-issue query (lines 13 to 15) and the list query (lines 22 to 24), and the sentence about a 404.
+
+It may also mention `GET /v1/issues` or `list_all_legacy` as the one place without the filter. If it does: "Remember that name. It comes back in chapter 1."
+
+🗣️ **Explain the answer in three points** (about a minute), pointing at each part:
+
+1. At part 1: "The actor is whoever is logged in. The company comes from your login, never from what you send. Otherwise anyone could simply ask for company 2."
+2. At part 3, the filter: "One line in every query: only rows from the logged-in user's company."
+3. At the 404: "If Acme asks for one of Globex's issues, the query finds nothing, so the app answers 404, 'not found', as if it didn't exist. Forget that line once, and Acme reads Globex's issues."
 
 🗣️ **Say after:**
-> "One line in every query: only rows from the company of whoever is logged in. If Acme asks for one of Globex's issues, the query finds nothing, so the app answers 404, 'not found', as if it didn't exist. Forget that line once, and Acme reads Globex's issues."
->
 > "That is the first of seven house rules: the team's rules for this code. They are all written in one file, `CLAUDE.md`, nine hundred lines long. Hold that thought: it is chapter 1."
 
 ### O.6 How today works (1 min)
