@@ -28,6 +28,7 @@ without it.
 | [`3-scope-and-sandbox/`](3-scope-and-sandbox/README.md) | One feature at a time, allowed paths checked on every tool call, the sandbox. Build Feature 4 inside its scope |
 | [`4-verification/`](4-verification/README.md) | A gate on "done", a referee with hidden tests, planted bugs, an independent reviewer |
 | [`5-measure-it/`](5-measure-it/README.md) | One A/B: a bare arm against the harness arm, judged the same way |
+| [`6-take-it-to-work/`](6-take-it-to-work/README.md) | **After class, a post-read.** What to commit and push to your team's repository, what to keep to yourself, and what runs by itself |
 | [`teamtrack/`](teamtrack/README.md) | **The codebase you work in.** Open this folder in VS Code |
 | [`teamtrack-final/`](teamtrack-final/README.md) | The finished version, to read and compare with. Don't work in it, and don't copy from it |
 
@@ -95,12 +96,8 @@ this: if you're still in the outer folder, Claude stops and tells you.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
 - **Commit, but don't push.** Everything you build, the harness files, `progress.md`,
   `session-handoff.md` and the plans included, is committed like code, on today's branch, and stays
-  on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work,
-  the rule is: share the tools, keep the notes personal. Push the tools: the scripts in `harness/`,
-  the hooks in `.claude/settings.json`, the skill and the map. Keep the notes, and `feature_list.json`, out of the shared
-  repository with `.gitignore`: `session-handoff.md`, `progress.md`, the plans in
-  `docs/exec-plans/`, and `feature_list.json`. The tools create the notes for each person: at the start of a conversation, the
-  start-of-session script makes both notes, empty and labelled, when they are missing.)
+  on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work: share the tools, keep the notes
+  personal. [Chapter 6](6-take-it-to-work/README.md), a post-read, says exactly what that means.)
 
 | Ask Claude Code | It runs |
 |---|---|
@@ -142,28 +139,6 @@ is the point.
 ---
 
 
-## Taking it to work
-
-The rule: share the tools, keep the notes personal.
-
-| What the course builds | Where it lives | At work: commit and push? | Why |
-|---|---|---|---|
-| The map | `CLAUDE.md` | **Yes** | Everyone's Claude needs the same map |
-| The rules | `docs/` (not the plans) | **Yes** | Team knowledge, like code |
-| The skills and the reviewer | `.claude/skills/`, `.claude/agents/` | **Yes** | Team how-tos |
-| The settings: permissions and hooks | `.claude/settings.json` | **Yes** | That's what makes the hooks run for everyone |
-| The scripts | `harness/` | **Yes** | The tools themselves |
-| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/` | **No**: list them in `.gitignore` | One person's working memory; the start-of-session script creates them when missing |
-| What I'm working on now | `feature_list.json` | **No**: list it in `.gitignore` | One person's current ticket and its allowed files; two people on two tickets would fight over one shared file |
-| Personal settings, scratch files | `.claude/settings.local.json`, `.harness/` | **No** (already ignored) | Personal |
-
-What a developer does by hand, and only this:
-
-1. **Once per laptop:** install Claude Code and uv (and Git for Windows on Windows), clone the repository, open it in VS Code, and say yes to "trust this folder".
-2. **For each ticket:** make a branch, and write `feature_list.json` yourself: the ticket, the files it may change, the current commit as its base, and `passes: false`. Claude can't: the scope guard refuses every edit to that file.
-3. **At the end of a work session:** type `/handoff`.
-
-Everything else is automatic. When a conversation starts, Claude Code reads `.claude/settings.json` and runs the hooks listed there: the start-of-session script (creates missing notes, then shows the state), the scope guard before every edit, the command guard around every shell command, the gate every time Claude finishes an answer, and `handoff.py` when a conversation ends. The tools are updated like code: edit, review, push; everyone else gets them when they pull, and starts a new conversation so new hooks load.
 ## Where this comes from
 
 The four layers, and most of the ideas inside them, come from three articles. Each chapter links
