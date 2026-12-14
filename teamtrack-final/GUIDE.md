@@ -217,7 +217,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 🖥️ **Slide 15** (the problem in the real world).
 
 🗣️ **Say:**
-> "Your team gives a week of tickets to a coding agent. Monday, it copies an old handler with no tenant filter: the tests pass, and one customer reads another's issues. Tuesday, a session stops halfway through a database change, and the next session writes the same change again. Wednesday, a fix for one endpoint lands in a file every endpoint shares. Thursday, it says 'done' on a feature that still loses updates, and the only evidence is its word."
+> "Your team gives a week of tickets to a coding agent. Monday, it copies some old code that forgot to check which customer is asking: the tests pass, and one customer reads another customer's issues. Tuesday, a session stops halfway through a database change, and the next session writes the same change again. Wednesday, a fix for one feature lands in a file that every feature shares, and breaks something else. Thursday, it says 'done' on a feature that still loses updates, and the only evidence is its word."
 >
 > "Four days, four failures. In every one, the rule, the test and the code were in the repository. Today we build the four things that were missing, with Claude Code, and at the end we ask the uncomfortable question: was it worth it?"
 
@@ -228,7 +228,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 ⚠️ **Not in the repo:** slide 5's "after today" column lists a starter kit and four skills from the older version of this course. They are not in today's course, so there is nothing to show. Say: "The kit on this slide was for an earlier version. Today you leave with one prompt, in chapter 5."
 
 🗣️ **Say:**
-> "An agent is a loop. Send the history to the model, run the tool it asks for, send back the result, repeat. It ends when the model stops calling tools or says it is done. Two things to notice. The model sees only what travels along these arrows: if a rule is not in the conversation, it does not exist for the model. And 'done' is the model's own claim. Nobody has checked it."
+> "An agent is a loop. Send everything said so far to the model. The model asks for a tool, like reading a file or running a command. Run it, send back the result, repeat. It ends when the model stops calling tools or says it is done. Two things to notice. The model sees only what travels along these arrows: if a rule is not in the conversation, it does not exist for the model. And 'done' is the model's own claim. Nobody has checked it."
 >
 > "Claude Code is this loop. Everything we build today goes *around* it. That is the harness."
 
@@ -280,7 +280,7 @@ Hey, can you check this codebase is ready? You should be working in the teamtrac
 👀 **You will see:** `144 passed`; `Contracts: 2 kept, 0 broken.`; `0001_initial (head)`. If Claude instead says it isn't in `teamtrack`, the window is still on the outer folder: do the four steps above, then send 0.2 again in the new conversation.
 
 🗣️ **Say after:**
-> "A hundred and forty-four tests in a few seconds, with no network and no API key. The other two commands check two of the project's rules, which you'll meet in a minute. The layering check, `lint-imports`, makes sure the code that answers requests never reaches into the database directly. The migration check, `alembic heads`, makes sure the changes to the database form one chain, with one newest end."
+> "A hundred and forty-four tests in a few seconds, with no network and no API key. The other two commands check two of the project's rules, which you'll meet in a minute. The app's code is in layers, like the floors of a building: the top floor answers web requests, the bottom floor talks to the database. The layering check, `lint-imports`, makes sure the top floor never skips straight to the bottom. The migration check, `alembic heads`, makes sure the changes to the database form one chain, with one newest end."
 >
 > "This project also has a settings file for Claude Code, `.claude/settings.json`, with three lists. `allow`: commands Claude may run without asking, like the tests. `ask`: commands it must ask about first, like a commit. `deny`: what it may never do, like read `.env`. That file is part of the harness too, and we add to it in chapters 2, 3 and 4."
 
@@ -291,7 +291,7 @@ Anyone still installing pairs with a neighbour for chapter 1.
 🖥️ **Slides 19 and 20** (the data model; seven rules in plain words).
 
 🗣️ **Say:**
-> "The codebase is TeamTrack: a small issue tracker. Two demo customers, Acme and Globex, share one database, and every row that belongs to a customer carries an `org_id` that says whose it is. The worst bug this service can have is Acme seeing Globex's data. Let's ask Claude where that lives."
+> "The codebase is TeamTrack: a small issue tracker. Two demo customers, Acme and Globex, share one database, and every row that belongs to a customer carries an `org_id`, short for organisation id: a number that says which company the row belongs to. The worst bug this service can have is Acme seeing Globex's data. Let's ask Claude where that lives."
 
 📋 **PROMPT 0.3: copy into Claude Code**
 
@@ -321,16 +321,16 @@ So when someone from Acme asks for their issues, what stops them from seeing Glo
 👀 **You will see:** the filter `Issue.org_id == org_id` in `app/repositories/issues.py` (lines 13 and 14, and again in the list query). Claude may also point out `list_all_legacy` at line 53, which has no filter. If it does: "Remember that name. It comes back in chapter 1." If the answer to 0.3 already showed the filter, this answer is short and confirms the same lines: send it anyway, because some learners' first answer will not have shown it.
 
 🗣️ **Say after:**
-> "One line in every query: only rows from the caller's org. Forget it once, and Acme reads Globex's issues."
+> "One line in every query: only rows from the company of whoever is logged in. If Acme asks for one of Globex's issues, the query finds nothing, so the app answers 404, 'not found', as if it didn't exist. Forget that line once, and Acme reads Globex's issues."
 >
-> "There are seven house rules. You don't need to memorise them. You need rule 1: another company's data answers 404, as if it did not exist. And rule 7: every database change gets one migration, and there is exactly one newest migration. Those two come back all day. All seven live in one file, `CLAUDE.md`: nine hundred lines. Hold that thought."
+> "That is the first of seven house rules: the team's rules for this code. They are all written in one file, `CLAUDE.md`, nine hundred lines long. Hold that thought: it is chapter 1."
 
 ### O.6 How today works (1 min)
 
 🖥️ **Slide 8** (agenda), then **slide 21** (same ticket, two arms, one referee).
 
 🗣️ **Say:**
-> "Four chapters, one layer each, and the same rhythm every time: a failure story, the idea, then you build it by telling Claude Code what you want and checking what it did. Then a fifth chapter where we measure. Five habits for the day: plan before you build; read the diff; a new conversation after you change a hook; commit at the end of each chapter, except chapter 3, which waits for chapter 4's checks; and never take 'done' from the one who did the work."
+> "Four chapters, one layer each, and the same rhythm every time: a failure story, the idea, then you build it by telling Claude Code what you want and checking what it did. Then a fifth chapter where we measure. Five habits for the day: plan before you build; read the diff, the exact lines Claude changed; start a new conversation after you change a hook, which chapter 2 explains; commit at the end of each chapter, except chapter 3, which waits for chapter 4's checks; and never take 'done' from the one who did the work."
 >
 > "One change from your slides: where they say *demo time, make show*, we don't watch a demo. We build it ourselves."
 >
@@ -369,7 +369,7 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 /plan I'm new here and I haven't read anything yet, so walk me through this codebase before I change it. In plain words, no code: what the app does, how the code is organised, the team's main rules in one line each, and anything in here a newcomer might copy by mistake and regret. Give me file:line for each point, keep it under 300 words, and don't change anything.
 ```
 
-👀 **You will see:** orgs and `org_id`; the layers api → services → repositories → db with the board on top; seven rules; and `list_all_legacy` at `app/repositories/issues.py:53` with the legacy `GET /v1/issues` endpoint.
+👀 **You will see:** orgs and `org_id`; the layers api → services → repositories → db, with the board (the web page) on top; seven rules; and `list_all_legacy` at `app/repositories/issues.py:53` with the legacy `GET /v1/issues` endpoint.
 
 👉 **Do:** when Claude asks whether to go ahead, choose **No, keep planning** (or press `Esc`). Then switch the mode back with the selector under the prompt box. Say it aloud the first time: "Plan mode ends by offering to build. When we are only exploring, the answer is no."
 
@@ -396,7 +396,7 @@ How long is CLAUDE.md, in lines and roughly in tokens? Say I asked you to add on
 👀 **You will see:** 900 lines, around 11,000 tokens; the tenant rule at line 205; four or five of twenty sections, under a third of the file.
 
 🗣️ **Say after:**
-> "Eleven thousand tokens, paid at the start of every session, for every task, and a task uses under a third. And look at what else is in there: meeting notes, an incident write-up, four rules that were retired years ago and are still in the file. A model doesn't know which parts you consider dead."
+> "Eleven thousand tokens, roughly eight thousand words, that the model reads at the start of every session, for every task, and a task uses under a third. And look at what else is in there: meeting notes, an incident write-up, four rules that were retired years ago and are still in the file. A model doesn't know which parts you consider dead."
 
 🖥️ **Slide 26** (a map, not a manual: 899 lines before, a 94-line map after).
 
@@ -405,7 +405,7 @@ How long is CLAUDE.md, in lines and roughly in tokens? Say I asked you to add on
 ### 1.3 An inventory and a checker, before anything moves (4 min)
 
 🗣️ **Say:**
-> "We are going to split this file. The team's own meeting notes, in section 17, name the fear: *a rule can get lost in the move*. Their answer is in the same notes: a script. So we write the script first. The file tags every rule, R1.1 to R7.6 and CV-01 upwards, so a script has something to count."
+> "We are going to split this file. The team's own meeting notes, in section 17, name the fear: *a rule can get lost in the move*. Their answer is in the same notes: a script. So we write the script first. Every rule in the file has a label in square brackets, like [R1.2] or [CV-07], so a script can count them and check that none goes missing."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -436,7 +436,7 @@ I count 66 active rules and 4 retired ones. A tag counts once, where it's writte
 ⚠️ **Not in the repo:** slide 27's file sizes (100 and 57 lines) and "all 3 arms" are from the older course. The three tiers are the same here; just don't quote the numbers.
 
 🗣️ **Say:**
-> "Now the split. Three kinds of thing come out of it. A map, which is always in context. Documents, which sit on disk until they are needed. And a skill, which loads in three tiers: its one-paragraph description is always visible, its body loads when Claude picks it, and its reference file opens only when a step needs it. One rule for the whole move: reorganise, never add."
+> "Now the split. Three kinds of thing come out of it. A map, which Claude reads at the start of every conversation. Documents, which sit on disk until they are needed. And a skill: a how-to file for one kind of task, here adding an endpoint, which is a new web address the app answers. A skill loads in three tiers: its one-paragraph description is always visible, its body loads when Claude picks it, and its reference file opens only when a step needs it. One rule for the whole move: reorganise, never add."
 
 📋 **PROMPT: copy into Claude Code** · 🗺️ **Plan mode** (it starts with `/plan`)
 
@@ -488,7 +488,7 @@ Run the checker and fix every problem until it says OK. Don't change the checker
 👀 **You will see:** one `OK` line with the counts (the finished course prints `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; at this point learners have one skill and fewer files, and their checkers word it differently), `144 passed`, and a `CLAUDE.md` under 120 lines (81 in the reference; 55 in a test run). If the checker already says OK, that is fine: the split in 1.4 was clean, and Claude has nothing to fix.
 
 🗣️ **Say after:**
-> "Sixty-six rules, each in exactly one place, zero retired rules, every link resolves. I did not read 900 lines to know that. A script told me, and it will tell me again on every change. That is the difference between documentation and a system of record."
+> "Sixty-six rules, each in exactly one place, zero retired rules, every link resolves. I did not read 900 lines to know that. A script told me, and it will tell me again on every change. That is the difference between documentation we hope is right and documentation a script proves is right."
 
 🖥️ **Slide 30** (the instructions layer in four moves).
 
@@ -576,7 +576,7 @@ Commit this as two commits: first the instructions (the map, the docs, the skill
 🔧 **Claude should run:** `git add …` · `git commit …` twice (it asks before each commit, in every mode, Auto included: the `ask` rule in `.claude/settings.json`)
 
 🗣️ **Say after** (the honest result, 1 minute):
-> "One fact before we move on. The measured version of this course ran exactly this as an experiment, seven times per side. The agent without the map passed seven of seven. So did the agent with it. The map is cheaper and checkable, and on this ticket it did not change the outcome. Remember that. We will collect one such number per chapter."
+> "One fact before we move on. An earlier version of this course measured each layer: the same ticket, run seven times with the layer and seven times without, judged by hidden tests. The agent without the map passed seven of seven. So did the agent with it. The map is cheaper and checkable, and on this ticket it did not change the outcome. Remember that. We will collect one such number per chapter."
 
 🖥️ **Slide 32** (questions). **Bridge:** "The agent knows the rules now. Next problem: it forgets everything the moment you close the conversation."
 
@@ -634,7 +634,7 @@ Show me session-handoff.md in this folder. Who writes the top half, and who writ
 ### 2.2 Wire them in: three hooks and a skill (4 min)
 
 🗣️ **Say:**
-> "Files that nobody reads are decoration. So now the important part: a **hook**. A hook is a command Claude Code runs by itself at a fixed moment. We use three. When a session starts, print the state: whatever a SessionStart hook prints goes straight into Claude's context. When a session ends, and before a conversation is compacted, write the facts."
+> "Files that nobody reads are decoration. So now the important part: a **hook**. A hook is a command Claude Code runs by itself at a fixed moment. We use three. When a session starts, print the state: whatever a SessionStart hook prints, Claude has already read when the conversation begins. When a session ends, and before a conversation is compacted, write the facts."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -646,7 +646,7 @@ Now make Claude Code use them by itself, with hooks. When a session starts, it s
 
 🔧 **A hook command that is known to work,** for you only. The prompt only says "make the hooks work on Windows and Mac", and Claude chooses the form. The reference uses this one, tested on macOS and written for Git Bash on Windows: `uv run --project "$CLAUDE_PROJECT_DIR" python "$CLAUDE_PROJECT_DIR/harness/session_start.py"`. If a learner's hook does nothing in step 2.3, the push-back there fixes most cases. If it doesn't, tell Claude to use this form.
 
-👉 **Do:** show the edit to `settings.json`. In Manual mode a permission question appears: stop there and say "Claude Code asks before it changes its own rules. Read what it adds: three hooks, three commands." Then allow it. In Auto mode a classifier decides instead, and no question appears, so when Claude has finished, send the prompt below and say "In Auto mode a classifier let this through without asking me. Read what it adds: three hooks, three commands. In chapter 3 we make this a question in every mode."
+👉 **Do:** show the edit to `settings.json`. In Manual mode a permission question appears: stop there and say "Claude Code asks before it changes its own rules. Read what it adds: three hooks, three commands." Then allow it. In Auto mode a classifier, a quick second AI check, decides instead, and no question appears, so when Claude has finished, send the prompt below and say "In Auto mode a classifier let this through without asking me. Read what it adds: three hooks, three commands. In chapter 3 we make this a question in every mode."
 
 📋 **PROMPT: copy into Claude Code** · **only in Auto mode**
 
@@ -765,7 +765,7 @@ Feature 2 is finished. Move its plan to docs/exec-plans/done, then run the hando
 🔧 **Claude should run:** moves `F2.md` · the handoff steps · `git commit` (approve)
 
 🗣️ **Say after** (the honest result):
-> "Number two for our collection. In the measured course, this layer also came out seven of seven against seven of seven: no measurable difference on this ticket. State is a bet on work that spans sessions. If your tasks fit in one session, you may not need it. If they don't, you just saw what it buys."
+> "Number two for our collection. In that earlier, measured version of the course, this layer also came out seven of seven against seven of seven: no measurable difference on this ticket. State is a bet on work that spans sessions. If your tasks fit in one session, you may not need it. If they don't, you just saw what it buys."
 
 🖥️ **Slide 43** (questions).
 
