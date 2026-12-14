@@ -23,7 +23,7 @@ Every 📋 prompt in the chapters is identical to the learners' chapter README, 
 
 **Your screen:** VS Code on `teamtrack` with the Claude Code panel open, font 16 or larger. A second VS Code window on `teamtrack-final`, with its own Claude Code panel for the 🪟 prompts. A browser with the three articles open in tabs ([Appendix H](#h-what-to-show-on-screen-articles-and-repositories)). No terminal needed in class: the A/B is after class now (chapter 6).
 
-**Contents:** [Read this first](#read-this-first-the-course-in-ten-minutes) · [Before the session](#before-the-session) · [Opening](#opening-12-min) · [Chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) · [Chapter 2](#chapter-2--state-and-sessions-30-min) · [Chapter 3](#chapter-3--scope-and-sandbox-33-min) · [Chapter 4](#chapter-4--verification-33-min) · [Wrap-up](#wrap-up-and-questions-22-min) · [Chapter 5, post-read](#chapter-5--take-it-to-work-a-post-read-not-taught-in-class) · [Chapter 6, optional](#chapter-6--measure-it-optional-after-class) · [Appendix](#appendix)
+**Contents:** [Read this first](#read-this-first-the-course-in-ten-minutes) · [Before the session](#before-the-session) · [Opening](#opening-12-min) · [Chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) · [Chapter 2](#chapter-2--state-and-sessions-30-min) · [Chapter 3](#chapter-3--scope-and-sandbox-33-min) · [Chapter 4](#chapter-4--verification-33-min) · [Wrap-up](#wrap-up-and-questions-22-min) · [Chapter 5, post-read](#chapter-5--take-it-to-work-a-post-read-not-taught-in-class) · [Chapter 6, post-read](#chapter-6--measure-it-a-post-read-not-taught-in-class) · [Appendix](#appendix)
 
 ---
 
@@ -44,7 +44,7 @@ The **harness** is everything around that loop. It decides four things, and each
 | 3. Scope and sandbox | What may it change? | A list of allowed files per feature, enforced by a hook on every edit |
 | 4. Verification | What proves it is done? | A gate that runs when Claude stops, plus hidden tests and planted bugs outside its reach |
 
-Chapter 5, a post-read, says how to take the harness to work. Chapter 6, optional and after class, asks whether it was worth it: the same ticket, with and without the harness.
+Chapter 5, a post-read, says how to take the harness to work. Chapter 6, also a post-read, asks whether it was worth it: the same ticket, with and without the harness.
 
 ### The app: TeamTrack
 
@@ -129,7 +129,7 @@ The measured version of this course (the `old-content` branch) ran every layer a
 | 2:05 | Chapter 4 · Verification | 33 | 56–65 |
 | 2:38 | Wrap-up and questions | 22 | 72–77 |
 | after class | Chapter 5 · Take it to work (a post-read) | 0 | none |
-| after class | Chapter 6 · Measure it (optional) | 0 | 66–71 |
+| after class | Chapter 6 · Measure it (a post-read) | 0 | 66–71 |
 
 **The step times in this guide are estimates.** The scripts, hooks, referee and A/B setup were all run and checked ([Appendix E](#e-numbers-measured-on-the-reference-build)). How long Claude Code takes to *build* each piece was timed once, headless (dry-run item 7), but not in a live conversation in VS Code. Your dry run is where you find out, and you should write your own times in the margin.
 
@@ -177,7 +177,7 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 2. **Run chapters 1 to 4 in `teamtrack`,** prompt by prompt, from [chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) to the end of [chapter 4](#46-decide-fix-and-check-again-5-min), with a clock. Write the minutes of every prompt in the margin, above all 1.4, 1.7, 2.5 and 3.6: those are the long builds. Where what you see differs from a 👀 line, write down what you saw: in class you describe your own run. Steps with no 📋 box (the failure stories, the breaks) are talk: rehearse them aloud, or skip them.
 3. **Check the hooks really fire** on your machine: 2.3 (the session knows the state), 3.4 (BLOCKED and REVERTED), 4.2 (the gate answers).
 4. **Try the two steps that differ by permission mode,** in the mode you will teach in, and write down what you see. In 2.2, Auto mode asks no question before the settings edit: send the Auto-only prompt there. In 3.5, turn the sandbox on from the menu first. Both were tested only headless, with the sandbox turned on in a settings file, not from the menu ([Appendix E](#e-numbers-measured-on-the-reference-build)).
-5. **The A/B is optional and after class now** ([chapter 6](#chapter-6--measure-it-optional-after-class)). Skip it in the dry run, unless you want a number of your own to mention.
+5. **The A/B is in chapter 6, a post-read, now** ([chapter 6](#chapter-6--measure-it-a-post-read-not-taught-in-class)). Skip it in the dry run, unless you want a number of your own to mention.
 6. **Have the three files you narrate from explained to you,** in the `teamtrack-final` window:
 
    📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
@@ -1354,7 +1354,7 @@ Ten minutes of wrap-up, then twelve for questions: the twelve minutes the A/B us
 
 **Homework**, on screen from the chapter READMEs:
 
-1. (Chapter 6, optional) Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../6-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
+1. (Chapter 6, a post-read) Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../6-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
 2. Run prompt 6.4 in a repository of your own.
 3. Pick one "Try at home" from the chapter you found hardest.
 4. Read chapter 5 before adding a harness to your own repository.
@@ -1382,7 +1382,7 @@ Learners' page: [`5-take-it-to-work/README.md`](../5-take-it-to-work/README.md).
 
 ---
 
-## Chapter 6 · Measure it (optional, after class)
+## Chapter 6 · Measure it (a post-read, not taught in class)
 
 **Not taught in class.** Learners can run it after class; so can you, if you want a number of your own to mention.
 
@@ -1482,7 +1482,7 @@ your course folder/          the repository, cloned by prompt 0.1
 ├── 3-scope-and-sandbox/      README.md
 ├── 4-verification/           README.md, and referee/: hidden tests, planted bugs, two scripts
 ├── 5-take-it-to-work/        README.md: a post-read: what to commit and push, what stays personal
-├── 6-measure-it/             optional, after class: README.md, ab.py, bare/ (what the bare arm gets), results/
+├── 6-measure-it/             a post-read: README.md, ab.py, bare/ (what the bare arm gets), results/
 ├── teamtrack/                the starter: learners open this folder
 └── teamtrack-final/          the finished version (this guide lives here)
 ```

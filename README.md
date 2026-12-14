@@ -15,7 +15,7 @@ hand. You tell Claude Code what to build, and you check what it built.
 | nothing checks which files the agent changes | **Scope and sandbox**: allowed paths, enforced by code | 3 |
 | the agent says "done" and grades its own work | **Verification**: a gate, hidden tests, planted bugs | 4 |
 
-After class, chapter 5 says how to take the harness to work, and chapter 6, optional, measures
+After class, chapter 5 says how to take the harness to work, and chapter 6, also a post-read, measures
 whether it earned its place: the same ticket, with and without it.
 
 ## What is in each folder
@@ -28,7 +28,7 @@ whether it earned its place: the same ticket, with and without it.
 | [`3-scope-and-sandbox/`](3-scope-and-sandbox/README.md) | One feature at a time, allowed paths checked on every tool call, the sandbox. Build Feature 4 inside its scope |
 | [`4-verification/`](4-verification/README.md) | A gate on "done", a referee with hidden tests, planted bugs, an independent reviewer |
 | [`5-take-it-to-work/`](5-take-it-to-work/README.md) | **After class, a post-read.** What to commit and push to your team's repository, what to keep to yourself, and what runs by itself |
-| [`6-measure-it/`](6-measure-it/README.md) | **After class, optional.** One A/B: a bare arm against the harness arm, judged the same way |
+| [`6-measure-it/`](6-measure-it/README.md) | **After class, a post-read.** One A/B: a bare arm against the harness arm, judged the same way |
 | [`teamtrack/`](teamtrack/README.md) | **The codebase you work in.** Open this folder in VS Code |
 | [`teamtrack-final/`](teamtrack-final/README.md) | The finished version, to read and compare with. Don't work in it, and don't copy from it |
 

@@ -1,7 +1,7 @@
-# Chapter 6 · Measure it (optional, after class): one ticket, two arms, one referee
+# Chapter 6 · Measure it (a post-read): one ticket, two arms, one referee
 
 > **Goal:** find out whether the harness earned its place. Run the same ticket with and without it, judge both the same way, and read the result as one dot.
-> **Time:** not in class. Optional, after class: the run builds a whole feature twice, so it takes a while.
+> **Time:** not in class: a post-read, with an experiment you can run yourself. The run builds a whole feature twice, so it takes a while.
 > **In this folder:** [`ab.py`](ab.py), the A/B runner; [`bare/`](bare/), what the bare arm gets; `results/`, one file per run (git ignores it, so your results stay whichever branch you are on).
 
 ---
