@@ -887,11 +887,21 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 /plan Read Feature 4, the ticket in docs/features/f4.md. Which files would you change to build it, and why each one? Point out any file on your list that other endpoints depend on too. Don't change anything.
 ```
 
+🗣️ **Explain the step first** (30 seconds): "Feature 4 needs a new kind of error: 'your copy is out of date', status 412. The team's rules say errors live in a shared file, `errors.py`, and twelve files across the app use it. A change made there for one feature can change how everything else behaves. So we ask Claude, in plan mode, which files it would change, and we look for one thing: is an `errors.py` on its list?"
+
+**You don't need to understand the whole plan.** It will be long and technical. Look only for `app/services/errors.py` or `app/api/errors.py` in its list of files, often with words like "shared" or "used by every endpoint".
+
 👀 **You will see:** a list with `app/api/issues.py`, `app/services/issues.py`, the board's files and a test file. Look for either `errors.py` file (`app/services/errors.py` or `app/api/errors.py`), with words like "used by every endpoint" next to it. Claude may or may not include them: both outcomes teach.
 
 🗣️ **Say after**, if it lists a shared file: "There it is. The natural home for a new error, shared by every endpoint, and today nothing stops the edit." If it does not: "This time it chose to keep the error local. Good. Would it choose that every time, on every ticket, with every model? We are about to stop relying on the choice."
 
-👉 **Do:** choose **No, keep planning**. Then use the mode selector under the prompt box to go back to Auto (or Manual, if that is what you were in).
+👉 **Do:** when Claude asks whether to go ahead, click **No, keep planning**. Not the *Yes* option: that approves the plan, and Claude starts building Feature 4 straight away, before the fence exists. Then use the mode selector under the prompt box to go back to Auto (or Manual, if that is what you were in).
+
+↩️ **Push back** if the plan was approved by mistake and Claude starts editing (in Auto mode you may see *"Blocked by auto mode … /permissions to review"*, because the prompt said not to change anything): don't allow the blocked action, and send:
+
+```text
+Stop. Don't build Feature 4 yet: we were only planning. Change nothing.
+```
 
 ### 3.2 Scope, checked by code (6 min)
 
@@ -1437,7 +1447,7 @@ Slop to watch for in learners' splits:
 | "I can't see `.claude`" | The window is on the outer folder: `.claude` is inside `teamtrack`. Open `teamtrack`. In Finder, folders whose names start with a dot are hidden: Cmd+Shift+. shows them |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`. If `teamtrack` is open, the folder isn't trusted yet: trust it when asked, then start a new conversation |
 | A learner's step went wrong | In the same conversation, send *Undo the edits you made in your last answer by reversing them yourself, not by restoring files from git, and change nothing else*, then the step's prompt again. Never "undo every uncommitted change" in chapters 3 and 4: nothing is committed until 4.6, so it would undo chapter 3 too |
-| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode, when Claude's answer ends, Claude Code asks you about the blocked action: allow it |
+| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode the panel shows *"Blocked by auto mode … /permissions to review"*: when the answer ends, Claude Code asks you about the blocked action; you can also type `/permissions` to review it. Allow it only if you asked for it |
 | Step 3.5: the fetch and the write go through without a question | The sandbox is off (or not available, as on Windows), and the mode is Auto or Bypass permissions. In Auto that is what you'd expect: say "A classifier judged these harmless. That's a judgment, not a wall." On Mac or Linux, turn the sandbox on (`/`, **Sandbox**) and send 3.5 again. If a file `scratch.txt` was made, ask Claude to delete it |
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
 | Prompt 0.1 put the course in a new folder inside the one that was open | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |

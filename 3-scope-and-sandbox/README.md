@@ -77,8 +77,14 @@ Stay in the same conversation, the one you started at 2.5. The next new one is a
 
 Look for `app/services/errors.py` or `app/api/errors.py` on the list: the natural home for a new
 412 error, and shared by every endpoint. Claude may or may not put them there. Either way, today
-nothing would stop it. Choose **No, keep planning**, then use the mode selector under the prompt box to go back to Auto
-(or Manual, if that is what you were in).
+nothing would stop it. When Claude asks whether to go ahead, click **No, keep planning**, not the *Yes* option: Yes approves
+the plan, and Claude starts building Feature 4 before the fence exists. Then use the mode selector
+under the prompt box to go back to Auto (or Manual, if that is what you were in). If it was approved
+by mistake and Claude starts editing, don't allow anything it asks, and send this:
+
+```text
+Stop. Don't build Feature 4 yet: we were only planning. Change nothing.
+```
 
 ### 3.2 Scope, checked by code
 
