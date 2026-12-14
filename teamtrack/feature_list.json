@@ -1,0 +1,17 @@
+{
+  "feature": "F4",
+  "title": "Version checks on issue edits",
+  "ticket": "docs/features/f4.md",
+  "starting_commit": "42770d2404e90fa4d6d2e444a475b5f1dbc6997a",
+  "allowed_files": [
+    "app/api/issues.py",
+    "app/api/schemas.py",
+    "app/services/issues.py",
+    "app/repositories/issues.py",
+    "app/services/audit.py",
+    "app/repositories/audit.py",
+    "app/web/**",
+    "tests/visible/**"
+  ],
+  "passes": false
+}
