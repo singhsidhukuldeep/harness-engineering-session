@@ -44,7 +44,8 @@ Before we change anything: if the course isn't in this folder yet, clone it from
 
 Claude asks before each command: allow them. You should see the course arrive directly in the
 folder you opened (`0-setup` to `5-measure-it`, `teamtrack`, `teamtrack-final`), not in a new folder
-inside it, and Claude on a new branch whose name is the date, like `2026-12-15`. VS Code shows the
+inside it, and Claude on a new branch named with the date, like `2026-12-15` (Claude may add a word, as in
+`session-2026-12-15`). VS Code shows the
 branch name at the bottom left. Everything you build goes on that branch, so `main` stays exactly
 as it is on GitHub.
 
@@ -57,7 +58,8 @@ Claude only pulls the latest `main` and makes that day's branch.
 
 Now open the **`teamtrack`** folder inside your course folder: *File → Open Folder*. From here on,
 always open `teamtrack`, not the outer folder. Prompt 0.1 is the only one you give in the outer
-folder.
+folder. If VS Code or Claude Code asks whether you trust the folder, say yes: in a folder that isn't
+trusted, Claude Code ignores the project's settings, so the commands they allow would all ask first.
 
 **0.2**
 
@@ -114,7 +116,7 @@ keeps only the caller's org. Forget it once, and Acme reads Globex's issues.
 |---|---|
 | `uv` is not found | Open a new terminal and restart VS Code. The installer changed your PATH, and open windows don't see it yet |
 | `git` is not found (Windows) | Install Git for Windows, then restart VS Code |
-| Claude asks permission for `uv run pytest` | VS Code is open on the outer folder. Open `teamtrack` itself |
+| Claude asks permission for `uv run pytest` | VS Code is open on the outer folder: open `teamtrack` itself. If `teamtrack` is open, trust the folder when asked, then start a new conversation |
 | 0.1 put the course in a new folder inside the one you opened | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | 0.1: Claude says the folder isn't empty, and the course isn't in it | Make a new, empty folder, open it, and send 0.1 again |
 | 0.1: Claude says today's branch already exists | You made it earlier today: stay on it |

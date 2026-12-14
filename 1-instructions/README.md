@@ -39,7 +39,7 @@ The fix: **give the agent a map, not a manual.**
 
 | Idea | In Claude Code | What it does |
 |---|---|---|
-| **A map** | `CLAUDE.md`, about 100 lines | Says where each rule lives. It does not hold the rules |
+| **A map** | `CLAUDE.md`, under 120 lines | Says where each rule lives. It does not hold the rules |
 | **Progressive disclosure** | Skills, in three tiers | Tier 1: the skill's name and description, always in context. Tier 2: `SKILL.md`, loaded when Claude picks the skill. Tier 3: files it links to, opened only when a step needs them |
 | **A fixed prefix** | What every session starts with | The map and the list of skills: small, and the same every time |
 | **Mechanical checks** | `harness/check_docs.py` | Links resolve, every rule lives in exactly one document, retired rules stay out. A script can check a map and focused docs; it can't check one big file |
@@ -139,7 +139,8 @@ Run the checker and fix every problem until it says OK. Don't change the checker
 
 You should see: one `OK` line (the reference build prints
 `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; yours will word it differently),
-`144 passed`, and a `CLAUDE.md` of about 100 lines.
+`144 passed`, and a `CLAUDE.md` under 120 lines. If the checker already says OK, the split was clean:
+Claude has nothing to fix.
 
 ### 1.6 (if there is time) Watch the checker catch a mistake
 
@@ -173,7 +174,7 @@ Then approve: Claude builds the feature and its tests.
 ### 1.8 Check it, and commit
 
 ```text
-Run the tests. Then show me the test that proves an Acme user never sees a Globex issue in the new search, and the line of code that filters by org.
+Run the tests. Then show me a test that searches as an Acme user and proves no Globex issue comes back in the new search, and the line of code that filters by org. If no test does exactly that, tell me.
 ```
 
 ```text
@@ -196,7 +197,7 @@ Commit this as two commits: first the instructions (the map, the docs, the skill
 
 ## Check yourself
 
-- [ ] `CLAUDE.md` is about 100 lines, and the docs checker prints `OK`.
+- [ ] `CLAUDE.md` is under 120 lines, and the docs checker prints `OK`.
 - [ ] You can say where the tenant rule lives now, and how Claude finds it.
 - [ ] `GET /issues` exists, the tests pass, and nothing in it comes from the legacy code.
 - [ ] Two commits: the instructions, then the feature.

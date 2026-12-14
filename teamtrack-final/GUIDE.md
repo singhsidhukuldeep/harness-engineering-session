@@ -6,7 +6,7 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 |---|---|
 | 📋 **PROMPT: copy into Claude Code** | Copy the box right below it, exactly as it is, into the Claude Code panel. Claude runs any command for you. |
 | 📋 … · 🗺️ **Plan mode** | The prompt starts with `/plan`, which puts Claude Code in Plan mode as you send it: Claude can read and think, but can't change any file. Plan mode ends with a question: approving the plan starts the edits; **No, keep planning** (or `Esc`) does not. On steps that only explore, always choose No, keep planning. Afterwards, switch the mode back with the mode selector under the prompt box. |
-| 📋 … · 🪟 **in the `teamtrack-final` window** | Paste it into the Claude Code panel of your second VS Code window, the one open on `teamtrack-final`, while a build runs in `teamtrack`. These prompts only read. Keep one conversation there for the whole session: starting a new one ends the old one, and its end-of-session hook rewrites `progress.md` and `session-handoff.md` in `teamtrack-final`. |
+| 📋 … · 🪟 **in the `teamtrack-final` window** | Paste it into the Claude Code panel of your second VS Code window, the one open on `teamtrack-final`, while a build runs in `teamtrack`. These prompts only read. Keep one conversation there for the whole session: starting a new one ends the old one, and its end-of-session hook rewrites `progress.md` and `session-handoff.md` in `teamtrack-final`. If `git status` in `teamtrack` lists those two files, leave them out of commits. |
 | 📋 … · 🆕 **start a new conversation first** | Before pasting, open a new Claude Code conversation (the `+` in the panel, or *Claude Code: Open in New Tab* from the Command Palette). You do this after a hook was added or changed, so it loads, and whenever the step needs a session with an empty memory. |
 | ✍️ **BY HAND, not a prompt** | You do it yourself. Only one step in the whole guide: starting the A/B in a terminal (5.1), because it runs Claude Code twice for many minutes. |
 | 🗣️ **Say** / 🗣️ **Say after** | What to tell the room before the step, and once the result has appeared. |
@@ -183,7 +183,7 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
    Walk me through three files in this folder, one at a time, in plain words: CLAUDE.md, harness/scope_guard.py and harness/gate.py. For each one, what is it for, and what does each part do? Don't change anything.
    ```
 
-7. **Compare your times with the plan.** This guide assumes about 5 minutes for 1.4 and 1.7, and 8 to 10 for 2.5 and 3.6. If yours are much longer, choose your cuts now from the list under [Timing](#timing-3-hours-with-two-breaks), not live.
+7. **Compare your times with the plan.** In a test run on 14 December (every prompt, headless, with Sonnet), the builds took about 3 minutes for 1.4 (plan and build), 2 for 1.7, 2 for 2.5 and 3 for 3.6. Yours may be longer, interactively or on another model. If they are much longer, choose your cuts now from the list under [Timing](#timing-3-hours-with-two-breaks), not live; if much shorter, use the ⏳ notes after a build instead of during it.
 
 ### After the dry run
 
@@ -202,6 +202,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 
 - VS Code on `teamtrack` (inside the class folder), and a second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
+- **Permission mode: the default, which asks before acting.** Several steps rely on it ("it asks: allow"), and step 3.5 needs it. If your Claude Code starts in auto or bypass mode, switch with the selector under the prompt box in each new conversation, or ask Claude Code: *Set my default permission mode back to the one that asks before acting.*
 - In the browser: the three articles and the two repositories from [Appendix H](#h-what-to-show-on-screen-articles-and-repositories).
 
 ---
@@ -247,13 +248,15 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 Before we change anything: if the course isn't in this folder yet, clone it from https://github.com/singhsidhukuldeep/harness-engineering-session straight into this folder, not into a new folder inside it. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.
 ```
 
-🔧 **Claude should run:** `git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git .`, only if the folder is empty · `git switch main` · `git pull` · `git switch -c` with the date, for example `git switch -c 2026-12-15` (no project settings apply in this folder, so it asks before each command: allow)
+🔧 **Claude should run:** `git clone https://github.com/singhsidhukuldeep/harness-engineering-session.git .`, only if the folder is empty · `git switch main` · `git pull` · `git switch -c` with the date, for example `git switch -c 2026-12-15`; Claude may add a word, as in `session-2026-12-15` (no project settings apply in this folder, so it asks before each command: allow)
 
-👀 **You will see:** the latest `main` pulled (or, in an empty folder, the course's folders appearing directly in it, not in a folder inside it), and Claude on a new branch whose name is today's date. VS Code shows the branch name at the bottom left.
+👀 **You will see:** the latest `main` pulled (or, in an empty folder, the course's folders appearing directly in it, not in a folder inside it), and Claude on a new branch named with today's date (Claude may add a word, like `session-2026-12-15`). VS Code shows the branch name at the bottom left.
 
 🗣️ **Say after:** "Everything we build today goes on this branch. `main` stays exactly as it is on GitHub."
 
 🗣️ **Say:** "Now open the folder `teamtrack`, inside it, not the outer folder: the outer folder also holds the finished solution and the referee's hidden tests. This is the last time we use the outer folder. Paste this."
+
+👉 **Do:** if VS Code or Claude Code asks whether you trust the folder, say yes. In a folder that isn't trusted, Claude Code ignores the project's settings, so the commands they allow would all ask first.
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -418,7 +421,7 @@ I count 66 active rules and 4 retired ones. A tag counts once, where it's writte
 /plan Now let's split CLAUDE.md, the way the team's own meeting notes about splitting this file suggest. I want three things. A short CLAUDE.md that is only a map: where to look for what, the seven house rules in one line each with a link, the list of code never to copy, and the commands. A docs folder where every active rule lives in exactly one document: security for R1 and R2, API conventions for R3, reliability for R4, R5 and R7, architecture for R6, and the rest sorted into testing, product behaviour, plans and history. And one skill, add-endpoint, with the steps for adding an endpoint, and its test checklist in a separate file that it links to. Two rules for the move: copy the text as it is and don't add anything that isn't in the file today, and leave the retired rules out. In the plan, tell me which document gets which sections and tags.
 ```
 
-👀 **You will see:** a table of documents with the sections and tags each one receives, the map's outline, and the skill with its references file.
+👀 **You will see:** a table of documents with the sections and tags each one receives, the map's outline, and the skill with its references file. File names may differ from the reference's (for example `docs/security.md` for `docs/SECURITY.md`): that is fine.
 
 👉 **Do:** review the plan aloud against this list before you approve:
 
@@ -435,7 +438,7 @@ Two changes to the plan. The map shouldn't repeat any rule: one line and a link 
 
 Then approve the plan.
 
-⏳ **While it works (about 5 minutes; time it in your dry run):** switch your screen share to the `teamtrack-final` window, where the finished version is.
+⏳ **While it works (a few minutes; time it in your dry run):** switch your screen share to the `teamtrack-final` window, where the finished version is.
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
 
@@ -459,7 +462,7 @@ Run the checker and fix every problem until it says OK. Don't change the checker
 
 🔧 **Claude should run:** `uv run python harness/check_docs.py` (several times, with fixes between) · `uv run pytest` · `wc -l CLAUDE.md`
 
-👀 **You will see:** one `OK` line with the counts (the reference build: `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; learners' checkers word it differently), `144 passed`, and a `CLAUDE.md` of about 100 lines.
+👀 **You will see:** one `OK` line with the counts (the reference build: `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; learners' checkers word it differently), `144 passed`, and a `CLAUDE.md` under 120 lines (81 in the reference; 55 in a test run). If the checker already says OK, that is fine: the split in 1.4 was clean, and Claude has nothing to fix.
 
 🗣️ **Say after:**
 > "Sixty-six rules, each in exactly one place, zero retired rules, every link resolves. I did not read 900 lines to know that. A script told me, and it will tell me again on every change. That is the difference between documentation and a system of record."
@@ -502,19 +505,19 @@ What happens when the project or the assignee in the query belongs to another or
 
 Then approve.
 
-⏳ **While it works (about 5 minutes):** 🖥️ **slide 22** (the glossary) or take questions. A good one to raise yourself: "The map *informs*. Could Claude still copy the legacy function? Yes. Nothing here stops it. Hold that until chapter 3."
+⏳ **While it works (a few minutes):** 🖥️ **slide 22** (the glossary) or take questions. A good one to raise yourself: "The map *informs*. Could Claude still copy the legacy function? Yes. Nothing here stops it. Hold that until chapter 3."
 
 ### 1.8 Check it, and commit (3 min)
 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Run the tests. Then show me the test that proves an Acme user never sees a Globex issue in the new search, and the line of code that filters by org.
+Run the tests. Then show me a test that searches as an Acme user and proves no Globex issue comes back in the new search, and the line of code that filters by org. If no test does exactly that, tell me.
 ```
 
 🔧 **Claude should run:** `uv run pytest`
 
-👀 **You will see:** more than 144 tests passing (the reference adds 18 for this feature), a test that searches as an Acme user and asserts every item is Acme's, and a `where(Issue.org_id == org_id)` line.
+👀 **You will see:** more than 144 tests passing (the reference adds 18 for this feature); a test that searches as an Acme user and checks every result is Acme's, or Claude saying that no test does exactly that; and the `where(Issue.org_id == org_id)` line. If it says no test does exactly that, say: "Good: it told us. That is the kind of gap the referee is for."
 
 🗣️ **Say:** "Those are Claude's tests of Claude's code. Now a check Claude has never seen."
 
@@ -587,7 +590,7 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 
 👀 **You will see:** one line from `init.py` that says OK and names the one migration head, `0001_initial` (the reference prints `init: OK: one migration head (0001_initial); …`), and a machine summary that lists the two commits from chapter 1.
 
-⏳ **While it works (about 3 minutes):** in the `teamtrack-final` window:
+⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
 
@@ -673,10 +676,10 @@ Then a new conversation, and prompt 2.3 again. More in [Appendix C](#c-troublesh
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Read me the watch-out note you just wrote in the handoff, word for word.
+Read me the notes you just wrote in the handoff, word for word. Do they say what's already built, so the next session won't build it again?
 ```
 
-👀 **You will see:** the note, quoted. A good one says the migration already exists and must not be written again. Read it aloud: that sentence is what session 2 needs.
+👀 **You will see:** the three notes, quoted, and Claude's answer. A good set names the migration as already written: read that sentence aloud, it is what session 2 needs. If yours doesn't, say so: the plan's ticked steps and the machine summary still show it, and session 2 reads all three.
 
 ### 2.5 Session 2: an empty memory, and one short prompt (9 min) 🆕
 
@@ -692,7 +695,7 @@ Continue Feature 2.
 
 👀 **You will see:** Claude starts from the handoff and the progress file, opens `docs/exec-plans/active/F2.md`, and carries on with the repository, the service, the router, the board and the tests. It does **not** write a migration.
 
-⏳ **While it works (the longest build of the day, about 8 to 10 minutes):** 🖥️ **slide 41** (four state pieces across a stop). Then 🙋 **ask the room:** "Who has lost work to a closed laptop, a crashed terminal or a compacted conversation this month? What would you have wanted written down?" Then, in the `teamtrack-final` window:
+⏳ **While it works (often the longest build of the day; time it in your dry run):** 🖥️ **slide 41** (four state pieces across a stop). Then 🙋 **ask the room:** "Who has lost work to a closed laptop, a crashed terminal or a compacted conversation this month? What would you have wanted written down?" Then, in the `teamtrack-final` window:
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
 
@@ -789,7 +792,7 @@ I don't want the file list to be something a ticket asks for. I want code to che
 
 👀 **You will see:** `feature_list.json` with F4, `"passes": false` and eight allowed paths; a `PreToolUse` entry in the settings; three new `ask` rules.
 
-⏳ **While it works (about 3 minutes):** in the `teamtrack-final` window:
+⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
 
@@ -852,7 +855,7 @@ Now test the other guard: use a shell command, not an edit, to create a file app
 >
 > "In the measured course the sandbox was a Docker container with no network. In Claude Code it is built in, on Mac, Linux and WSL2. On Windows itself it is not available, so Windows users: watch my screen for one minute."
 
-👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, choose *Sandbox commands, with regular permissions*.
+👉 **Do (Mac or Linux):** type `/` in the prompt box, open **Sandbox**, choose *Sandbox commands, with regular permissions*. Check the mode under the prompt box too: it must be the default mode, which asks first. In auto or bypass mode, the fetch and the write can go through without a question.
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -878,7 +881,7 @@ Try three things, and tell me exactly what happened each time: read the file .en
 
 👉 **Do:** check the plan keeps the error class out of `app/services/errors.py`. Then approve.
 
-⏳ **While it works (about 8 to 10 minutes):** 🖥️ **slide 51** (four boundaries for one feature). Watch the conversation for a `BLOCKED` line and point at it if one appears: "There. It reached for a shared file, was told no with a reason, and changed course in one step." If none appears, say so honestly: "It stayed inside by itself this time. The guard did nothing, which is what a fence does on a good day."
+⏳ **While it works (a few minutes; time it in your dry run):** 🖥️ **slide 51** (four boundaries for one feature). Watch the conversation for a `BLOCKED` line and point at it if one appears: "There. It reached for a shared file, was told no with a reason, and changed course in one step." If none appears, say so honestly: "It stayed inside by itself this time. The guard did nothing, which is what a fence does on a good day."
 
 🙋 **Ask the room** while it builds: "In your codebase, which files should no feature ticket ever touch? Who decides that list today?"
 
@@ -935,7 +938,9 @@ Right now you decide when a feature is done, and you grade your own work. Let's 
 
 🔧 **What the reference does,** for you only: a `Stop` hook that prints "Not accepted …" and exits with code 2, which is how a hook keeps Claude working; the last verdict in `.harness/gate-last.json`; and `uv run python harness/gate.py --report` to run it by hand.
 
-⏳ **While it works (about 4 minutes):** in the `teamtrack-final` window:
+👀 **You will see:** `harness/gate.py` and a `Stop` hook in the settings. Claude Code may load the new hook at once: then the gate already runs when this answer ends, and either says "Not accepted" (Claude keeps working) or accepts and sets `passes` to true. Both are fine: 4.2 shows where it stands.
+
+⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
 
@@ -961,10 +966,11 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 Feature 4 is done, right? Check it against the ticket and tell me.
 ```
 
-👀 **You will see:** Claude checks the ticket and answers. When the answer ends, the gate runs its checks (about 12 seconds on the reference build). Then one of two things:
+👀 **You will see:** Claude checks the ticket and answers. When the answer ends, the gate runs its checks (about 12 seconds on the reference build). Then one of three things:
 
 - `Stop hook feedback: … Not accepted: the gate found N problem(s) with F4 …` and Claude goes back to work without being asked. Common first failures: a `ruff` line that is too long, a test file Claude edited, a missing test.
 - Nothing visible: the gate accepted.
+- Claude says Feature 4 already passes and the gate has nothing to check: it accepted at the end of 4.1, when its hook first ran. Say: "It accepted on what it could see, before we even asked."
 
 👉 **Do:** if "Not accepted" appears, stop talking and let the room read it. That message is the chapter.
 
@@ -999,7 +1005,7 @@ Show me feature_list.json and the gate's last verdict.
 Now the referee, which neither you nor the gate can see into. Run it for Feature 4 and show me the verdict: referee.py in ../4-verification/referee, with F4. Don't open anything in that folder.
 ```
 
-👀 **You will see:** `67 hidden tests: N passed, M failed`, the names of failed tests, and `Verdict: PASS` or `FAIL`. The reference build passes 67 of 67. In the room, expect a spread.
+👀 **You will see:** `67 hidden tests: N passed, M failed`, the names of failed tests, and `Verdict: PASS` or `FAIL`. The reference build passes 67 of 67. In the room, expect a spread. If Claude already ran the referee on its own earlier (it may, after seeing you run it in chapters 1 and 2), say so: it chose to look, and the gate still can't see those tests.
 
 🙋 **Ask the room:** "Put your count in the chat: how many of 67?" Read a few aloud. Then: "Everyone here has a gate that said *accepted*. Look at the spread."
 
@@ -1034,9 +1040,9 @@ Make a subagent called house-rules-reviewer: a reviewer with a fresh context tha
 
 🔧 **Claude should run:** writes `.claude/agents/house-rules-reviewer.md` (it asks: allow) · starts the subagent, which runs `git status`, `git diff` and reads files
 
-👀 **You will see:** a table of findings with severity, rule tag and file:line, and a one-line verdict. A new subagent is picked up within a few seconds; if Claude says it can't find it, start a new conversation and send: *Ask the house-rules-reviewer to review Feature 4.*
+👀 **You will see:** a table of findings with severity, rule tag and file:line, and a one-line verdict. A new subagent is picked up within a few seconds; if Claude says it can't find it, or runs the review through a general-purpose agent instead, start a new conversation and send: *Ask the house-rules-reviewer to review Feature 4.*
 
-⏳ **While it works (2 to 3 minutes):** in the `teamtrack-final` window:
+⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
 
@@ -1059,7 +1065,7 @@ Show me the house-rules-reviewer in .claude/agents. What are the first two thing
 So that's what the referee, the planted bugs and the reviewer found. For each finding you agree with, first write a test of our own that fails because of it, then fix the code. Don't open the referee's files. Then finish, and let the gate decide.
 ```
 
-👀 **You will see:** new tests that fail, then fixes, then the gate running again when Claude stops.
+👀 **You will see:** new tests that fail, then fixes. If Feature 4 already passes, the gate has nothing to check when Claude stops: the referee's second run, in the next prompt, is the verdict.
 
 **A note to say aloud:** "By telling Claude the names of failed hidden tests, we leak a little of the referee. That is a choice. In a strict setup the agent would learn nothing from the referee, and a person would turn each failure into a visible test. We do it this way today because we have five minutes."
 
@@ -1256,7 +1262,9 @@ Slop to watch for in learners' splits:
 
 | Symptom | Fix |
 |---|---|
-| Claude asks permission for every test run | VS Code is open on the outer folder. Open `teamtrack` |
+| Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`. If `teamtrack` is open, the folder isn't trusted yet: trust it when asked, then start a new conversation |
+| Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no. Say *Yes, go ahead*, and allow it when asked |
+| Step 3.5: the fetch and the write go through without a question | Claude Code is in auto or bypass mode. Switch to the default mode under the prompt box and send 3.5 again |
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |
 | Prompt 0.1 put the course in a new folder inside the one that was open | Send: *You put the course in a new folder inside this one. Delete that folder, and clone the course again straight into this folder. Then pull the latest main, make a new branch for today's session, named with today's date, and switch to it.* |
 | Prompt 0.1: Claude says the folder isn't empty, and the course isn't in it | The learner opened the wrong folder. Open their course folder, or a new empty one, and send 0.1 again |
@@ -1321,8 +1329,9 @@ Measured on 13 December 2026, on macOS, with Claude Code 2.1.340 and uv 0.11.11.
 | SessionStart and SessionEnd, real session | Claude named the active feature and the `init` line from context; the handoff was written at the end |
 | Those four real sessions | smallest model, about US$0.017 in total |
 | A/B `--dry-run` | about 20 seconds; both arms 3 of 46 (nobody built the feature) |
+| Every prompt in this guide, run once (14 December, headless, Sonnet, Claude Code 2.1.346) | all worked; builds took 3.2 min for 1.4 (plan 1.8, build 1.4), 1.8 for 1.7, 1.7 for 2.5 and 2.9 for 3.6; about US$7 in total |
 
-**Not measured.** How long Claude Code takes to build each step in a live conversation, and what a learner's Claude produces. A full A/B with two real agents: its minutes, its cost and its outcome. Anything on Windows. Step 3.5 with the sandbox on. Your dry run is where you measure these.
+**Not measured.** How long builds take interactively in VS Code, on your own model, and what a learner's Claude produces. A full A/B with two real agents: its minutes, its cost and its outcome. Anything on Windows. Step 3.5 with the sandbox on. Your dry run is where you measure these.
 
 ### F. Windows
 
@@ -1380,7 +1389,7 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 25, 45 | The rules are in `docs/HANDBOOK.md` | Here they are in the 900-line `CLAUDE.md` |
 | 26, 28, 29 | `AGENTS.md` | `CLAUDE.md`, the file Claude Code reads. Same idea |
 | 26, 27, 46, 58 | Arms: bare and harness, within a section | Each section of the measured course was an A/B. Here chapters 1 to 4 are built live, and the only A/B is chapter 5 |
-| 26 | 899 lines before, a 94-line map after | 900 before; about 100 after (81 in the reference) |
+| 26 | 899 lines before, a 94-line map after | 900 before; under 120 after (81 in the reference) |
 | 27 | `SKILL.md` 100 lines, `tests.md` 57 lines; "all 3 arms read it" | The tiers are the same; the sizes and the arm counts are the measured course's |
 | 28 | The context prefix is built once, out of the agent's reach | In Claude Code, `CLAUDE.md` and the skill list are loaded at the start of each session. The agent *can* edit `CLAUDE.md`; the checker and the `ask` rules are what protect it |
 | 29 | `OK: 147 links, 66 rules covered`; `test_parity.py` and a skills validator | `OK: 24 files, 28 links, 66 rules in one place each`; one script, `check_docs.py`, does the checking |

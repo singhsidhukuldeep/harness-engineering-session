@@ -86,7 +86,8 @@ finished solution and the referee's hidden tests, which Claude should not see.
   GitHub.
 - 🪟 marks an optional prompt for a **second VS Code window**, open on `teamtrack-final`, while your
   own build runs: it shows you the finished version of what you are building. These prompts only
-  read. Keep one conversation in that window all session.
+  read. Keep one conversation in that window all session. Its end-of-session hook changes two
+  files in `teamtrack-final`: leave those out of your commits.
 - **Commit at the end of every chapter.** Later chapters compare your work against the last commit.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
 
@@ -101,7 +102,8 @@ finished solution and the referee's hidden tests, which Claude should not see.
 | If… | then… |
 |---|---|
 | `uv` is not found | open a new terminal, and restart VS Code, after installing it |
-| Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack` |
+| Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`, and trust the folder when asked |
+| Claude says it couldn't commit, or couldn't edit `harness/` or `.claude/` | you didn't allow it: say *Yes, go ahead*, then allow |
 | prompt 0.1: Claude says today's branch already exists | you made it earlier today: stay on it |
 | a hook you just made does nothing | start a new conversation; if it still does nothing, type `/hooks` and check it is listed |
 | a hook fails on Windows with "command not found" | Git for Windows is missing: hooks run in Git Bash |

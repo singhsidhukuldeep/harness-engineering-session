@@ -127,13 +127,14 @@ approve. When Claude has written the plan file, the model, the migration and the
 ```
 
 You should see the plan's first steps ticked, `progress.md` updated, three notes in the handoff,
-a fresh machine summary, and a commit that Claude asks you to approve. Then read the note that matters most:
+a fresh machine summary, and a commit that Claude asks you to approve. Then read the notes:
 
 ```text
-Read me the watch-out note you just wrote in the handoff, word for word.
+Read me the notes you just wrote in the handoff, word for word. Do they say what's already built, so the next session won't build it again?
 ```
 
-A good one says the migration already exists and must not be written again.
+A good set names the migration as already written. If yours doesn't, the plan's ticked steps and the
+machine summary still show it, and the next session reads all three.
 
 ### 2.5 Session 2: an empty memory, and one short prompt 🆕
 

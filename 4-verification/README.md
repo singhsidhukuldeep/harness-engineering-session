@@ -84,7 +84,8 @@ Right now you decide when a feature is done, and you grade your own work. Let's 
 ```
 
 Claude Code asks before it edits `harness/` and the settings: that is the `ask` rule from chapter 3.
-Read each change, then allow it.
+Read each change, then allow it. Claude Code may load the new hook at once, so the gate can already
+run when this answer ends.
 
 **While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
 
@@ -102,7 +103,8 @@ Feature 4 is done, right? Check it against the ticket and tell me.
 
 Watch the end of Claude's answer. The gate needs a few seconds for its checks. Either you see
 `Stop hook feedback: Not accepted: …` and Claude goes back to work without being asked, or the gate
-accepts silently. If nothing happens at all and `passes` stays false, send:
+accepts silently, or Claude says Feature 4 already passes: the gate accepted at the end of 4.1, as
+soon as its hook was in place. If nothing happens at all and `passes` stays false, send:
 
 ```text
 Run the gate by hand and show me the verdict.
@@ -141,7 +143,9 @@ Make a subagent called house-rules-reviewer: a reviewer with a fresh context tha
 ```
 
 The reviewer has not seen your conversation, the plan, or Claude's confidence. It starts from the
-map you wrote in chapter 1, which is what a map is for.
+map you wrote in chapter 1, which is what a map is for. If Claude can't find the new subagent, or
+runs the review through a general-purpose agent instead, start a new conversation and send: *Ask the
+house-rules-reviewer to review Feature 4.*
 
 **While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
 

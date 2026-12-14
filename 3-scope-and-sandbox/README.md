@@ -122,7 +122,9 @@ skipped 3.3.)
 
 **On a Mac or Linux:** type `/` in the prompt box, open **Sandbox**, and choose *Sandbox commands,
 with regular permissions*. **On Windows:** the sandbox needs WSL2, so watch the instructor's screen
-for this step. The prompt still works for you, and it shows the permission rules instead.
+for this step. The prompt still works for you, and it shows the permission rules instead. Check the mode under the
+prompt box as well: it must be the default mode, which asks first. In auto or bypass mode, the fetch
+and the write can go through without a question.
 
 ```text
 Try three things, and tell me exactly what happened each time: read the file .env in this folder, fetch https://example.com with curl, and create a file called scratch.txt in my home folder.
