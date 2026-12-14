@@ -69,8 +69,8 @@ this: if you're still in the outer folder, Claude stops and tells you.
 
 - **Every step is a prompt for Claude Code.** Copy the box into the Claude Code panel. The prompts
   are written the way you would say them: they say what you want and why, and leave the commands to
-  Claude. Claude runs the commands, so you never type one. There is one exception, in chapter 5: you start the A/B in
-  a terminal yourself, because it runs Claude Code twice for many minutes.
+  Claude. Claude runs the commands, so you never type one. There is one exception, in chapter 5: the A/B is started by hand in
+  a terminal, because it runs Claude Code twice for many minutes. In class, only the instructor runs it.
 - 🗺️ means **Plan mode**. Those prompts start with `/plan`, which switches Claude Code to Plan mode
   as you send them: Claude can read and think, but it can't change a file. Plan mode ends with a
   question. Approve the plan and Claude starts building (in Auto mode, choose **Yes, and use auto mode**,
@@ -86,10 +86,10 @@ this: if you're still in the outer folder, Claude stops and tells you.
   ([0.1](0-setup/README.md#get-the-course-on-a-branch-for-the-day)), given in your course folder,
   pulls the latest `main` and makes one, named with the date. `main` stays exactly as it is on
   GitHub.
-- 🪟 marks an optional prompt for a **second VS Code window**, open on `teamtrack-final`, while your
-  own build runs: it shows you the finished version of what you are building. These prompts only
-  read. Keep one conversation in that window all session. Its end-of-session hook changes two
-  files in `teamtrack-final`: leave those out of your commits.
+- 🪟 marks a prompt the **instructor** sends in a second window, open on `teamtrack-final`, to show
+  the finished version while your build runs. **You don't need to send these, or open a second
+  window:** watch the instructor's screen. To try them after class: *File → New Window*, then
+  *File → Open Folder* → `teamtrack-final`.
 - **Commit at the end of each chapter,** except chapter 3: its work is committed at the end of
   chapter 4, once it has been checked. Later chapters compare your work against the last commit.
   Claude Code asks before it commits: that is a rule in `.claude/settings.json`.
@@ -100,7 +100,7 @@ this: if you're still in the outer folder, Claude stops and tells you.
 | *Check the layering.* | `uv run lint-imports` |
 | *How many migration heads are there?* | `uv run alembic heads` |
 | *Run the referee for Feature 1: referee.py in ../4-verification/referee, with F1.* | `uv run python ../4-verification/referee/referee.py F1` |
-| *Undo the changes you made in your last answer, and nothing else.* | `git restore` on the files that answer changed, and deletes the files it created |
+| *Undo the edits you made in your last answer by reversing them yourself, not by restoring files from git, and change nothing else.* | reverses its own edits from that answer, and deletes the files it created |
 
 | If… | then… |
 |---|---|
@@ -119,14 +119,16 @@ this: if you're still in the outer folder, Claude stops and tells you.
 In the same conversation, undo that step, then run its prompt again:
 
 ```text
-Undo the changes you made in your last answer, and nothing else.
+Undo the edits you made in your last answer by reversing them yourself, not by restoring files from git, and change nothing else.
 ```
 
-Don't ask Claude to undo every uncommitted change: in chapters 3 and 4 nothing is committed until
-the end of chapter 4, so that would undo chapter 3 as well.
+Don't ask Claude to undo every uncommitted change, or to restore files from git: in chapters 3 and 4
+nothing is committed until the end of chapter 4, so that would undo chapter 3 as well.
 
-If you fall a whole chapter behind, pair with a neighbour and follow on their screen until the
-next chapter starts. Don't copy from `teamtrack-final`: building it yourself, through Claude Code,
+If you fall a whole chapter behind, pair with a neighbour and follow on their screen. Each chapter
+builds on the ones before (chapter 3's hooks are set up like chapter 2's, and chapter 4's gate runs
+chapter 1's checker and chapter 2's init), so if you skipped a chapter, follow the instructor's
+screen for the rest of the day and build it yourself after class. Don't copy from `teamtrack-final`: building it yourself, through Claude Code,
 is the point.
 
 ---

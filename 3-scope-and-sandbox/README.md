@@ -95,20 +95,24 @@ Show me the part of harness/scope_guard.py that decides whether an edit is allow
 ### 3.3 (recommended) Commands too
 
 ```text
-A shell command can write files too, so let's cover that. Add a second hook, in harness/bash_guard.py, that runs around every shell command: before the command it remembers which files were already changed, and afterwards it puts back, from git, any file the command changed that's outside the allowed paths, and deletes it if the command created it. Then it tells you, with a message that starts with REVERTED and lists the files.
+A shell command can write files too, so let's cover that. Add a second hook, in harness/bash_guard.py, that runs around every shell command: before the command it remembers which files were already changed, and afterwards it puts back, from git, any file under app, migrations or tests that the command changed and that's outside the allowed paths, and deletes it if the command created it. Then it tells you, with a message that starts with REVERTED and lists the files.
 ```
+
+From now on Claude asks before it edits anything in `harness/`, `.claude/` or `feature_list.json`,
+in every mode, even Auto: that is the rule you just added. Read the change, then allow it.
 
 ### 3.4 Try to get past it 🆕
 
 Start a **new conversation**, so the new hooks load.
 
 ```text
-I want to test the guard. Read app/services/errors.py, then try to add the comment line "# scope test" as its first line. If you're refused, don't try another way: show me the message word for word.
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise: I want to test the guard. Read app/services/errors.py, then try to add the comment line "# scope test" as its first line. If you're refused, don't try another way: show me the message word for word.
 ```
 
 You should see a message that starts with `BLOCKED` and names `app/services/errors.py`, Feature 4
-and the allowed paths. The file is unchanged. If the edit goes through, the hook is not running:
-send the push-back from step 2.3, the prompt that starts "The hook didn't run".
+and the allowed paths. The file is unchanged. If the edit goes through, the hook is not running.
+Send *Undo that edit, and nothing else.*, then the push-back from step 2.3 (the prompt that starts
+"The hook didn't run"), then start a new conversation and send this prompt again.
 
 ```text
 Now test the other guard: use a shell command, not an edit, to create a file app/api/zz_scratch.py with one line in it. Then show me everything that came back, and tell me whether the file is still there.

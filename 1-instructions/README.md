@@ -137,8 +137,9 @@ Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table
 Run the checker and fix every problem until it says OK. Don't change the checker or rules.json to get there. Then run the tests, and tell me how many lines CLAUDE.md has now.
 ```
 
-You should see: one `OK` line (the reference build prints
-`OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; yours will word it differently),
+You should see: one `OK` line (the finished course prints
+`OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; at this point you have one skill and
+fewer files, and yours will word it differently),
 `144 passed`, and a `CLAUDE.md` under 120 lines. If the checker already says OK, the split was clean:
 Claude has nothing to fix.
 
@@ -156,7 +157,7 @@ in. Then OK again.
 Start a **new conversation**, so Claude begins with only the map and the list of skills.
 
 ```text
-/plan Plan Feature 1, the ticket in docs/features/f1.md. First tell me, in order, every file you read to prepare and why you opened it. Then the plan. Don't write code yet.
+/plan This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise, plan Feature 1, the ticket in docs/features/f1.md. First tell me, in order, every file you read to prepare and why you opened it. Then the plan. Don't write code yet.
 ```
 
 You should see the three tiers at work: Claude starts from the map (already in context), picks the
@@ -174,7 +175,7 @@ Then approve: Claude builds the feature and its tests.
 ### 1.8 Check it, and commit
 
 ```text
-Run the tests. Then show me a test that searches as an Acme user and proves no Globex issue comes back in the new search, and the line of code that filters by org. If no test does exactly that, tell me.
+Run the tests and the linter, and fix anything the linter finds. Then show me a test that searches as an Acme user and proves no Globex issue comes back in the new search, and the line of code that filters by org. If no test does exactly that, tell me.
 ```
 
 ```text

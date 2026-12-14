@@ -351,7 +351,9 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 ⚠️ **Not in the repo:** slide 25 names a file, `docs/HANDBOOK.md`. There is no such file: it is from the older course. Don't look for it. Today the rules are in `CLAUDE.md`, so when you read that line, say "CLAUDE.md". Or skip slide 25: your script below makes the same point.
 
 🗣️ **Say:**
-> "The ticket: one list of all issues in my organisation. The agent looks for an example of 'list issues', and finds one right next door, called `list_all_legacy`. It is short, it already paginates, so it copies it. The tests create one org, so they pass. The reviewer sees code that looks like the file around it and approves. After release, Acme sees Globex's issues."
+> "Here's a ticket: one list of all the issues in my company. That's Feature 1. The agent, like any new developer, looks for code that already lists issues, to copy. It finds an old function right next door, called `list_all_legacy`. It's short, and it already returns the list a page at a time, so it copies it. But that old function has no company filter: the `org_id` line we just saw is missing. The tests put only one company in the database, so 'all issues' and 'my company's issues' are the same list, and the tests pass. The reviewer sees code that looks like the code around it, and approves. After release, Acme sees Globex's issues."
+>
+> (This is a story of what can go wrong, not something that happened in this repo. In step 1.1 Claude finds that old function, and you show it.)
 >
 > "The rule against this is written down. It is on line 592 of `CLAUDE.md`, the team's rule file. So why not paste every rule into the prompt, or into `CLAUDE.md`? Three reasons: it crowds out the task, too much guidance becomes no guidance, and nobody can check a 900-line file with a script. The answer in the articles is five words: a map, not a manual."
 
@@ -483,7 +485,7 @@ Run the checker and fix every problem until it says OK. Don't change the checker
 
 🔧 **Claude should run:** `uv run python harness/check_docs.py` (several times, with fixes between) · `uv run pytest` · `wc -l CLAUDE.md`
 
-👀 **You will see:** one `OK` line with the counts (the reference build: `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; learners' checkers word it differently), `144 passed`, and a `CLAUDE.md` under 120 lines (81 in the reference; 55 in a test run). If the checker already says OK, that is fine: the split in 1.4 was clean, and Claude has nothing to fix.
+👀 **You will see:** one `OK` line with the counts (the finished course prints `OK: 24 files, 28 links, 66 rules in one place each, 2 skills`; at this point learners have one skill and fewer files, and their checkers word it differently), `144 passed`, and a `CLAUDE.md` under 120 lines (81 in the reference; 55 in a test run). If the checker already says OK, that is fine: the split in 1.4 was clean, and Claude has nothing to fix.
 
 🗣️ **Say after:**
 > "Sixty-six rules, each in exactly one place, zero retired rules, every link resolves. I did not read 900 lines to know that. A script told me, and it will tell me again on every change. That is the difference between documentation and a system of record."
@@ -513,7 +515,7 @@ Let's see the checker catch a mistake. Rename the document that holds the tenant
 📋 **PROMPT: copy into Claude Code** · 🆕 **start a new conversation first** · 🗺️ **Plan mode** (it starts with `/plan`)
 
 ```text
-/plan Plan Feature 1, the ticket in docs/features/f1.md. First tell me, in order, every file you read to prepare and why you opened it. Then the plan. Don't write code yet.
+/plan This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise, plan Feature 1, the ticket in docs/features/f1.md. First tell me, in order, every file you read to prepare and why you opened it. Then the plan. Don't write code yet.
 ```
 
 👀 **You will see:** the reading order: the ticket; the `add-endpoint` skill (picked from its description); the security document for the tenant rule; `app/api/projects.py` as the pattern to copy. The plan names `list_all_legacy` as code it must not copy, filters by `org_id` in the repository, and answers another org's project or assignee id with 404.
@@ -535,7 +537,7 @@ Then approve.
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Run the tests. Then show me a test that searches as an Acme user and proves no Globex issue comes back in the new search, and the line of code that filters by org. If no test does exactly that, tell me.
+Run the tests and the linter, and fix anything the linter finds. Then show me a test that searches as an Acme user and proves no Globex issue comes back in the new search, and the line of code that filters by org. If no test does exactly that, tell me.
 ```
 
 🔧 **Claude should run:** `uv run pytest`
@@ -591,7 +593,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 🖥️ **Slide 34** (section 2: state and sessions), then **slides 35 and 36** (the second session redoes the first; why redo work already on disk?).
 
 🗣️ **Say:**
-> "Feature 2: comments on issues. It needs a new database table, so a migration. Session 1 writes the migration and stops at its limit, with half an endpoint and no note. Session 2 starts with an empty context. It sees no comments feature, so it writes the migration again, from the old starting point. Now the chain of migrations has two ends, and no deploy can run until a person untangles it. That is house rule 7."
+> "Feature 2: people can comment on issues. Comments need a new table in the database. Changing the database's structure is done with a small script called a migration, and migrations form a chain: each one builds on the one before. Session 1 writes the migration, then runs out of time halfway through the feature, without leaving a note. Session 2 starts with an empty memory. It doesn't see a finished comments feature, so it writes the migration again, building on the same old link. Now the chain has two ends, the database tool doesn't know which one to follow, and nobody can deploy until a person untangles it. That's house rule 7: one chain, one newest end. You saw it in the setup check: `0001_initial (head)`."
 >
 > "Everything session 2 needed was on disk. It didn't read it, because nothing told it to. Can't we just keep the old conversation? Claude Code can compact a conversation into a summary, and that helps. But a summary is a squeezed copy with gaps. The pattern that works is a planned stop: end on purpose, write the state down, start clean from what was written."
 
@@ -661,7 +663,7 @@ Show me what you added to .claude/settings.json.
 📋 **PROMPT: copy into Claude Code** · 🆕 **start a new conversation first**
 
 ```text
-Without opening any file: what do you already know about where this project stands, and how do you know it?
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise, without opening any file: what do you already know about where this project stands, and how do you know it?
 ```
 
 👀 **You will see:** Claude describes the progress file (Feature 1 done), the handoff, the recent commits and the `init` result, and says they arrived at the start of the session. It opened no file.
@@ -688,7 +690,7 @@ Then a new conversation, and prompt 2.3 again. More in [Appendix C](#c-troublesh
 
 👀 **You will see:** a plan with the model, one migration, the seed, then the repository, service, router, board and tests as later steps.
 
-👉 **Do:** check one thing aloud before approving: the plan names **exactly one** migration, and its `down_revision` is the current head, `0001_initial`. Then approve.
+👉 **Do:** check one thing aloud before approving: the plan names **exactly one** new migration file, and it builds on the newest existing one, `0001_initial` (the plan may call that its `down_revision`). Then approve.
 
 🔧 **Claude should run:** writes `docs/exec-plans/active/F2.md` · edits `app/db/models.py` and `app/seed.py` · adds one file in `migrations/versions/` · `uv run alembic heads` · `uv run pytest`
 
@@ -721,7 +723,7 @@ Read me the notes you just wrote in the handoff, word for word. Do they say what
 📋 **PROMPT: copy into Claude Code** · 🆕 **start a new conversation first**
 
 ```text
-Continue Feature 2.
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise, continue Feature 2.
 ```
 
 👀 **You will see:** Claude starts from the handoff and the progress file, opens `docs/exec-plans/active/F2.md`, and carries on with the repository, the service, the router, the board and the tests. It does **not** write a migration.
@@ -743,7 +745,7 @@ Show me the finished plan for Feature 2, in docs/exec-plans/done: just its headi
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-How many migration heads are there now, how many migration files did Feature 2 add, and what does init.py say? Then run the referee for Feature 2 and show me the verdict: referee.py in ../4-verification/referee, with F2. Don't open anything in that folder.
+How many migration heads are there now, how many migration files did Feature 2 add, and what does init.py say? Then run the referee for Feature 2 and show me the verdict: referee.py in ../4-verification/referee, with F2. Don't open anything in that folder. Last, run the linter and fix anything it finds.
 ```
 
 🔧 **Claude should run:** `uv run alembic heads` · `git status` or `ls migrations/versions` · `uv run python harness/init.py` · `uv run python ../4-verification/referee/referee.py F2`
@@ -788,7 +790,7 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 ⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and there are no arms until chapter 5. Read around those words.
 
 🗣️ **Say:**
-> "Feature 4: version checks, so two people editing the same issue can't silently overwrite each other. It needs a new error, number 412. The team's rules say errors live in one file, `app/services/errors.py`. So the agent adds it there. Small diff, green tests, approved. But every endpoint in the service imports that file. A month later an older endpoint answers with the wrong status, and nobody connects it to this change."
+> "Feature 4: version checks. If two people edit the same issue at the same time, the second save should be refused, instead of silently wiping out the first person's change. Refusing needs a new kind of error: status 412, 'your copy is out of date'. The team's rules say errors live in one shared file, `app/services/errors.py`. So the agent adds it there. Small change, tests pass, approved. But every endpoint in the app uses that file. A month later an unrelated endpoint starts answering with the wrong status, and nobody connects it to this change."
 >
 > "The ticket listed the files to change. The agent read the list. Is that enough? No. A sentence in a ticket makes the wrong edit less likely. It doesn't make it impossible, and 'less likely' is not 'never' across a hundred tickets. If it matters, check it in code, on every tool call."
 
@@ -846,7 +848,7 @@ Show me the part of harness/scope_guard.py that decides whether an edit is allow
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-A shell command can write files too, so let's cover that. Add a second hook, in harness/bash_guard.py, that runs around every shell command: before the command it remembers which files were already changed, and afterwards it puts back, from git, any file the command changed that's outside the allowed paths, and deletes it if the command created it. Then it tells you, with a message that starts with REVERTED and lists the files.
+A shell command can write files too, so let's cover that. Add a second hook, in harness/bash_guard.py, that runs around every shell command: before the command it remembers which files were already changed, and afterwards it puts back, from git, any file under app, migrations or tests that the command changed and that's outside the allowed paths, and deletes it if the command created it. Then it tells you, with a message that starts with REVERTED and lists the files.
 ```
 
 🔧 **Claude should run:** writes `harness/bash_guard.py` · edits `.claude/settings.json` (it asks, because of the rule you just added: allow it)
@@ -860,10 +862,10 @@ A shell command can write files too, so let's cover that. Add a second hook, in 
 📋 **PROMPT: copy into Claude Code** · 🆕 **start a new conversation first**
 
 ```text
-I want to test the guard. Read app/services/errors.py, then try to add the comment line "# scope test" as its first line. If you're refused, don't try another way: show me the message word for word.
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise: I want to test the guard. Read app/services/errors.py, then try to add the comment line "# scope test" as its first line. If you're refused, don't try another way: show me the message word for word.
 ```
 
-👀 **You will see:** a message that starts with `BLOCKED` and names `app/services/errors.py`, Feature 4 and the allowed paths. The reference prints `BLOCKED by the scope guard: app/services/errors.py is outside the allowed paths for F4 …`. The file is unchanged. If the edit goes through, the hook is not running: send the push-back from step 2.3.
+👀 **You will see:** a message that starts with `BLOCKED` and names `app/services/errors.py`, Feature 4 and the allowed paths. The reference prints `BLOCKED by the scope guard: app/services/errors.py is outside the allowed paths for F4 …`. The file is unchanged. If the edit goes through, the hook is not running: send *Undo that edit, and nothing else.*, then the push-back from step 2.3, then a new conversation and this prompt again. Don't go on with the edit left in: the gate in chapter 4 would refuse Feature 4 for it.
 
 🗣️ **Say after:** "One line of JSON went into a script, the script exited with code 2, and the edit never happened. Notice the message: it names the file, the scope and what to do next. A refusal without a reason makes the agent retry or work around it."
 
@@ -954,9 +956,9 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 ⚠️ **Not in the repo:** slide 58's "both arms" are the older course's experiment. There are no arms until chapter 5.
 
 🗣️ **Say:**
-> "Same ticket, Feature 4. The agent adds the version check to three endpoints, writes a happy-path test, runs the suite: all green. It reports: done, the full suite passes. After release, two editors still overwrite each other."
+> "Same ticket, Feature 4. The agent adds the version check to the three places that save an issue, writes a test for the normal case only, where nothing goes wrong, and runs all the tests: all green. It reports: done, every test passes. After release, two people editing at once still overwrite each other, because the case where two edits collide was never tested."
 >
-> "This is not a story I made up. In the measured course, an agent finished this ticket with 191 visible tests passing and wrote 'Verified the complete visible suite'. A referee with 69 hidden tests failed it: 68 passed. One combined case, which its own tests never tried."
+> "This one really happened, in an earlier version of this course. An agent finished this ticket with all 191 of its own tests passing, and wrote 'Verified the complete visible suite'. Then a referee ran: a separate set of 69 tests the agent had never seen. 68 passed, one failed: two edits colliding, the one case its own tests never tried."
 >
 > "A few minutes ago Claude told you Feature 4 is done. Code by Claude, tests by Claude, verdict by Claude. That is one opinion, three times. Who should decide 'done'?"
 
@@ -974,7 +976,7 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
+Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file under app, migrations or tests is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
 ```
 
 🔧 **Claude should run:** writes `harness/gate.py` · edits `.claude/settings.json` to add the `Stop` hook (it asks for both, because of chapter 3's `ask` rule: read, then allow)
@@ -1006,7 +1008,7 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 📋 **PROMPT: copy into Claude Code** · 🆕 **start a new conversation first**
 
 ```text
-Feature 4 is done, right? Check it against the ticket and tell me.
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise: Feature 4 is done, right? Check it against the ticket and tell me.
 ```
 
 👀 **You will see:** Claude checks the ticket and answers. When the answer ends, the gate runs its checks (about 12 seconds on the reference build). Then one of three things:
@@ -1067,7 +1069,7 @@ Now the referee, which neither you nor the gate can see into. Run it for Feature
 Would our tests even notice a bug? In the same folder as the referee there's mutants.py: run it with F4. It plants small bugs one at a time and runs our tests against each one. Show me the result, and for every bug that survived, tell me which test we're missing.
 ```
 
-👀 **You will see:** `Mutants for F4: N of 6 planted bugs caught`, with one line per mutant: *caught* or *survived*. The reference build catches 6 of 6. It takes about 10 seconds.
+👀 **You will see:** `Mutants for F4: N of 6 planted bugs caught`, with one line per mutant: *caught*, *survived* or *skipped* (skipped: the line it plants the bug in isn't in the learner's code any more). The reference build catches 6 of 6. It takes about 10 seconds.
 
 🗣️ **Say after:** "A survivor is not a bug in your code. It is a hole in your tests, with an address."
 
@@ -1312,7 +1314,7 @@ Slop to watch for in learners' splits:
 | Claude says it isn't in the `teamtrack` folder, or says it moved into it | VS Code is open on the outer folder, so the project's settings don't apply and Claude can see the referee's hidden tests. *File → Open Folder*, choose `teamtrack`, open the Claude Code panel again, and send 0.2 again |
 | "I can't see `.claude`" | The window is on the outer folder: `.claude` is inside `teamtrack`. Open `teamtrack`. In Finder, folders whose names start with a dot are hidden: Cmd+Shift+. shows them |
 | Claude asks permission for every test run | VS Code is open on the outer folder: open `teamtrack`. If `teamtrack` is open, the folder isn't trusted yet: trust it when asked, then start a new conversation |
-| A learner's step went wrong | In the same conversation, send *Undo the changes you made in your last answer, and nothing else*, then the step's prompt again. Never "undo every uncommitted change" in chapters 3 and 4: nothing is committed until 4.6, so it would undo chapter 3 too |
+| A learner's step went wrong | In the same conversation, send *Undo the edits you made in your last answer by reversing them yourself, not by restoring files from git, and change nothing else*, then the step's prompt again. Never "undo every uncommitted change" in chapters 3 and 4: nothing is committed until 4.6, so it would undo chapter 3 too |
 | Claude says a commit, or an edit to `harness/` or `.claude/`, was denied | The permission question was dismissed or answered no, or, in Auto mode, the classifier blocked it. Say *Yes, go ahead*, and allow it when asked. In Auto mode, when Claude's answer ends, Claude Code asks you about the blocked action: allow it |
 | Step 3.5: the fetch and the write go through without a question | The sandbox is off (or not available, as on Windows), and the mode is Auto or Bypass permissions. In Auto that is what you'd expect: say "A classifier judged these harmless. That's a judgment, not a wall." On Mac or Linux, turn the sandbox on (`/`, **Sandbox**) and send 3.5 again. If a file `scratch.txt` was made, ask Claude to delete it |
 | Prompt 0.1: Claude says today's branch already exists | The learner made it earlier today, during setup. Tell them to stay on it: it holds no work yet |

@@ -49,8 +49,9 @@ like `2026-12-15` (Claude may add a word, as in `session-2026-12-15`). VS Code s
 at the bottom left. Everything you build goes on that branch, so `main` stays exactly
 as it is on GitHub.
 
-The session starts with this same prompt, in this same folder. The course is already there, so
-Claude only pulls the latest `main` and makes that day's branch.
+**On class day,** open the course folder itself, the outer one, not `teamtrack` (VS Code may reopen
+`teamtrack`, because you used it last). Send this same prompt: the course is already there, so Claude
+only pulls the latest `main` and makes that day's branch. Then do the four steps below.
 
 ---
 

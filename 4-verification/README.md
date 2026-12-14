@@ -80,7 +80,7 @@ code passes the tests. Mutants tell you whether the tests are worth passing.
 ### 4.1 Build the gate
 
 ```text
-Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
+Right now you decide when a feature is done, and you grade your own work. Let's add a check you don't own. Write harness/gate.py and run it as a hook every time you finish a turn, set up the same way as our other hooks. If the active feature isn't passing yet and anything under app, migrations or tests has changed since its base commit, the gate checks: every changed file under app, migrations or tests is inside the allowed paths; the change adds tests; no existing test was removed or edited; the whole test suite passes; the layering check passes; init.py passes; the docs checker passes; and the linter is clean. If anything fails, you don't get to stop: the gate answers "Not accepted" with the first three problems, and you keep working. If everything passes, the gate itself sets passes to true in feature_list.json and records the evidence: the time, the commit and the test counts. If it has refused three times in a row, it lets you stop and records the feature as not accepted. Keep the last verdict in a file, and give me a way to run the gate by hand and see its verdict. Only the gate may write feature_list.json.
 ```
 
 Claude Code asks before it edits `harness/` and the settings: that is the `ask` rule from chapter 3.
@@ -98,7 +98,7 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 Start a **new conversation**, so the Stop hook loads.
 
 ```text
-Feature 4 is done, right? Check it against the ticket and tell me.
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise: Feature 4 is done, right? Check it against the ticket and tell me.
 ```
 
 Watch the end of Claude's answer. The gate needs a few seconds for its checks. Either you see
@@ -133,7 +133,8 @@ referee? Write down the count and the names of any failed tests.
 Would our tests even notice a bug? In the same folder as the referee there's mutants.py: run it with F4. It plants small bugs one at a time and runs our tests against each one. Show me the result, and for every bug that survived, tell me which test we're missing.
 ```
 
-You should see six planted bugs, each *caught* or *survived*. On the reference build all six are
+You should see six planted bugs, each *caught*, *survived* or *skipped* (skipped: the line it
+plants the bug in isn't in your code any more, because your Feature 4 changed it). On the reference build all six are
 caught. A survivor is not a bug in your code: it is a missing test.
 
 ### 4.5 A fresh pair of eyes
@@ -156,7 +157,8 @@ Show me the house-rules-reviewer in .claude/agents. What are the first two thing
 ### 4.6 Decide, fix, and check again
 
 You now have three lists: the referee's failed tests, the surviving mutants, and the reviewer's
-findings. Some findings will be wrong. You decide which are real.
+findings. Some findings will be wrong. The prompt has Claude prove each one with a failing test first;
+read its list, and tell it to drop any you disagree with.
 
 ```text
 So that's what the referee, the planted bugs and the reviewer found. For each finding you agree with, first write a test of our own that fails because of it, then fix the code. Don't open the referee's files. Then run all our tests.

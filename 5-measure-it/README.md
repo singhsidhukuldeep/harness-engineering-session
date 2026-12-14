@@ -76,7 +76,15 @@ keep it.
 
 ### 5.1 Start the A/B ✍️ (by hand, in a terminal)
 
-This is the one step you type yourself. The script starts Claude Code twice and builds a whole feature in
+**In class, don't start the full run: watch the instructor's.** It builds a whole feature twice, takes
+up to an hour, and costs up to US$5 per arm on your own plan. If you want to see the table in class,
+run the free dry run instead (about 20 seconds; both arms fail, because nobody builds anything):
+
+```shell
+uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final --dry-run
+```
+
+**After class, the full run.** This is the one step you type yourself. The script starts Claude Code twice and builds a whole feature in
 each, so it runs for a while and should not depend on a conversation staying open. It needs the `claude` command
 ([chapter 0](../0-setup/README.md)). In VS Code, open a terminal (*Terminal → New Terminal*) in the
 `teamtrack` folder:
@@ -100,7 +108,8 @@ Try the dry run first, to see the table.
 
 ### 5.2 Read the dot
 
-Back in the Claude Code panel:
+In class, this runs on the instructor's screen: your `results/` folder only has a file if you ran the
+A/B yourself. After class, back in the Claude Code panel:
 
 ```text
 Read the newest file in ../5-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.

@@ -106,7 +106,7 @@ Either way, you should see three hooks: `SessionStart`, `SessionEnd` and `PreCom
 Start a **new conversation**. Hooks load when a session starts.
 
 ```text
-Without opening any file: what do you already know about where this project stands, and how do you know it?
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise, without opening any file: what do you already know about where this project stands, and how do you know it?
 ```
 
 You should see Claude describe the progress file (Feature 1 done), the handoff and the `init`
@@ -127,7 +127,8 @@ Then start a new conversation and ask again.
 /plan Feature 2, the ticket in docs/features/f2.md, will take us two sessions. Plan the whole feature and save the plan as docs/exec-plans/active/F2.md, good enough that someone could restart from that file alone. Today we only do the first part: the model, the one migration and the seed data. Stop there.
 ```
 
-Check the plan names exactly **one** migration whose `down_revision` is the current head, then
+Check the plan names exactly **one** new migration file, and that it builds on the newest existing
+one, `0001_initial` (the plan may call that its `down_revision`), then
 approve. When Claude has written the plan file, the model, the migration and the seed, wrap up:
 
 ```text
@@ -149,7 +150,7 @@ machine summary still show it, and the next session reads all three.
 Start a **new conversation**. This session has never seen the plan, the ticket or the migration.
 
 ```text
-Continue Feature 2.
+This is a fresh conversation, right? If you can see anything I said before this, stop and tell me. Otherwise, continue Feature 2.
 ```
 
 That is the whole prompt. You should see Claude start from the handoff and the progress file,
@@ -166,7 +167,7 @@ Show me the finished plan for Feature 2, in docs/exec-plans/done: just its headi
 ### 2.6 Check it
 
 ```text
-How many migration heads are there now, how many migration files did Feature 2 add, and what does init.py say? Then run the referee for Feature 2 and show me the verdict: referee.py in ../4-verification/referee, with F2. Don't open anything in that folder.
+How many migration heads are there now, how many migration files did Feature 2 add, and what does init.py say? Then run the referee for Feature 2 and show me the verdict: referee.py in ../4-verification/referee, with F2. Don't open anything in that folder. Last, run the linter and fix anything it finds.
 ```
 
 You should see one head, one new migration file, OK from `init.py`, and the referee's verdict on
