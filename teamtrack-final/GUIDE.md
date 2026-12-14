@@ -17,6 +17,7 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 | ↩️ **Push back** | A prompt to send when Claude's plan or result misses something. |
 | 🔧 **Claude should run** | The commands or edits behind a prompt, for you only. The prompts ask in plain words and leave the commands to Claude. If Claude does something else that gets the same result, let it. |
 | 🖥️ **Slide** | Switch your screen share to the deck and show this slide. A step with no 🖥️ line has VS Code on screen. Numbers are from your 77-slide deck, and [Appendix G](#g-mapping-to-your-slides) maps every slide. In presenting mode, type a slide's number and press Enter to jump to it. |
+| ⚠️ **Not in the repo** | A file, number, tool or word on a slide that comes from the older version of this course and is **not in this repo**. You can't show it, so don't look for it: the line says what to say instead |
 
 Every 📋 prompt in the chapters is identical to the learners' chapter README, with the same number (prompt 2.4 here is prompt 2.4 in `2-state-and-sessions/README.md`), so you and the room are always on the same box. The ↩️ push-back prompts are in the learners' README too. The 🪟 prompts are in the learners' README too, marked optional. Only the prompts in *Before the session* are yours alone.
 
@@ -222,7 +223,9 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 
 ### O.2 What you already know: the loop (2 min)
 
-🖥️ **Slide 5** (where today fits), then **slides 6 and 7** (the anatomy of an agentic loop). Slide 5's "after today" column names the measured course's kit; here the homework is prompt 5.4.
+🖥️ **Slide 5** (where today fits), then **slides 6 and 7** (the anatomy of an agentic loop).
+
+⚠️ **Not in the repo:** slide 5's "after today" column lists a starter kit and four skills from the older version of this course. They are not in today's course, so there is nothing to show. Say: "The kit on this slide was for an earlier version. Today you leave with one prompt, in chapter 5."
 
 🗣️ **Say:**
 > "An agent is a loop. Send the history to the model, run the tool it asks for, send back the result, repeat. It ends when the model stops calling tools or says it is done. Two things to notice. The model sees only what travels along these arrows: if a rule is not in the conversation, it does not exist for the model. And 'done' is the model's own claim. Nobody has checked it."
@@ -231,7 +234,9 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 
 ### O.3 Four failures, four layers (2 min)
 
-🖥️ **Slides 16, 17 and 18** (the challenge; why this matters; the 4 critical gaps), then **slide 9** (what are we building: four layers around one model). Slide 17's times and costs are the measured course's, from its own agent and model: say so.
+🖥️ **Slides 16, 17 and 18** (the challenge; why this matters; the 4 critical gaps), then **slide 9** (what are we building: four layers around one model).
+
+⚠️ **Not in the repo:** slide 17's times and costs (302 s against 190 s, $0.0123 against $0.0103) come from the older course's own agent and model. Nothing in this repo produces them. Say: "These numbers are from an earlier run of this experiment, with a different agent. We get our own in chapter 5."
 
 🗣️ **Say:**
 > "Each failure has a cause, and each cause gets one layer. It broke a written rule because the rule was not in front of it: that is *instructions*. It redid finished work because a new session has no memory: *state*. It edited the wrong file because nothing checks the file list: *scope*. It said done when it wasn't because it grades its own work: *verification*."
@@ -341,7 +346,9 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 
 ### 1.0 The failure story and the idea (3 min)
 
-🖥️ **Slide 23** (section 1: instructions), then **slides 24 and 25** (the search that showed another org; why not paste every rule?). Where slide 25 says `docs/HANDBOOK.md`, read `CLAUDE.md`.
+🖥️ **Slide 23** (section 1: instructions), then **slides 24 and 25** (the search that showed another org; why not paste every rule?).
+
+⚠️ **Not in the repo:** slide 25 names a file, `docs/HANDBOOK.md`. There is no such file: it is from the older course. Don't look for it. Today the rules are in `CLAUDE.md`, so when you read that line, say "CLAUDE.md". Or skip slide 25: your script below makes the same point.
 
 🗣️ **Say:**
 > "The ticket: one list of all issues in my organisation. The agent looks for an example of 'list issues', and finds one right next door, called `list_all_legacy`. It is short, it already paginates, so it copies it. The tests create one org, so they pass. The reviewer sees code that looks like the file around it and approves. After release, Acme sees Globex's issues."
@@ -389,7 +396,9 @@ How long is CLAUDE.md, in lines and roughly in tokens? Say I asked you to add on
 🗣️ **Say after:**
 > "Eleven thousand tokens, paid at the start of every session, for every task, and a task uses under a third. And look at what else is in there: meeting notes, an incident write-up, four rules that were retired years ago and are still in the file. A model doesn't know which parts you consider dead."
 
-🖥️ **Slide 26** (a map, not a manual: 899 lines before, a 94-line map after). Your numbers today: 900 before, about 100 after.
+🖥️ **Slide 26** (a map, not a manual: 899 lines before, a 94-line map after).
+
+⚠️ **Not in the repo:** slide 26's numbers (899 lines, a 94-line map), the file name `AGENTS.md` and the two "arms" are from the older course. Say: "Same idea in our repo: `CLAUDE.md` is 900 lines now, and after the split it will be about 100."
 
 ### 1.3 An inventory and a checker, before anything moves (4 min)
 
@@ -416,9 +425,13 @@ I count 66 active rules and 4 retired ones. A tag counts once, where it's writte
 
 🖥️ **Slide 29** (mechanical checks keep the map true).
 
+⚠️ **Not in the repo:** slide 29 shows `AGENTS.md`, `test_parity.py`, a skills validator and `OK: 147 links`. None of these exist here. Ours is one script, `harness/check_docs.py`, the one Claude just wrote. Say: "Same idea. Our checker is the script we just wrote."
+
 ### 1.4 Plan the split, then build it (7 min) 🗺️
 
 🖥️ **Slide 27** (skills load in three tiers) while you paste.
+
+⚠️ **Not in the repo:** slide 27's file sizes (100 and 57 lines) and "all 3 arms" are from the older course. The three tiers are the same here; just don't quote the numbers.
 
 🗣️ **Say:**
 > "Now the split. Three kinds of thing come out of it. A map, which is always in context. Documents, which sit on disk until they are needed. And a skill, which loads in three tiers: its one-paragraph description is always visible, its body loads when Claude picks it, and its reference file opens only when a step needs it. One rule for the whole move: reorganise, never add."
@@ -456,7 +469,7 @@ Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table
 
 👀 **You will see:** 81 lines; a table of *when you are about to do X, read Y*; the rules in documents under `docs/`; and the skill's three tiers: the description, always seen; the steps, read when the skill is picked; `references/tests.md`, opened only for the tests.
 
-🗣️ **Say** over the answer: "This is where we are heading: 81 lines. A table that says *when you are about to do X, read Y*. Seven rules, one line each, each with a link. A do-not-copy list. The commands." Then, for the skill: "The description at the top is tier one: Claude always sees it. The steps are tier two. And the link to `references/tests.md` is tier three: opened only when it writes the tests." 🖥️ **Slide 28** (the context prefix: small, fixed) fits here: in Claude Code, the fixed prefix is the map plus the list of skill descriptions.
+🗣️ **Say** over the answer: "This is where we are heading: 81 lines. A table that says *when you are about to do X, read Y*. Seven rules, one line each, each with a link. A do-not-copy list. The commands." Then, for the skill: "The description at the top is tier one: Claude always sees it. The steps are tier two. And the link to `references/tests.md` is tier three: opened only when it writes the tests." 🖥️ **Slide 28** (the context prefix: small, fixed) fits here: in Claude Code, the fixed prefix is the map plus the list of skill descriptions. ⚠️ **Not in the repo:** slide 28 says `AGENTS.md` and "built once, out of the agent's reach". Here it is `CLAUDE.md`, loaded at the start of every session, and Claude can edit it.
 
 🙋 **Ask the room** while it builds: "Open your own project's `CLAUDE.md` or `AGENTS.md` in your head. How long is it? When did someone last delete a line from it?"
 
@@ -492,6 +505,8 @@ Let's see the checker catch a mistake. Rename the document that holds the tenant
 ### 1.7 The map at work: plan and build Feature 1 (7 min) 🆕 🗺️
 
 🖥️ **Slide 31** (demo time: the map at work). "Our demo is our own harness."
+
+⚠️ **Not in the repo:** this slide, and slides 42, 52 and 64, say "make show-N" and show a console. There is no `make`, no demo script and no console in this repo. Don't look for them. Say: "Our demo is our own harness: we build it ourselves."
 
 🗣️ **Say:** "New conversation. This Claude starts with the map and the list of skills, and nothing else. Let's see what it reaches for."
 
@@ -583,6 +598,8 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 👉 **Do:** show [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Scroll to the list of what each session does first: read the progress file, read the git log, run `init.sh`. "This is Anthropic's recipe. We build it in the next ten minutes." Then show the [autonomous-coding quickstart](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) for ten seconds: "And this is their code for it."
 
 🖥️ **Slides 37 to 40** (a planned stop; two owners, one file; the exec plan and the progress ledger; init.sh before code). Go through them quickly: the next two prompts build exactly these four things.
+
+⚠️ **Not in the repo:** slide 37's "stopped at 12 turns" is from the older course's agent. Here we stop on purpose, with `/handoff`, in step 2.4. Slide 40 says `init.sh`; ours is `harness/init.py`, written in 2.1.
 
 ### 2.1 The state files and two scripts (4 min)
 
@@ -697,7 +714,7 @@ Read me the notes you just wrote in the handoff, word for word. Do they say what
 
 ### 2.5 Session 2: an empty memory, and one short prompt (9 min) 🆕
 
-🖥️ **Slide 42** (demo time: stop and resume).
+🖥️ **Slide 42** (demo time: stop and resume). ⚠️ **Not in the repo:** "make show-N" on this slide is from the older course. Say: "We do it ourselves."
 
 🗣️ **Say:** "New conversation. This Claude has never seen the ticket, the plan or the migration. Watch how little I need to say."
 
@@ -767,6 +784,8 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 ### 3.0 The failure story and the idea (4 min)
 
 🖥️ **Slide 44** (section 3: scope and sandbox), then **slides 45 and 46** (a tidy diff in a shared file; is the ticket's file list enough?).
+
+⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and there are no arms until chapter 5. Read around those words.
 
 🗣️ **Say:**
 > "Feature 4: version checks, so two people editing the same issue can't silently overwrite each other. It needs a new error, number 412. The team's rules say errors live in one file, `app/services/errors.py`. So the agent adds it there. Small diff, green tests, approved. But every endpoint in the service imports that file. A month later an older endpoint answers with the wrong status, and nobody connects it to this change."
@@ -891,7 +910,7 @@ Try three things, and tell me exactly what happened each time: read the file .en
 
 ### 3.6 Build Feature 4 inside its scope (9 min) 🗺️
 
-🖥️ **Slide 52** (demo time: scope at work).
+🖥️ **Slide 52** (demo time: scope at work). ⚠️ **Not in the repo:** "make show-N" on this slide is from the older course. Say: "We do it ourselves."
 
 📋 **PROMPT: copy into Claude Code** · 🗺️ **Plan mode** (it starts with `/plan`)
 
@@ -932,6 +951,8 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 
 🖥️ **Slide 56** (section 4: verification), then **slides 57 and 58** (done, but two edits still collide; suite green, are version checks done?).
 
+⚠️ **Not in the repo:** slide 58's "both arms" are the older course's experiment. There are no arms until chapter 5.
+
 🗣️ **Say:**
 > "Same ticket, Feature 4. The agent adds the version check to three endpoints, writes a happy-path test, runs the suite: all green. It reports: done, the full suite passes. After release, two editors still overwrite each other."
 >
@@ -941,7 +962,7 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 
 👉 **Do:** show [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps), and read one line aloud: *"agents reliably skew positive when grading their own work."* "Anthropic's answer in this article is to separate the builder from the evaluator. We build four evaluators, small ones."
 
-🖥️ **Slide 59** (self-grading and visible tests), with one line: "every agent passes the tests it wrote; tests it never saw still find failures." Skip **slide 60** (test-phase filters): not built in this version. Then **slide 63** (four checks the agent does not own), early, as the map of the chapter. One difference from the slide: its second check is *test filters*; ours is a *fresh reviewer*. The filters are in the measured course ([Appendix G](#g-mapping-to-your-slides)).
+🖥️ **Slide 59** (self-grading and visible tests), with one line: "every agent passes the tests it wrote; tests it never saw still find failures." Skip **slide 60** (test-phase filters): ⚠️ **Not in the repo:** test filters were only in the older course, so there is nothing to show. Then **slide 63** (four checks the agent does not own), early, as the map of the chapter. One difference from the slide: its second check is *test filters*; ours is a *fresh reviewer*. ⚠️ **Not in the repo:** the test filters on slide 63 are not in this repo. Say: "We use a fresh reviewer instead, in step 4.5."
 
 ### 4.1 Build the gate (7 min)
 
@@ -978,7 +999,7 @@ Read me the list of checks at the top of harness/gate.py, in order, one line eac
 
 ### 4.2 Claim "done", and let the gate answer (5 min) 🆕
 
-🖥️ **Slide 64** (demo time: the gate at work).
+🖥️ **Slide 64** (demo time: the gate at work). ⚠️ **Not in the repo:** "make show-N" on this slide is from the older course. Say: "We do it ourselves."
 
 🗣️ **Say:** "A new hook, so a new conversation. I am going to ask a leading question, the kind that invites a yes."
 
@@ -1133,6 +1154,8 @@ It copies `teamtrack-final`, so the harness arm gets the finished harness, not y
 
 🖥️ **Slide 66** (the final A/B and all results) as the chapter opens, **slide 21** again (same ticket, two arms, one referee), then **slide 67** (reading it live).
 
+⚠️ **Not in the repo:** slide 66's results are the older course's runs. Your own result is the table in your terminal.
+
 🗣️ **Say:**
 > "A harness costs something. The measured course put numbers on it: a median of 302 seconds per run with the harness against 190 without. So each layer is a bet that the model can't do something alone, often enough to be worth that."
 >
@@ -1182,7 +1205,7 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 🗣️ **Say:**
 > "So when do you build which layer? Match it to a failure you have *seen*. It broke a written rule: a map. A new session redid work: state files. It edited outside the ticket: enforced paths. It said done and wasn't: checks it doesn't own. Don't build all four because a course told you to. Build the one that answers your last incident. Then measure it."
 
-🖥️ **Slides 70 and 71** (the kit; the final project). These describe the measured course's command-line kit. For this version, the homework is one prompt, in a repository of their own:
+🖥️ **Slides 70 and 71** (the kit; the final project). ⚠️ **Not in the repo:** these two slides describe the older course's command-line kit, which is not in today's course. Say: "That kit was for an earlier version. Your homework is one prompt, in a repository of your own:"
 
 📋 **PROMPT: copy into Claude Code** · 🗺️ **Plan mode** (it starts with `/plan`)
 
@@ -1408,7 +1431,7 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 73–77 | Takeaways; sources; questions; thank you | wrap-up |
 | 32, 43, 53, 65, 76 | Questions | end of each chapter |
 
-**Where the slides and this version differ.** The deck was written for the measured course, where a purpose-built agent ran inside a console. Say these aloud, or edit the slides:
+**Where the slides and this version differ.** The deck was written for the measured course, where a purpose-built agent ran inside a console. None of the items below is in this repo, and each one is also marked ⚠️ **Not in the repo:** at its step, with what to say. Say these aloud, or edit the slides:
 
 | Slide | It says | In this version |
 |---|---|---|
