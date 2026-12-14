@@ -89,7 +89,7 @@ Claude Code asks before it edits `harness/` and the settings: that is the `ask` 
 Read each change, then allow it. Claude Code may load the new hook at once, so the gate can already
 run when this answer ends.
 
-**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+**While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
 ```text
 Read me the list of checks at the top of harness/gate.py, in order, one line each. Don't change anything.
@@ -150,7 +150,7 @@ map you wrote in chapter 1, which is what a map is for. If Claude can't find the
 runs the review through a general-purpose agent instead, start a new conversation and send: *Ask the
 house-rules-reviewer to review Feature 4.*
 
-**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+**While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
 ```text
 Show me the house-rules-reviewer in .claude/agents. What are the first two things it does? Don't change anything.

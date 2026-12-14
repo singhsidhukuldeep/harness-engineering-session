@@ -81,7 +81,17 @@ You should see one line from `init.py` that says OK and names the one migration 
 `0001_initial`, and a machine summary that lists
 your two commits from chapter 1.
 
-**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+What was just made, and who writes each:
+
+| File | What it is | Who writes it | When it's used |
+|---|---|---|---|
+| `progress.md` | The project's progress list: Done, In progress, Next, and a session log at the bottom, one line per session | Claude fills in the lists; `handoff.py` adds the log line | From 2.2, a hook shows it at the start of every session; updated at every planned stop (`/handoff`) |
+| `session-handoff.md` | The note one session leaves for the next, in two parts | The top part, the *machine summary*, only `handoff.py` writes, from git: the time, the last five commits, the files changed but not committed, the migration heads. The bottom part, the *notes*, Claude writes: what it was doing, what's left, what to watch out for | From 2.2, shown at the start of every session; rewritten at every stop |
+| `docs/exec-plans/`, with `active/`, `done/` and a short README | The place for one written plan per feature. The README says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart | Claude writes each plan (Feature 2's, in 2.4) | A plan sits in `active/` while its feature is being built, and moves to `done/` when it's finished (2.7) |
+| `harness/init.py` | A health check: can anyone work on this project right now? Exactly one migration head, the migrations run on a fresh empty database, and the app starts. It prints one line: OK, or FAILED with the reason | Claude writes it now | From 2.2, at the start of every session; in chapter 4, by the gate |
+| `harness/handoff.py` | The fact writer: it rewrites only the machine summary in `session-handoff.md`, from git, and adds one line to the log in `progress.md`. It never touches Claude's notes | Claude writes it now | From 2.2, by itself when a session ends or a conversation is compacted (hooks), and by `/handoff` |
+
+**While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
 ```text
 Show me session-handoff.md in this folder. Who writes the top half, and who writes the bottom half? Don't change anything.
@@ -160,7 +170,7 @@ open `docs/exec-plans/active/F2.md`, and carry on with the endpoints, the board 
 does **not** write a migration: the handoff says one exists. This is a long build: give it
 several minutes.
 
-**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+**While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
 ```text
 Show me the finished plan for Feature 2, in docs/exec-plans/done: just its headings, and the part that says where to restart from. Don't change anything.

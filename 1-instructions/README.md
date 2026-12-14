@@ -133,7 +133,7 @@ Two changes to the plan. The map shouldn't repeat any rule: one line and a link 
 
 Then approve. Claude writes the map, the docs and the skill. This takes a few minutes.
 
-**While it builds** (optional, 🪟): in your second VS Code window, the one on `teamtrack-final`, ask its Claude Code:
+**While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
 ```text
 Give me a quick tour of CLAUDE.md in this folder: how long it is, what the table at the top is for, and where the rules themselves live. Then show me the top of the add-endpoint skill, and tell me what you always see, what you read only when you pick the skill, and what you open only when a step needs it. Don't change anything.

@@ -665,6 +665,16 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 
 👀 **You will see:** one line from `init.py` that says OK and names the one migration head, `0001_initial` (the reference prints `init: OK: one migration head (0001_initial); …`), and a machine summary that lists the two commits from chapter 1.
 
+🗣️ **Explain what was just made** (about a minute): five things, and who writes each. The point of the design is the third column.
+
+| File | What it is | Who writes it | When it's used |
+|---|---|---|---|
+| `progress.md` | The project's progress list: Done, In progress, Next, and a session log at the bottom, one line per session | Claude fills in the lists; `handoff.py` adds the log line | From 2.2, a hook shows it at the start of every session; updated at every planned stop (`/handoff`) |
+| `session-handoff.md` | The note one session leaves for the next, in two parts | The top part, the *machine summary*, only `handoff.py` writes, from git: the time, the last five commits, the files changed but not committed, the migration heads. The bottom part, the *notes*, Claude writes: what it was doing, what's left, what to watch out for | From 2.2, shown at the start of every session; rewritten at every stop |
+| `docs/exec-plans/`, with `active/`, `done/` and a short README | The place for one written plan per feature. The README says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart | Claude writes each plan (Feature 2's, in 2.4) | A plan sits in `active/` while its feature is being built, and moves to `done/` when it's finished (2.7) |
+| `harness/init.py` | A health check: can anyone work on this project right now? Exactly one migration head, the migrations run on a fresh empty database, and the app starts. It prints one line: OK, or FAILED with the reason | Claude writes it now | From 2.2, at the start of every session; in chapter 4, by the gate |
+| `harness/handoff.py` | The fact writer: it rewrites only the machine summary in `session-handoff.md`, from git, and adds one line to the log in `progress.md`. It never touches Claude's notes | Claude writes it now | From 2.2, by itself when a session ends or a conversation is compacted (hooks), and by `/handoff` |
+
 ⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 
 📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
