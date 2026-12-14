@@ -435,7 +435,17 @@ Before we split CLAUDE.md, I want to be sure no rule gets lost on the way. The f
 I count 66 active rules and 4 retired ones. A tag counts once, where it's written in square brackets. Check rules.json again and tell me which tags you had wrong.
 ```
 
-🗣️ **Say after:** "It fails on purpose. A failing check first, then the work, then a passing check: the same order as test-first. The split is finished when this prints OK."
+🗣️ **Say after:** "Nothing has moved yet. We wrote the check first, and it fails on purpose: `CLAUDE.md` is 900 lines, and none of the 66 rules lives in its own document yet. A failing check first, then the work, then a passing check: the same order as test-first. The split is finished when this prints OK."
+
+🗣️ **Explain the three files** (30 seconds), because the room will use them all day:
+
+| File | What it is | What happens to it |
+|---|---|---|
+| `CLAUDE.md` | The file Claude Code reads at the start of every conversation. Today: a 900-line manual with all the rules | In 1.4 it becomes a short map, about 100 lines: where to look for what, the seven house rules in one line each with a link, the code never to copy, the commands. The rules move into documents under `docs/` |
+| `harness/rules.json` | The inventory: the label of every rule, 66 active and 4 retired, taken from today's `CLAUDE.md` before anything moves | It doesn't change. In 1.5 the prompt forbids editing it, so nobody can pass the check by editing the list |
+| `harness/check_docs.py` | The checker: `CLAUDE.md` at most 120 lines; every link points to something that exists; each active rule written in exactly one document under `docs/`; no retired rule back | Fails now; must say OK after the split (1.5). In chapter 4 the gate runs it every time Claude says "done" |
+
+**How you will know it has split:** in 1.4, new documents appear under `docs/` in the file list on the left (security, architecture, reliability and so on), next to `docs/features`; in 1.5, this checker says OK and `CLAUDE.md` is under 120 lines.
 
 🖥️ **Slide 29** (mechanical checks keep the map true).
 
