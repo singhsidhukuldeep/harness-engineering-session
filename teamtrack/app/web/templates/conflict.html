@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Issue changed · TeamTrack{% endblock %}
+{% block content %}
+<div class="conflict" role="alert">
+  <h1>This issue was changed by someone else</h1>
+  <p>Your save was not applied, because the issue changed after you opened it. Reload the issue to see the latest version, then make your change again.</p>
+  <p><a href="/board/issues/{{ issue_id }}">Back to issue #{{ issue_id }}</a></p>
+</div>
+{% endblock %}

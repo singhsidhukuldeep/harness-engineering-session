@@ -20,6 +20,17 @@ class _In(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorOut(BaseModel):
+    """The error envelope (R3.4); used to document error responses such as 412."""
+
+    error: ErrorBody
+
+
 class OrgOut(_Out):
     id: int
     name: str
@@ -129,3 +140,16 @@ class TransitionIn(_In):
 
 class HealthOut(BaseModel):
     status: str
+
+
+class CommentCreate(_In):
+    body: str = Field(min_length=1, max_length=5000)
+
+
+class CommentOut(_Out):
+    id: int
+    org_id: int
+    issue_id: int
+    author_id: int
+    body: str
+    created_at: datetime

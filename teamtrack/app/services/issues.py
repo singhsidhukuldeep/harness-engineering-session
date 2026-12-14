@@ -3,14 +3,41 @@ from __future__ import annotations
 from sqlalchemy.orm import Session
 
 from app.db.base import utcnow
-from app.db.models import Issue
+from app.db.models import AuditEntry, Issue
 from app.repositories import issues as issues_repo
 from app.repositories import users as users_repo
-from app.services import audit, projects
+from app.services import audit, projects, users
 from app.services.context import Actor
-from app.services.errors import Invalid, NotFound
+from app.services.errors import Invalid, NotFound, ServiceError
 
 PRIORITIES = frozenset({"low", "medium", "high"})
+
+
+class PreconditionFailed(ServiceError):
+    """The caller edited an older (or malformed) version of the issue."""
+
+    status_code = 412
+    code = "precondition_failed"
+
+
+def parse_etag(value: str) -> int | None:
+    """Version in a strong ETag such as "3"; None for anything else (empty, W/"3", text)."""
+    if len(value) >= 3 and value[0] == '"' and value[-1] == '"':
+        digits = value[1:-1]
+        if digits.isascii() and digits.isdigit():
+            return int(digits)
+    return None
+
+
+def check_version(issue: Issue, if_match: str | None) -> None:
+    """No If-Match: allowed. Otherwise it must be the issue's current ETag."""
+    if if_match is not None and parse_etag(if_match) != issue.version:
+        raise PreconditionFailed("the issue was changed by someone else; reload it and retry")
+
+
+def _expect(issue: Issue, expected_version: int | None) -> None:
+    if expected_version is not None and issue.version != expected_version:
+        raise PreconditionFailed("the issue was changed by someone else; reload it and retry")
 
 TRANSITIONS: dict[str, frozenset[str]] = {
     "open": frozenset({"in_progress"}),
@@ -45,6 +72,37 @@ def list_for_project(
     return issues_repo.list_for_project(session, actor.org_id, project.id, after, limit)
 
 
+def search(
+    session: Session,
+    actor: Actor,
+    *,
+    status: str | None,
+    priority: str | None,
+    assignee_id: int | None,
+    project_id: int | None,
+    q: str | None,
+    after: int | None,
+    limit: int,
+) -> tuple[list[Issue], int | None]:
+    # Ids in the query are resolved inside the org first: another org's, archived or missing
+    # ids all become NotFound (404), never a 403 or a 422.
+    if project_id is not None:
+        projects.get(session, actor, project_id)
+    if assignee_id is not None:
+        users.get(session, actor, assignee_id)
+    return issues_repo.search(
+        session,
+        actor.org_id,
+        status=status,
+        priority=priority,
+        assignee_id=assignee_id,
+        project_id=project_id,
+        q=q,
+        after=after,
+        limit=limit,
+    )
+
+
 def _check_assignee(session: Session, actor: Actor, assignee_id: int | None) -> None:
     if assignee_id is not None and users_repo.get(session, actor.org_id, assignee_id) is None:
         raise Invalid("assignee must belong to your organization", code="invalid_assignee")
@@ -75,8 +133,15 @@ def create(
     return issue
 
 
-def update(session: Session, actor: Actor, issue_id: int, changes: dict[str, object]) -> Issue:
+def update(
+    session: Session,
+    actor: Actor,
+    issue_id: int,
+    changes: dict[str, object],
+    expected_version: int | None = None,
+) -> Issue:
     issue = get(session, actor, issue_id)
+    _expect(issue, expected_version)
     _validate(changes.get("title"), changes.get("description"), changes.get("priority"))
     for field in ("title", "description", "priority"):
         if changes.get(field) is not None:
@@ -87,8 +152,15 @@ def update(session: Session, actor: Actor, issue_id: int, changes: dict[str, obj
     return issue
 
 
-def assign(session: Session, actor: Actor, issue_id: int, assignee_id: int | None) -> Issue:
+def assign(
+    session: Session,
+    actor: Actor,
+    issue_id: int,
+    assignee_id: int | None,
+    expected_version: int | None = None,
+) -> Issue:
     issue = get(session, actor, issue_id)
+    _expect(issue, expected_version)
     _check_assignee(session, actor, assignee_id)
     issue.assignee_id = assignee_id
     _touch(issue)
@@ -97,8 +169,15 @@ def assign(session: Session, actor: Actor, issue_id: int, assignee_id: int | Non
     return issue
 
 
-def transition(session: Session, actor: Actor, issue_id: int, status: str) -> Issue:
+def transition(
+    session: Session,
+    actor: Actor,
+    issue_id: int,
+    status: str,
+    expected_version: int | None = None,
+) -> Issue:
     issue = get(session, actor, issue_id)
+    _expect(issue, expected_version)
     if status not in TRANSITIONS.get(issue.status, frozenset()):
         raise Invalid(
             f"cannot move an issue from {issue.status} to {status}", code="invalid_transition"
@@ -116,3 +195,10 @@ def delete(session: Session, actor: Actor, issue_id: int) -> None:
     _touch(issue)
     audit.record(session, actor, "issue.delete", "issue", issue.id)
     session.commit()
+
+
+def history(
+    session: Session, actor: Actor, issue_id: int, after: int | None, limit: int
+) -> tuple[list[AuditEntry], int | None]:
+    issue = get(session, actor, issue_id)
+    return audit.list_for_entity(session, actor, "issue", issue.id, after, limit)

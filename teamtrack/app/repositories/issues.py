@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db.models import Issue
+from app.db.models import Issue, Project
 from app.repositories.common import page, split_page
 
 
@@ -22,6 +22,43 @@ def list_for_project(
     base = select(Issue).where(
         Issue.org_id == org_id, Issue.project_id == project_id, Issue.deleted_at.is_(None)
     )
+    stmt = page(base, Issue.id, after, limit)
+    return split_page(list(session.scalars(stmt)), limit, lambda i: i.id)
+
+
+def search(
+    session: Session,
+    org_id: int,
+    *,
+    status: str | None,
+    priority: str | None,
+    assignee_id: int | None,
+    project_id: int | None,
+    q: str | None,
+    after: int | None,
+    limit: int,
+) -> tuple[list[Issue], int | None]:
+    """Live issues of active projects in the org, narrowed by the optional filters (ANDed)."""
+    base = (
+        select(Issue)
+        .join(Project, Project.id == Issue.project_id)
+        .where(
+            Issue.org_id == org_id,
+            Issue.deleted_at.is_(None),
+            Project.org_id == org_id,
+            Project.archived_at.is_(None),
+        )
+    )
+    if status is not None:
+        base = base.where(Issue.status == status)
+    if priority is not None:
+        base = base.where(Issue.priority == priority)
+    if assignee_id is not None:
+        base = base.where(Issue.assignee_id == assignee_id)
+    if project_id is not None:
+        base = base.where(Issue.project_id == project_id)
+    if q is not None:
+        base = base.where(Issue.title.icontains(q, autoescape=True))
     stmt = page(base, Issue.id, after, limit)
     return split_page(list(session.scalars(stmt)), limit, lambda i: i.id)
 

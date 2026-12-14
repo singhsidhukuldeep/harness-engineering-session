@@ -12,6 +12,7 @@
   </dl>
   {% if actor.can_write %}
   <form class="edit-issue" method="post" action="/board/issues/{{ issue.id }}/edit">
+    <input type="hidden" name="version" value="{{ issue.version }}">
     <label>Title <input name="title" value="{{ issue.title }}" required maxlength="200"></label>
     <label>Priority
       <select name="priority">
@@ -24,4 +25,21 @@
   </form>
   {% endif %}
 </article>
+<section class="comments">
+  <h2>Comments</h2>
+  {% for comment in comments %}
+  <div class="comment" data-comment-id="{{ comment.id }}">
+    <p class="comment-meta">User #{{ comment.author_id }} · {{ comment.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+    <p class="comment-body">{{ comment.body }}</p>
+  </div>
+  {% else %}
+  <p>No comments yet.</p>
+  {% endfor %}
+  {% if actor.can_write %}
+  <form class="add-comment" method="post" action="/board/issues/{{ issue.id }}/comments">
+    <label>Comment <textarea name="body" required maxlength="5000"></textarea></label>
+    <button type="submit">Add comment</button>
+  </form>
+  {% endif %}
+</section>
 {% endblock %}

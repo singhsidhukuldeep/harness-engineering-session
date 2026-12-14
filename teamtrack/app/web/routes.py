@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import Id, get_db
 from app.seed import ACME, GLOBEX
-from app.services import auth, issues, orgs, projects
+from app.services import auth, comments, issues, orgs, projects
 from app.services.context import Actor
 from app.services.errors import Forbidden, Unauthorized
 
@@ -133,7 +133,25 @@ def issue_detail(issue_id: Id, request: Request, db: Session = Depends(get_db)) 
     if actor is None:
         return _to_login()
     issue = issues.get(db, actor, issue_id)
-    return _render(request, "issue.html", actor, db, issue=issue)
+    issue_comments, after = comments.list_for_issue(db, actor, issue.id, None, 100)
+    collected = list(issue_comments)
+    while after is not None:
+        rows, after = comments.list_for_issue(db, actor, issue.id, after, 100)
+        collected.extend(rows)
+    return _render(request, "issue.html", actor, db, issue=issue, comments=collected)
+
+
+@router.post("/issues/{issue_id}/comments")
+def add_comment(
+    issue_id: Id, request: Request, body: str = Form(...), db: Session = Depends(get_db)
+) -> Response:
+    actor = _actor(request, db)
+    if actor is None:
+        return _to_login()
+    if not actor.can_write:
+        raise Forbidden("viewers cannot change data")
+    comments.create(db, actor, issue_id, body)
+    return RedirectResponse(f"/board/issues/{issue_id}", status_code=303)
 
 
 @router.post("/issues/{issue_id}/transition")
@@ -157,6 +175,7 @@ def edit_issue(
     request: Request,
     title: str = Form(...),
     priority: str = Form("medium"),
+    version: str | None = Form(None),
     db: Session = Depends(get_db),
 ) -> Response:
     actor = _actor(request, db)
@@ -164,5 +183,14 @@ def edit_issue(
         return _to_login()
     if not actor.can_write:
         raise Forbidden("viewers cannot change data")
-    issues.update(db, actor, issue_id, {"title": title, "priority": priority})
+    issues.get(db, actor, issue_id)  # 404 first, then the version check
+    expected = int(version) if version and version.isascii() and version.isdigit() else None
+    try:
+        if expected is None:
+            raise issues.PreconditionFailed("missing or malformed version")
+        issues.update(db, actor, issue_id, {"title": title, "priority": priority}, expected)
+    except issues.PreconditionFailed:
+        response = _render(request, "conflict.html", actor, db, issue_id=issue_id)
+        response.status_code = 409
+        return response
     return RedirectResponse(f"/board/issues/{issue_id}", status_code=303)
