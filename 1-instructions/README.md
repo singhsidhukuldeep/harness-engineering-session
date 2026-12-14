@@ -47,7 +47,7 @@ The fix: **give the agent a map, not a manual.**
 ### One rule for the split: reorganise, never add
 
 The split moves text. It must not add a fact that the original file did not have, or the comparison
-in chapter 5 stops being fair: the harness would know more, instead of knowing the same things in a
+in chapter 6 stops being fair: the harness would know more, instead of knowing the same things in a
 better shape. So the first thing you build is an inventory of the rules, before anything moves.
 
 The team's manual tags every binding rule: `R1.1` to `R7.6` are the seven house rules, `CV-01` and

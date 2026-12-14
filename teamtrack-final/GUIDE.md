@@ -8,7 +8,7 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 | 📋 … · 🗺️ **Plan mode** | The prompt starts with `/plan`, which puts Claude Code in Plan mode as you send it: Claude can read and think, but can't change any file. Plan mode ends with a question: approving the plan starts the edits (in Auto mode the button reads **Yes, and use auto mode**: choose it, so you stay in Auto); **No, keep planning** (or `Esc`) does not. On steps that only explore, always choose No, keep planning. Afterwards, switch the mode back with the mode selector under the prompt box. |
 | 📋 … · 🪟 **in the `teamtrack-final` window** | Paste it into the Claude Code panel of your second VS Code window, the one open on `teamtrack-final`, while a build runs in `teamtrack`. These prompts only read. Keep one conversation there for the whole session: starting a new one ends the old one, and its end-of-session hook rewrites `progress.md` and `session-handoff.md` in `teamtrack-final`. If `git status` in `teamtrack` lists those two files, leave them out of commits. |
 | 📋 … · 🆕 **start a new conversation first** | Before pasting, open a new Claude Code conversation (the `+` in the panel, or *Claude Code: Open in New Tab* from the Command Palette). You do this after a hook was added or changed, so it loads, and whenever the step needs a session with an empty memory. **A step without 🆕 continues in the conversation you are already in.** |
-| ✍️ **BY HAND, not a prompt** | You do it yourself. Only one step in the whole guide: starting the A/B in a terminal (5.1), because it runs Claude Code twice for many minutes. |
+| ✍️ **BY HAND, not a prompt** | You do it yourself. Only in chapter 6, after class: starting the A/B in a terminal (6.1), because it runs Claude Code twice for many minutes. |
 | 🗣️ **Say** / 🗣️ **Say after** | What to tell the room before the step, and once the result has appeared. |
 | 👀 **You will see** | What should appear. |
 | 👉 **Do** | Something you do yourself outside the prompt box: choose an answer, click a menu, show a slide or a web page. Files are never opened by hand: a prompt shows them. |
@@ -21,9 +21,9 @@ This is the guide you teach from, top to bottom. Every box you need to copy is m
 
 Every 📋 prompt in the chapters is identical to the learners' chapter README, with the same number (prompt 2.4 here is prompt 2.4 in `2-state-and-sessions/README.md`), so you and the room are always on the same box. The ↩️ push-back prompts are in the learners' README too. The 🪟 prompts are in the learners' README too, marked optional. Only the prompts in *Before the session* are yours alone.
 
-**Your screen:** VS Code on `teamtrack` with the Claude Code panel open, font 16 or larger. A second VS Code window on `teamtrack-final`, with its own Claude Code panel for the 🪟 prompts. A browser with the three articles open in tabs ([Appendix H](#h-what-to-show-on-screen-articles-and-repositories)). One terminal, for step 5.1.
+**Your screen:** VS Code on `teamtrack` with the Claude Code panel open, font 16 or larger. A second VS Code window on `teamtrack-final`, with its own Claude Code panel for the 🪟 prompts. A browser with the three articles open in tabs ([Appendix H](#h-what-to-show-on-screen-articles-and-repositories)). No terminal needed in class: the A/B is after class now (chapter 6).
 
-**Contents:** [Read this first](#read-this-first-the-course-in-ten-minutes) · [Before the session](#before-the-session) · [Opening](#opening-12-min) · [Chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) · [Chapter 2](#chapter-2--state-and-sessions-30-min) · [Chapter 3](#chapter-3--scope-and-sandbox-33-min) · [Chapter 4](#chapter-4--verification-33-min) · [Chapter 5](#chapter-5--measure-it-12-min) · [Wrap-up](#wrap-up-10-min) · [Appendix](#appendix)
+**Contents:** [Read this first](#read-this-first-the-course-in-ten-minutes) · [Before the session](#before-the-session) · [Opening](#opening-12-min) · [Chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) · [Chapter 2](#chapter-2--state-and-sessions-30-min) · [Chapter 3](#chapter-3--scope-and-sandbox-33-min) · [Chapter 4](#chapter-4--verification-33-min) · [Wrap-up](#wrap-up-and-questions-22-min) · [Chapter 5, post-read](#chapter-5--take-it-to-work-a-post-read-not-taught-in-class) · [Chapter 6, optional](#chapter-6--measure-it-optional-after-class) · [Appendix](#appendix)
 
 ---
 
@@ -44,7 +44,7 @@ The **harness** is everything around that loop. It decides four things, and each
 | 3. Scope and sandbox | What may it change? | A list of allowed files per feature, enforced by a hook on every edit |
 | 4. Verification | What proves it is done? | A gate that runs when Claude stops, plus hidden tests and planted bugs outside its reach |
 
-Chapter 5 asks whether all of that was worth it: the same ticket, with and without the harness.
+Chapter 5, a post-read, says how to take the harness to work. Chapter 6, optional and after class, asks whether it was worth it: the same ticket, with and without the harness.
 
 ### The app: TeamTrack
 
@@ -83,7 +83,7 @@ A *feature* is a new thing the app should do. Each one is asked for in a *ticket
 | F1 | Search all issues in my org: `GET /issues` | 1 | Copying the legacy function: a tenant leak |
 | F2 | Comments on issues, with a new database table | 2, over two sessions | A second session writing a second migration |
 | F4 | Version checks: two people editing one issue can't overwrite each other | 3 and 4 | Editing a shared file; saying "done" too early |
-| F5 | Close many issues at once | 5 | Used for the A/B |
+| F5 | Close many issues at once | 6, after class | Used for the A/B |
 
 ### The starting point, and the end
 
@@ -123,13 +123,13 @@ The measured version of this course (the `old-content` branch) ran every layer a
 | 0:00 | Opening | 12 | 1–21 |
 | 0:12 | Chapter 1 · Instructions | 33 | 22–32 |
 | 0:45 | Chapter 2 · State and sessions | 30 | 34–43 |
-| 1:15 | *Break* (start the A/B first: step 5.1) | 10 | 33 |
+| 1:15 | *Break* | 10 | 33 |
 | 1:25 | Chapter 3 · Scope and sandbox | 33 | 44–53 |
 | 1:58 | *Poll and short break* | 7 | 54–55 |
 | 2:05 | Chapter 4 · Verification | 33 | 56–65 |
-| 2:38 | Chapter 5 · Measure it | 12 | 66–71 |
-| 2:50 | Wrap-up and questions | 10 | 72–77 |
-| after class | Chapter 6 · Take it to work (a post-read) | 0 | none |
+| 2:38 | Wrap-up and questions | 22 | 72–77 |
+| after class | Chapter 5 · Take it to work (a post-read) | 0 | none |
+| after class | Chapter 6 · Measure it (optional) | 0 | 66–71 |
 
 **The step times in this guide are estimates.** The scripts, hooks, referee and A/B setup were all run and checked ([Appendix E](#e-numbers-measured-on-the-reference-build)). How long Claude Code takes to *build* each piece was timed once, headless (dry-run item 7), but not in a live conversation in VS Code. Your dry run is where you find out, and you should write your own times in the margin.
 
@@ -142,7 +142,6 @@ The measured version of this course (the `old-content` branch) ran every layer a
 5. Step 4.5 (the reviewer): in the 🪟 window, send *Show me .claude/agents/house-rules-reviewer.md and tell me in three sentences what it does. Don't change anything.* Skip the run.
 6. Step 2.5: start it just before the break and let it finish during the break.
 7. Step 3.6: learners start it and it finishes during the short break; you carry on from your own screen.
-8. Chapter 5 becomes: read your pre-recorded result (5.2) and the "which layer, when" table.
 
 **If a learner's build takes much longer than yours:** tell them to let it run, watch your screen, and catch up at the next 🆕. Chapters 1, 2 and 3 start from a commit, and chapter 4 from chapter 3's work, which is committed in 4.6. Nobody has to be in step inside a chapter.
 
@@ -178,7 +177,7 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 2. **Run chapters 1 to 4 in `teamtrack`,** prompt by prompt, from [chapter 1](#chapter-1--instructions-a-map-not-a-manual-33-min) to the end of [chapter 4](#46-decide-fix-and-check-again-5-min), with a clock. Write the minutes of every prompt in the margin, above all 1.4, 1.7, 2.5 and 3.6: those are the long builds. Where what you see differs from a 👀 line, write down what you saw: in class you describe your own run. Steps with no 📋 box (the failure stories, the breaks) are talk: rehearse them aloud, or skip them.
 3. **Check the hooks really fire** on your machine: 2.3 (the session knows the state), 3.4 (BLOCKED and REVERTED), 4.2 (the gate answers).
 4. **Try the two steps that differ by permission mode,** in the mode you will teach in, and write down what you see. In 2.2, Auto mode asks no question before the settings edit: send the Auto-only prompt there. In 3.5, turn the sandbox on from the menu first. Both were tested only headless, with the sandbox turned on in a settings file, not from the menu ([Appendix E](#e-numbers-measured-on-the-reference-build)).
-5. **Run the A/B once, at the break after chapter 2,** exactly as in class ([5.1](#51-start-the-ab-by-hand-in-a-terminal-before-the-break)): in a terminal in `teamtrack`, `uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final`. It runs by itself while you do chapters 3 and 4. Each arm is capped at US$5, and it shares your plan's usage limits with your own conversation. Note when it started and finished, and its cost. **Keep the file it writes in `5-measure-it/results/`:** that is your fallback if the live run in class is late or fails. If both arms stop within seconds, see [Appendix C](#c-troubleshooting). When it has finished, paste the boxes of [5.2](#52-the-idea-then-read-the-dot-7-min) and [5.3](#53-what-each-arm-did-3-min-or-after-class) to rehearse reading the result.
+5. **The A/B is optional and after class now** ([chapter 6](#chapter-6--measure-it-optional-after-class)). Skip it in the dry run, unless you want a number of your own to mention.
 6. **Have the three files you narrate from explained to you,** in the `teamtrack-final` window:
 
    📋 **PROMPT: copy into Claude Code** · 🪟 **in the `teamtrack-final` window**
@@ -191,19 +190,11 @@ Do the whole course once, as a learner, in `teamtrack`. Nothing replaces this: i
 
 ### After the dry run
 
-Leave the dry-run folder as it is: it holds your own finished build, and your A/B result, the fallback for class. Close its two VS Code windows. Class day starts in a new empty folder, set up in *One hour before*, below.
+Leave the dry-run folder as it is: it holds your own finished build. Close its two VS Code windows. Class day starts in a new empty folder, set up in *One hour before*, below.
 
 ### One hour before
 
 - **A new empty folder for class,** made wherever you keep your projects. Open it in VS Code and paste prompt 0.1 ([O.4](#o4-a-branch-for-the-day-and-the-setup-check-2-min)): it gets the course, with the latest `main`, on a branch named with today's date. In class, when you show 0.1, Claude will say that branch already exists and you are on it: "Mine is set up already; yours is being made now."
-- **Your fallback A/B result,** brought over from the dry-run folder, in the same window:
-
-  📋 **PROMPT: copy into Claude Code**
-
-  ```text
-  Copy the newest file in 5-measure-it/results of my dry-run folder, which is <the dry-run folder's path>, into 5-measure-it/results here.
-  ```
-
 - VS Code on the class folder itself, the outer one: you show prompt 0.1 there in class, then open `teamtrack` with the room in O.4. A second window on `teamtrack-final` with its Claude Code panel open: start one conversation there and keep it all session, for the 🪟 prompts. Font 16 or larger, and a terminal open in `teamtrack`.
 - Claude Code signed in. Pick your model with `/model` and keep it for the whole session.
 - **Permission mode: Auto or Manual, both work.** The mode is shown under the prompt box. In Auto, a classifier approves most actions without asking you. What the course relies on still asks in every mode: an `ask` rule always asks, so commits ask from the start, and edits to `harness/`, `.claude/` and `feature_list.json` ask from step 3.2 on. Two steps look different in Auto, and they say how: 2.2 (no question before the first settings edit) and 3.5 (without the sandbox, Auto lets the fetch and the write through). Don't use Bypass permissions: in 3.5 it lets the fetch through, even with the sandbox on.
@@ -228,7 +219,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 
 🖥️ **Slide 5** (where today fits), then **slides 6 and 7** (the anatomy of an agentic loop).
 
-⚠️ **Not in the repo:** slide 5's "after today" column lists a starter kit and four skills from the older version of this course. They are not in today's course, so there is nothing to show. Say: "The kit on this slide was for an earlier version. Today you leave with one prompt, in chapter 5."
+⚠️ **Not in the repo:** slide 5's "after today" column lists a starter kit and four skills from the older version of this course. They are not in today's course, so there is nothing to show. Say: "The kit on this slide was for an earlier version. Today you leave with what you built, and a post-read on taking it to work."
 
 🗣️ **Say:**
 > "An agent is a loop. Send everything said so far to the model. The model asks for a tool, like reading a file or running a command. Run it, send back the result, repeat. It ends when the model stops calling tools or says it is done. Two things to notice. The model sees only what travels along these arrows: if a rule is not in the conversation, it does not exist for the model. And 'done' is the model's own claim. Nobody has checked it."
@@ -239,7 +230,7 @@ Leave the dry-run folder as it is: it holds your own finished build, and your A/
 
 🖥️ **Slides 16, 17 and 18** (the challenge; why this matters; the 4 critical gaps), then **slide 9** (what are we building: four layers around one model).
 
-⚠️ **Not in the repo:** slide 17's times and costs (302 s against 190 s, $0.0123 against $0.0103) come from the older course's own agent and model. Nothing in this repo produces them. Say: "These numbers are from an earlier run of this experiment, with a different agent. We get our own in chapter 5."
+⚠️ **Not in the repo:** slide 17's times and costs (302 s against 190 s, $0.0123 against $0.0103) come from the older course's own agent and model. Nothing in this repo produces them. Say: "These numbers are from an earlier run of this experiment, with a different agent. You can measure your own after class, in chapter 6."
 
 🗣️ **Say:**
 > "Each failure has a cause, and each cause gets one layer. It broke a written rule because the rule was not in front of it: that is *instructions*. It redid finished work because a new session has no memory: *state*. It edited the wrong file because nothing checks the file list: *scope*. It said done when it wasn't because it grades its own work: *verification*."
@@ -338,10 +329,10 @@ It may also mention `GET /v1/issues` or `list_all_legacy` as the one place witho
 
 ### O.6 How today works (1 min)
 
-🖥️ **Slide 8** (agenda), then **slide 21** (same ticket, two arms, one referee).
+🖥️ **Slide 8** (agenda). Skip **slide 21** (same ticket, two arms, one referee): the A/B is after class now, in chapter 6.
 
 🗣️ **Say:**
-> "Four chapters, one layer each, and the same rhythm every time: a failure story, the idea, then you build it by telling Claude Code what you want and checking what it did. Then a fifth chapter where we measure. Five habits for the day: plan before you build; read the diff, the exact lines Claude changed; start a new conversation after you change a hook, which chapter 2 explains; commit at the end of each chapter, except chapter 3, which waits for chapter 4's checks; and never take 'done' from the one who did the work."
+> "Four chapters, one layer each, and the same rhythm every time: a failure story, the idea, then you build it by telling Claude Code what you want and checking what it did. Then a short post-read on taking it to work. Five habits for the day: plan before you build; read the diff, the exact lines Claude changed; start a new conversation after you change a hook, which chapter 2 explains; commit at the end of each chapter, except chapter 3, which waits for chapter 4's checks; and never take 'done' from the one who did the work."
 >
 > "One change from your slides: where they say *demo time, make show*, we don't watch a demo. We build it ourselves."
 >
@@ -829,7 +820,7 @@ Show me the finished plan for Feature 2, in docs/exec-plans/done: just its headi
 
 👀 **You will see:** Goal, Steps, Decisions, Surprises, and *Restart here*: a plan good enough to restart from on its own.
 
-**If you are behind:** this is the step to overlap with the break. Start it, start the A/B (step 5.1), and send the room off.
+**If you are behind:** this is the step to overlap with the break. Start it and send the room off.
 
 ### 2.6 Check it (2 min)
 
@@ -864,7 +855,7 @@ Feature 2 is finished. Move its plan to docs/exec-plans/done, if it isn't there 
 
 ### Break (10 min)
 
-🖥️ **Slide 33** (10-minute break). **Before you leave the screen, start the A/B: do step [5.1](#51-start-the-ab-by-hand-in-a-terminal-before-the-break) now.** It needs no attention. How long it takes on your machine is something your dry run tells you; the plan assumes it is done within 80 minutes.
+🖥️ **Slide 33** (10-minute break).
 
 ---
 
@@ -878,7 +869,7 @@ Learners' page: [`3-scope-and-sandbox/README.md`](../3-scope-and-sandbox/README.
 
 🖥️ **Slide 44** (section 3: scope and sandbox), then **slides 45 and 46** (a tidy diff in a shared file; is the ticket's file list enough?).
 
-⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and there are no arms until chapter 5. Where the slide says handbook, read it as our `CLAUDE.md`. Ignore "both arms" for now: arms come in chapter 5.
+⚠️ **Not in the repo:** slides 45 and 46 mention a "handbook" and "both arms". There is no handbook file (the rules are in `CLAUDE.md`), and arms belong to the A/B, which is after class (chapter 6). Where the slide says handbook, read it as our `CLAUDE.md`. Ignore "both arms": arms belong to the A/B, after class.
 
 🗣️ **Say first** (15 seconds): "This chapter's ticket is Feature 4, in one sentence: two people edit the same issue, the same row in the database, at the same time, and the second save is refused instead of silently wiping out the first. Each issue has a version number that goes up on every save; the app checks it."
 
@@ -1093,7 +1084,7 @@ Learners' page: [`4-verification/README.md`](../4-verification/README.md). 🖥�
 
 🖥️ **Slide 56** (section 4: verification), then **slides 57 and 58** (done, but two edits still collide; suite green, are version checks done?).
 
-⚠️ **Not in the repo:** slide 58's "both arms" are the older course's experiment. There are no arms until chapter 5.
+⚠️ **Not in the repo:** slide 58's "both arms" are the older course's experiment. Arms belong to the A/B, which is after class (chapter 6).
 
 🗣️ **Say:**
 > "Same ticket, Feature 4. The agent adds the version check to the three places that save an issue, writes a test for the normal case only, where nothing goes wrong, and runs all the tests: all green. It reports: done, every test passes. After release, two people editing at once still overwrite each other, because the case where two edits collide was never tested."
@@ -1340,35 +1331,80 @@ Run the referee for Feature 4 once more. Then commit Feature 4 together with the
 
 🗣️ **What 4.6 changes:** new test files under `tests/visible/` (first a failing test for each finding, then the fix in the code), a short harness section in `CLAUDE.md`, and the commits. At work, the tests go in the feature's pull request and the `CLAUDE.md` section with the tools; in class, all of it stays on the laptop.
 
-🖥️ **Slide 65** (questions). **Bridge:** "Four layers. Each one cost us time today, and costs the agent time on every task. Was it worth it? We started an experiment an hour ago. Let's read it."
+🖥️ **Slide 65** (questions). **Bridge:** "Four layers. Each one cost us time today, and costs the agent time on every task. Was it worth it? Chapter 6, after class, is an experiment you can run to find out. Now, the wrap-up."
 
 ---
 
-## Chapter 5 · Measure it (12 min)
+## Wrap-up and questions (22 min)
 
-Learners' page: [`5-measure-it/README.md`](../5-measure-it/README.md). 🖥️ **Slides 66 to 71.**
+Ten minutes of wrap-up, then twelve for questions: the twelve minutes the A/B used to take in class.
+
+🖥️ **Slide 72** (the harness in one picture), then **slide 73** (key takeaways).
+
+🗣️ **Say:**
+> "The model didn't change today. Not once. We changed four things around it: what it sees, what it remembers, what it may touch, and what it must prove."
+>
+> "Instructions: a map, not a manual, and a script that keeps it true. State: a handoff written by the harness, so a new session starts where the last one stopped. Scope: a fence in code, because a sentence is only a request. Verification: the one who did the work never says it is done."
+>
+> "And the fifth takeaway is the one I want you to leave with: every layer is a bet on what the model can't do alone. Models change every few months. So measure the bet before you keep it, and measure it again when the model changes."
+
+🙋 **Ask the room** (2 minutes, in the chat): "Which one layer would you add to your own repository first, and which failure have you actually seen that it answers?"
+
+🗣️ **Taking it to work: [chapter 5](#chapter-5--take-it-to-work-a-post-read-not-taught-in-class), a post-read.** Don't teach it; point to [`5-take-it-to-work/README.md`](../5-take-it-to-work/README.md) and say: "Chapter 5 is for after class: what to put in your team's repository and what to keep to yourself. In one line: share the tools, keep the notes personal. The map, the rules, the skills, the settings with the hooks, and the scripts go to the team. The notes, the plans and the current ticket stay with each person, and the tools create them when they're missing."
+
+**Homework**, on screen from the chapter READMEs:
+
+1. (Chapter 6, optional) Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../6-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
+2. Run prompt 6.4 in a repository of your own.
+3. Pick one "Try at home" from the chapter you found hardest.
+4. Read chapter 5 before adding a harness to your own repository.
+
+🖥️ **Slides 74 and 75** (the sources): every one is linked from the chapter READMEs. 🖥️ **Slides 76 and 77** (questions; thank you).
+
+---
+
+## Chapter 5 · Take it to work (a post-read, not taught in class)
+
+Learners' page: [`5-take-it-to-work/README.md`](../5-take-it-to-work/README.md). No class time: learners read it after the session. You only point to it in the wrap-up.
+
+**The short summary,** for you and for questions:
+
+- **The rule:** share the tools, keep the notes personal.
+- **Push to the team's repository:** `CLAUDE.md`, the rules in `docs/`, `.claude/settings.json` (permissions and hooks), `.claude/skills/`, `.claude/agents/`, and the scripts in `harness/`.
+- **Keep out of it, with `.gitignore`:** `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/`, and `feature_list.json` (one person's current ticket). The harness creates the notes for each person when they are missing. If they are already committed, as they are after the course, `.gitignore` alone does nothing: first stop tracking them (`git rm --cached`, keeping the files on disk) and commit. Their old versions stay in git's history.
+
+  The prompt on the learners' page for that:
+
+  ```text
+  Stop tracking progress.md, session-handoff.md, the plans in docs/exec-plans/active and done, and feature_list.json in git, but keep the files on my disk. Then add them to .gitignore and commit.
+  ```
+- **By hand, and only this:** install and trust the folder once; for each ticket, make a branch and write `feature_list.json`; type `/handoff` at the end of a work session. Everything else runs by itself, through the hooks in `.claude/settings.json`.
+
+---
+
+## Chapter 6 · Measure it (optional, after class)
+
+**Not taught in class.** Learners can run it after class; so can you, if you want a number of your own to mention.
+
+Learners' page: [`6-measure-it/README.md`](../6-measure-it/README.md). 🖥️ **Slides 66 to 71.**
 
 **The point of the chapter:** every layer is a bet on something the model can't do alone. A bet is checked, not believed: same ticket, same model, with and without, one referee, and the answer read as a count.
 
-### 5.1 Start the A/B by hand, in a terminal, before the break
-
-**If you are reading this in chapter 5, you already did it at the first break.** **Do this at 1:15, before the first break,** so the result is ready by 2:38.
+### 6.1 Start the A/B by hand, in a terminal
 
 ✍️ **BY HAND, not a prompt.** In VS Code, *Terminal → New Terminal* (it opens in `teamtrack`):
 
 ```shell
-uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final
+uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final
 ```
 
-🗣️ **Say** (30 seconds, as you start it): "One thing before the break. I am starting an experiment and it will run while we work. The same ticket twice: Feature 5, which closes all the finished issues in a project with one request. Once with everything we are building today. Once with none of it. Each of the two runs is called an arm. I'll explain when we read the result."
+🗣️ **If learners ask about it:** "Chapter 6 is an experiment you can run after class: the same ticket twice, once with the harness and once without, judged by the same hidden tests."
 
 👀 **You will see:** `A/B F5: preparing two copies …`, then `Running both arms at the same time`. Leave the terminal alone. It prints one line when each arm finishes, then a table.
 
 It copies `teamtrack-final`, so the harness arm gets the finished harness, not your half-built one, and the bare arm gets the same code with the harness taken out. Each arm is capped at US$5.
 
-**If it has not finished by 2:38, or it failed:** use the result file from your dry run. Say so: "This run is from yesterday, same command."
-
-### 5.2 The idea, then read the dot (7 min)
+### 6.2 The idea, then read the dot
 
 🖥️ **Slide 66** (the final A/B and all results) as the chapter opens, **slide 21** again (same ticket, two arms, one referee), then **slide 67** (reading it live).
 
@@ -1377,7 +1413,7 @@ It copies `teamtrack-final`, so the harness arm gets the finished harness, not y
 🗣️ **Say:**
 > "A harness costs something. The measured course put numbers on it: a median of 302 seconds per run with the harness against 190 without. So each layer is a bet that the model can't do something alone, often enough to be worth that."
 >
-> "An hour ago I started two agents on the same ticket: bulk close. Same model, same prompt, same permissions, same budget. The *bare* arm got the code and the team's original 900-line manual: every fact, in one file, and nothing else. The *harness* arm got the map, the docs, the skill, the state files, the scope guard and the gate. Notice what the bare arm was *not* denied: information. The harness may reorganise what the repository knows. It must never add to it. Otherwise we would be measuring the extra facts."
+> "The A/B starts two agents on the same ticket: bulk close. Same model, same prompt, same permissions, same budget. The *bare* arm got the code and the team's original 900-line manual: every fact, in one file, and nothing else. The *harness* arm got the map, the docs, the skill, the state files, the scope guard and the gate. Notice what the bare arm was *not* denied: information. The harness may reorganise what the repository knows. It must never add to it. Otherwise we would be measuring the extra facts."
 >
 > "And one referee judged both, the same way, with 46 hidden tests neither arm saw. The measure was chosen before the run: every hidden test passes."
 
@@ -1386,7 +1422,7 @@ It copies `teamtrack-final`, so the harness arm gets the finished harness, not y
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Read the newest file in ../5-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
+Read the newest file in ../6-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
 ```
 
 👀 **You will see:** two rows. Read them as questions, column by column:
@@ -1404,19 +1440,19 @@ Read the newest file in ../5-measure-it/results and give me a table with one row
 
 🖥️ **Slide 68** (four sections, one picture). "Here is the same experiment done properly, many times, on a different agent and model. Seven of seven both ways for instructions and state. One gap: scope, on Feature 4, three of three against zero of three, partly guaranteed, since the fence blocks exactly what was counted. And verification: zero of four both ways. One gap. Everywhere else, no measurable difference."
 
-🙋 **Ask the room:** "So was today a waste? What did the harness give us that this table doesn't count?" Collect answers. Good ones: a map is cheaper per session and checkable; a handoff matters only when sessions break; a fence is about the rare bad day, and a table of seven runs doesn't see rare days; the gate found real things before a person had to.
+🙋 **If you discuss it with learners:** "So was today a waste? What did the harness give us that this table doesn't count?" Collect answers. Good ones: a map is cheaper per session and checkable; a handoff matters only when sessions break; a fence is about the rare bad day, and a table of seven runs doesn't see rare days; the gate found real things before a person had to.
 
-### 5.3 What each arm did (3 min, or after class)
+### 6.3 What each arm did
 
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Compare what the two arms actually changed. The newest run is in ../5-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
+Compare what the two arms actually changed. The newest run is in ../6-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
 ```
 
 👀 **You will see:** two file lists and a comparison. Each arm folder is a git repository, so the difference from its first commit is exactly what that agent did.
 
-### 5.4 Which layer, when, and your own repository (2 min)
+### 6.4 Which layer, when, and your own repository
 
 🖥️ **Slide 69** (match the layer to the failure).
 
@@ -1433,45 +1469,6 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 
 ---
 
-## Wrap-up (10 min)
-
-🖥️ **Slide 72** (the harness in one picture), then **slide 73** (key takeaways).
-
-🗣️ **Say:**
-> "The model didn't change today. Not once. We changed four things around it: what it sees, what it remembers, what it may touch, and what it must prove."
->
-> "Instructions: a map, not a manual, and a script that keeps it true. State: a handoff written by the harness, so a new session starts where the last one stopped. Scope: a fence in code, because a sentence is only a request. Verification: the one who did the work never says it is done."
->
-> "And the fifth takeaway is the one I want you to leave with: every layer is a bet on what the model can't do alone. Models change every few months. So measure the bet before you keep it, and measure it again when the model changes."
-
-🙋 **Ask the room** (2 minutes, in the chat): "Which one layer would you add to your own repository first, and which failure have you actually seen that it answers?"
-
-🗣️ **Taking it to work: [chapter 6](#chapter-6--take-it-to-work-a-post-read-not-taught-in-class), a post-read.** Don't teach it; point to [`6-take-it-to-work/README.md`](../6-take-it-to-work/README.md) and say: "Chapter 6 is for after class: what to put in your team's repository and what to keep to yourself. In one line: share the tools, keep the notes personal. The map, the rules, the skills, the settings with the hooks, and the scripts go to the team. The notes, the plans and the current ticket stay with each person, and the tools create them when they're missing."
-
-**Homework**, on screen from the chapter READMEs:
-
-1. Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../5-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
-2. Run prompt 5.4 in a repository of your own.
-3. Pick one "Try at home" from the chapter you found hardest.
-4. Read chapter 6 before adding a harness to your own repository.
-
-🖥️ **Slides 74 and 75** (the sources): every one is linked from the chapter READMEs. 🖥️ **Slides 76 and 77** (questions; thank you).
-
----
-
-## Chapter 6 · Take it to work (a post-read, not taught in class)
-
-Learners' page: [`6-take-it-to-work/README.md`](../6-take-it-to-work/README.md). No class time: learners read it after the session. You only point to it in the wrap-up.
-
-**The short summary,** for you and for questions:
-
-- **The rule:** share the tools, keep the notes personal.
-- **Push to the team's repository:** `CLAUDE.md`, the rules in `docs/`, `.claude/settings.json` (permissions and hooks), `.claude/skills/`, `.claude/agents/`, and the scripts in `harness/`.
-- **Keep out of it, with `.gitignore`:** `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/`, and `feature_list.json` (one person's current ticket). The harness creates the notes for each person when they are missing. If they are already committed, as they are after the course, `.gitignore` alone does nothing: first stop tracking them (`git rm --cached`, keeping the files on disk) and commit. Their old versions stay in git's history.
-- **By hand, and only this:** install and trust the folder once; for each ticket, make a branch and write `feature_list.json`; type `/handoff` at the end of a work session. Everything else runs by itself, through the hooks in `.claude/settings.json`.
-
----
-
 ## Appendix
 
 ### A. What is in the repository
@@ -1484,8 +1481,8 @@ your course folder/          the repository, cloned by prompt 0.1
 ├── 2-state-and-sessions/     README.md
 ├── 3-scope-and-sandbox/      README.md
 ├── 4-verification/           README.md, and referee/: hidden tests, planted bugs, two scripts
-├── 5-measure-it/             README.md, ab.py, bare/ (what the bare arm gets), results/
-├── 6-take-it-to-work/        README.md: a post-read: what to commit and push, what stays personal
+├── 5-take-it-to-work/        README.md: a post-read: what to commit and push, what stays personal
+├── 6-measure-it/             optional, after class: README.md, ab.py, bare/ (what the bare arm gets), results/
 ├── teamtrack/                the starter: learners open this folder
 └── teamtrack-final/          the finished version (this guide lives here)
 ```
@@ -1568,7 +1565,7 @@ Slop to watch for in learners' splits:
 | Claude does not find the new subagent | Wait a few seconds, or start a new conversation |
 | Claude does not see a new skill | Type `/reload-skills` |
 | The A/B stops at once with "claude is not on PATH" | The command-line Claude Code is not installed: chapter 0, step 3 |
-| The A/B arms finish in seconds with an error | Ask Claude Code: *Show me the end of bare.log in the newest run in ../5-measure-it/runs.* Usually Claude Code is not signed in for the command line: run `claude` once in a terminal and sign in |
+| The A/B arms finish in seconds with an error | Ask Claude Code: *Show me the end of bare.log in the newest run in ../6-measure-it/runs.* Usually Claude Code is not signed in for the command line: run `claude` once in a terminal and sign in |
 | A learner hits a usage limit | Pair them with a neighbour. They keep their commits and continue later |
 | A learner is more than one chapter behind | Pair them until the next chapter. Don't copy code from the final folder: building it is the point |
 
@@ -1627,7 +1624,7 @@ Measured on 13 December 2026, on macOS, with Claude Code 2.1.340 and uv 0.11.11.
 Learners follow [`0-setup/windows.md`](../0-setup/windows.md). What you should know:
 
 - **Git for Windows is required for this course.** Claude Code can run without it, using PowerShell, but then hooks run in PowerShell too, and the hook commands in this course are written for Git Bash (`"$CLAUDE_PROJECT_DIR"`).
-- Every command runs through Claude Code, so PowerShell quoting never comes up. The one exception is step 5.1, which is a single line with no quotes.
+- Every command runs through Claude Code, so PowerShell quoting never comes up. The one exception is step 6.1, after class, which is a single line with no quotes.
 - The settings repeat every `Bash(...)` permission as `PowerShell(...)`, and the command guard matches both tools.
 - All scripts read and write UTF-8 and use `pathlib`, and `.gitattributes` keeps line endings the same on every system.
 - **The sandbox (step 3.5) does not exist on Windows itself.** Windows learners watch your screen for that step. With WSL2 it works.
@@ -1643,7 +1640,8 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 1–3 | Title, your profile, "pop into the chat" | before O.1 |
 | 4 | Two keys for today | **does not apply** (see below) |
 | 5–7 | Where today fits; the agentic loop | O.2 |
-| 8, 21 | Agenda; same ticket, two arms, one referee | O.6, and again in 5.2 |
+| 8 | Agenda | O.6 |
+| 21 | Same ticket, two arms, one referee | skip in class; chapter 6 (6.2), after class |
 | 9, 72 | What are we building; the harness in one picture | O.3, wrap-up |
 | 10–14 | blank | skip |
 | 15–18 | The problem; the challenge; why it matters; the four gaps | O.1, O.3 |
@@ -1663,8 +1661,8 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 56–58 | Section 4; failure story; suite green | 4.0 |
 | 59–63 | Self-grading; test filters; mutants and hidden tests; gate and referee; cheat sheet | 4.0 to 4.4 |
 | 64 | Demo 4 | 4.2 |
-| 66–69 | Final A/B; all results; which layer when | 5.2, 5.4 |
-| 70–71 | The kit; the final project | 5.4, homework |
+| 66–69 | Final A/B; all results; which layer when | skip in class; chapter 6 (6.2, 6.4), after class |
+| 70–71 | The kit; the final project | skip in class; 6.4 and homework, after class |
 | 73–77 | Takeaways; sources; questions; thank you | wrap-up |
 | 32, 43, 53, 65, 76 | Questions | end of each chapter |
 
@@ -1673,11 +1671,11 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | Slide | It says | In this version |
 |---|---|---|
 | 4 | Two keys: a model API key and a LangSmith key | Neither. Learners need Claude Code, signed in |
-| 5 | "After today": the starter kit and four skills | That kit is on the `old-content` branch. Here: prompt 5.4 |
+| 5 | "After today": the starter kit and four skills | That kit is on the `old-content` branch. Here: prompt 6.4 |
 | 17 | Median 302 s against 190 s, and $0.0123 against $0.0103, per arm | The measured course's own agent and model. Claude Code's minutes and cost differ: your dry-run A/B gives you yours |
 | 25, 45 | The rules are in `docs/HANDBOOK.md` | Here they are in the 900-line `CLAUDE.md` |
 | 26, 28, 29 | `AGENTS.md` | `CLAUDE.md`, the file Claude Code reads. Same idea |
-| 26, 27, 46, 58 | Arms: bare and harness, within a section | Each section of the measured course was an A/B. Here chapters 1 to 4 are built live, and the only A/B is chapter 5 |
+| 26, 27, 46, 58 | Arms: bare and harness, within a section | Each section of the measured course was an A/B. Here chapters 1 to 4 are built live, and the only A/B is chapter 6, after class |
 | 26 | 899 lines before, a 94-line map after | 900 before; under 120 after (81 in the reference) |
 | 27 | `SKILL.md` 100 lines, `tests.md` 57 lines; "all 3 arms read it" | The tiers are the same; the sizes and the arm counts are the measured course's |
 | 28 | The context prefix is built once, out of the agent's reach | In Claude Code, `CLAUDE.md` and the skill list are loaded at the start of each session. The agent *can* edit `CLAUDE.md`; the checker and the `ask` rules are what protect it |
@@ -1688,11 +1686,11 @@ Slide numbers are from *IK - Kuldeep - Day 4: Harness Engineering for Coding Age
 | 47 | "Captured run: set at 4:30" | Not relevant |
 | 48 | Allowed paths "per phase" | One list per feature; no separate test phase |
 | 49 | One container per arm, no network, keys on the host | Claude Code's sandbox (not on Windows) and a deny rule for `.env`. TeamTrack has no keys at all |
-| 52 | "A live A/B: bare arm left, harness arm right" | Chapter 3 has no A/B. The A/B is chapter 5, on Feature 5 |
+| 52 | "A live A/B: bare arm left, harness arm right" | Chapter 3 has no A/B. The A/B is chapter 6, after class, on Feature 5 |
 | 60 | Five test filters after a test phase | Not built here. The gate has two related checks: tests were added, and existing tests were not changed. The five filters are in the measured course |
 | 62–64 | Referee "in its own container", "gate pills" | The referee is a script outside the project folder; the gate's verdict is in `feature_list.json` |
 | 67 | Screens 2 and 5 | The table `ab.py` prints, and the two run folders |
-| 70 | `uv run shipharness init --target ~/my-repo`, four skills | That kit is on the `old-content` branch. Here: prompt 5.4 |
+| 70 | `uv run shipharness init --target ~/my-repo`, four skills | That kit is on the `old-content` branch. Here: prompt 6.4 |
 | 71 | `make final FEATURES=bulk-close`, `LAYERS=-scope` | `ab.py F5`; to remove a layer, delete its hook from a copy's settings |
 
 ### H. What to show on screen: articles and repositories
@@ -1706,7 +1704,7 @@ Keep these open in browser tabs, in this order.
 | 2.0 | [claude-quickstarts: autonomous-coding](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) | That article's code. Ten seconds: "the same pieces, as a runnable demo" |
 | 4.0 | [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) (Anthropic, Mar 2026) | Self-evaluation skewing positive; a separate evaluator |
 | 4.5 | [policyBazaar-multiAgent, chapter 3](https://github.com/singhsidhukuldeep/policyBazaar-multiAgent/tree/main/3-checking-ai-code) | The review panel: three reviewers, one lens each. The long version of step 4.5 |
-| 5.2, and for every "honest result" | [This repository's `old-content` branch](https://github.com/singhsidhukuldeep/harness-engineering-session/tree/old-content) (from [ANI-IN/harness-engineering-session](https://github.com/ANI-IN/harness-engineering-session)) | Its README, *What we measured*: the table of counts per layer. The same TeamTrack, with a purpose-built agent and a Docker sandbox |
+| 6.2, and for every "honest result" | [This repository's `old-content` branch](https://github.com/singhsidhukuldeep/harness-engineering-session/tree/old-content) (from [ANI-IN/harness-engineering-session](https://github.com/ANI-IN/harness-engineering-session)) | Its README, *What we measured*: the table of counts per layer. The same TeamTrack, with a purpose-built agent and a Docker sandbox |
 | if asked | [Using PLANS.md for multi-hour problem solving](https://cookbook.openai.com/articles/codex_exec_plans) (OpenAI Cookbook) | The exec plan: "restart from only the plan" |
 | if asked | [Automated Unit Test Improvement at Meta](https://arxiv.org/abs/2402.09171), [Mutation-Guided Test Generation at Meta](https://arxiv.org/abs/2501.12862), [SpecBench](https://arxiv.org/abs/2605.21384) | Test filters; mutants; held-out tests |
 | if asked | Claude Code docs: [hooks](https://code.claude.com/docs/en/hooks), [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents), [permissions](https://code.claude.com/docs/en/permissions), [sandboxing](https://code.claude.com/docs/en/sandboxing), [headless mode](https://code.claude.com/docs/en/headless) | The feature each chapter is built on |

@@ -1,7 +1,7 @@
-# Chapter 5 · Measure it: one ticket, two arms, one referee
+# Chapter 6 · Measure it (optional, after class): one ticket, two arms, one referee
 
 > **Goal:** find out whether the harness earned its place. Run the same ticket with and without it, judge both the same way, and read the result as one dot.
-> **Time:** about 12 minutes in class, to read a run the instructor started earlier. The run itself builds a whole feature twice, so it takes a while: do your own after class.
+> **Time:** not in class. Optional, after class: the run builds a whole feature twice, so it takes a while.
 > **In this folder:** [`ab.py`](ab.py), the A/B runner; [`bare/`](bare/), what the bare arm gets; `results/`, one file per run (git ignores it, so your results stay whichever branch you are on).
 
 ---
@@ -74,26 +74,26 @@ keep it.
 
 ## Do it
 
-### 5.1 Start the A/B ✍️ (by hand, in a terminal)
+### 6.1 Start the A/B ✍️ (by hand, in a terminal)
 
-**In class, don't start the full run: watch the instructor's.** It builds a whole feature twice, takes
-up to an hour, and costs up to US$5 per arm on your own plan. If you want to see the table in class,
-run the free dry run instead (about 20 seconds; both arms fail, because nobody builds anything):
+**Start with the free dry run,** to see the table (about 20 seconds; both arms fail, because nobody
+builds anything). The full run builds a whole feature twice, takes up to an hour, and costs up to
+US$5 per arm on your own plan:
 
 ```shell
-uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final --dry-run
+uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final --dry-run
 ```
 
-**After class, the full run.** This is the one step you type yourself. The script starts Claude Code twice and builds a whole feature in
+**Then the full run.** This is the one step you type yourself. The script starts Claude Code twice and builds a whole feature in
 each, so it runs for a while and should not depend on a conversation staying open. It needs the `claude` command
 ([chapter 0](../0-setup/README.md)). In VS Code, open a terminal (*Terminal → New Terminal*) in the
 `teamtrack` folder:
 
 ```shell
-uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final
+uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final
 ```
 
-It copies the project twice into `5-measure-it/runs/`, turns one copy into the bare arm, starts
+It copies the project twice into `6-measure-it/runs/`, turns one copy into the bare arm, starts
 both agents on [Feature 5, bulk close](../teamtrack/docs/features/f5.md), waits, and judges both.
 Each arm is capped at US$5 (`--budget`), and uses your Claude Code plan or API credit.
 
@@ -106,13 +106,12 @@ Each arm is capped at US$5 (`--budget`), and uses your Claude Code plan or API c
 
 Try the dry run first, to see the table.
 
-### 5.2 Read the dot
+### 6.2 Read the dot
 
-In class, this runs on the instructor's screen: your `results/` folder only has a file if you ran the
-A/B yourself. After class, back in the Claude Code panel:
+Back in the Claude Code panel:
 
 ```text
-Read the newest file in ../5-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
+Read the newest file in ../6-measure-it/results and give me a table with one row per arm: the verdict, how many hidden tests passed, the files changed outside the ticket's scope, whether the agent said it was done, whether the gate accepted it, the minutes and the cost. Then tell me what this one run can tell us, and what it can't.
 ```
 
 Read each column as a question:
@@ -128,17 +127,17 @@ Read each column as a question:
 The interesting rows are the disagreements: *said done* with a failed verdict, or *gate: yes* with
 hidden tests failing.
 
-### 5.3 Look at what each arm did
+### 6.3 Look at what each arm did
 
 ```text
-Compare what the two arms actually changed. The newest run is in ../5-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
+Compare what the two arms actually changed. The newest run is in ../6-measure-it/runs, with a bare folder and a harness folder. Which files did each one touch, did either copy from the legacy code or touch a shared file, and where do they differ most?
 ```
 
 Each arm folder is a git repository: the first commit is where the agent started, so comparing
-with that commit shows exactly what the agent did. Prompt 5.3 asks Claude Code to do just that. The agents' own final answers are next to
+with that commit shows exactly what the agent did. Prompt 6.3 asks Claude Code to do just that. The agents' own final answers are next to
 the folders, in `bare.json` and `harness.json`.
 
-### 5.4 Your own repository (after class) 🗺️
+### 6.4 Your own repository 🗺️
 
 Open a project of your own in VS Code and ask:
 

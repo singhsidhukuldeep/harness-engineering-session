@@ -132,6 +132,12 @@ This is a fresh conversation, right? If you can see anything I said before this,
 ```
 
 Watch the end of Claude's answer. The gate needs a few seconds for its checks. Either you see
+If Claude ends by offering to fix or commit something, say no (commits happen in 4.6) and send:
+
+```text
+Don't change anything yet. Show me feature_list.json and the gate's last verdict.
+```
+
 `Stop hook feedback: Not accepted: …` and Claude goes back to work without being asked, or the gate
 accepts silently, or Claude says Feature 4 already passes: the gate accepted at the end of 4.1, as
 soon as its hook was in place. If nothing happens at all and `passes` stays false, first check the folder:

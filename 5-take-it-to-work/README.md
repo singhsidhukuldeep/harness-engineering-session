@@ -1,4 +1,4 @@
-# Chapter 6 · Take it to work (a post-read)
+# Chapter 5 · Take it to work (a post-read)
 
 > **Goal:** know what to put in your team's repository, what to keep to yourself, and what runs by
 > itself once the harness is there.

@@ -15,8 +15,8 @@ hand. You tell Claude Code what to build, and you check what it built.
 | nothing checks which files the agent changes | **Scope and sandbox**: allowed paths, enforced by code | 3 |
 | the agent says "done" and grades its own work | **Verification**: a gate, hidden tests, planted bugs | 4 |
 
-Then, in chapter 5, you measure whether the harness earned its place: the same ticket, with and
-without it.
+After class, chapter 5 says how to take the harness to work, and chapter 6, optional, measures
+whether it earned its place: the same ticket, with and without it.
 
 ## What is in each folder
 
@@ -27,8 +27,8 @@ without it.
 | [`2-state-and-sessions/`](2-state-and-sessions/README.md) | Progress, an exec plan, a handoff, and hooks that load them. Build Feature 2 across two sessions |
 | [`3-scope-and-sandbox/`](3-scope-and-sandbox/README.md) | One feature at a time, allowed paths checked on every tool call, the sandbox. Build Feature 4 inside its scope |
 | [`4-verification/`](4-verification/README.md) | A gate on "done", a referee with hidden tests, planted bugs, an independent reviewer |
-| [`5-measure-it/`](5-measure-it/README.md) | One A/B: a bare arm against the harness arm, judged the same way |
-| [`6-take-it-to-work/`](6-take-it-to-work/README.md) | **After class, a post-read.** What to commit and push to your team's repository, what to keep to yourself, and what runs by itself |
+| [`5-take-it-to-work/`](5-take-it-to-work/README.md) | **After class, a post-read.** What to commit and push to your team's repository, what to keep to yourself, and what runs by itself |
+| [`6-measure-it/`](6-measure-it/README.md) | **After class, optional.** One A/B: a bare arm against the harness arm, judged the same way |
 | [`teamtrack/`](teamtrack/README.md) | **The codebase you work in.** Open this folder in VS Code |
 | [`teamtrack-final/`](teamtrack-final/README.md) | The finished version, to read and compare with. Don't work in it, and don't copy from it |
 
@@ -70,8 +70,8 @@ this: if you're still in the outer folder, Claude stops and tells you.
 
 - **Every step is a prompt for Claude Code.** Copy the box into the Claude Code panel. The prompts
   are written the way you would say them: they say what you want and why, and leave the commands to
-  Claude. Claude runs the commands, so you never type one. There is one exception, in chapter 5: the A/B is started by hand in
-  a terminal, because it runs Claude Code twice for many minutes. In class, only the instructor runs it.
+  Claude. Claude runs the commands, so you never type one. There is one exception, in chapter 6, after class: the A/B is started by
+  hand in a terminal, because it runs Claude Code twice for many minutes.
 - 🗺️ means **Plan mode**. Those prompts start with `/plan`, which switches Claude Code to Plan mode
   as you send them: Claude can read and think, but it can't change a file. Plan mode ends with a
   question. Approve the plan and Claude starts building (in Auto mode, choose **Yes, and use auto mode**,
@@ -97,7 +97,7 @@ this: if you're still in the outer folder, Claude stops and tells you.
 - **Commit, but don't push.** Everything you build, the harness files, `progress.md`,
   `session-handoff.md` and the plans included, is committed like code, on today's branch, and stays
   on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work: share the tools, keep the notes
-  personal. [Chapter 6](6-take-it-to-work/README.md), a post-read, says exactly what that means.)
+  personal. [Chapter 5](5-take-it-to-work/README.md), a post-read, says exactly what that means.)
 
 | Ask Claude Code | It runs |
 |---|---|

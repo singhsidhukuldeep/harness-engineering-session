@@ -3,13 +3,13 @@
 Usage, from the TeamTrack folder you work in (it builds a whole feature twice, so it takes a
 while, and it uses your Claude Code plan or API credit for both):
 
-    uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final
-    uv run python ../5-measure-it/ab.py F5 --project . --budget 5 --model sonnet
-    uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final --dry-run
+    uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final
+    uv run python ../6-measure-it/ab.py F5 --project . --budget 5 --model sonnet
+    uv run python ../6-measure-it/ab.py F5 --project ../teamtrack-final --dry-run
 
 What it does:
 
-1. Makes two copies of the project in 5-measure-it/runs/<time>-<feature>/, each its own git
+1. Makes two copies of the project in 6-measure-it/runs/<time>-<feature>/, each its own git
    repository with its own environment:
    - bare: the ticket and the code, with the team's original 900-line CLAUDE.md (every fact the
      harness has, in one file) and the starter's settings. No map, no docs split, no skills, no
@@ -21,7 +21,7 @@ What it does:
 3. Judges both the same way, outside the agents' folders: the referee's hidden tests, the visible
    tests, the migration heads, which files changed outside the ticket's scope, and whether the
    agent said it was done. Then it prints one row per arm and saves the result in
-   5-measure-it/results/.
+   6-measure-it/results/.
 
 --dry-run skips step 2, so you can check the setup and the judging for free: both arms fail the
 hidden tests, because nobody built the feature.

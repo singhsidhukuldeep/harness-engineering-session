@@ -17,7 +17,7 @@ Follow the page for your computer, then come back here: the course itself comes 
 |---|---|
 | **VS Code** | The editor. You watch files change in it; you don't type code in it |
 | **Claude Code** (VS Code extension) | The coding agent. Every step of the course is a prompt you give it |
-| **Claude Code** (command line) | Only chapter 5 needs it: the A/B starts Claude Code from a script |
+| **Claude Code** (command line) | Only chapter 6, after class, needs it: the A/B starts Claude Code from a script |
 | **Git** | Keeps every chapter's work as a commit. On Windows it also brings Git Bash, which Claude Code uses to run commands and hooks |
 | **uv** | Installs Python 3.12 and every library into the project's own `.venv`, the same on every machine. `uv run <command>` runs a command inside it, so you never activate anything |
 
@@ -43,7 +43,7 @@ Before we change anything: if the course isn't in this folder yet, clone it from
 ```
 
 In Manual mode Claude asks before each command: allow them. In Auto mode they just run. You should
-see the course arrive directly in the folder you opened (`0-setup` to `5-measure-it`, `teamtrack`,
+see the course arrive directly in the folder you opened (`0-setup` to `6-measure-it`, `teamtrack`,
 `teamtrack-final`), not in a new folder inside it, and Claude on a new branch named with the date,
 like `2026-12-15` (Claude may add a word, as in `session-2026-12-15`). VS Code shows the branch name
 at the bottom left. Everything you build goes on that branch, and stays on your laptop: commit,
