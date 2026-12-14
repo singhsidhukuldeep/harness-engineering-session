@@ -97,9 +97,9 @@ this: if you're still in the outer folder, Claude stops and tells you.
   `session-handoff.md` and the plans included, is committed like code, on today's branch, and stays
   on your laptop. The course repository on GitHub is the instructor's: don't push to it. (At work,
   the rule is: share the tools, keep the notes personal. Push the tools: the scripts in `harness/`,
-  the hooks in `.claude/settings.json`, the skill and the map. Keep the notes out of the shared
-  repository with `.gitignore`: `session-handoff.md`, `progress.md` and the plans in
-  `docs/exec-plans/`. The tools create the notes for each person: at the start of a conversation, the
+  the hooks in `.claude/settings.json`, the skill and the map. Keep the notes, and `feature_list.json`, out of the shared
+  repository with `.gitignore`: `session-handoff.md`, `progress.md`, the plans in
+  `docs/exec-plans/`, and `feature_list.json`. The tools create the notes for each person: at the start of a conversation, the
   start-of-session script makes both notes, empty and labelled, when they are missing.)
 
 | Ask Claude Code | It runs |
@@ -153,16 +153,17 @@ The rule: share the tools, keep the notes personal.
 | The skills and the reviewer | `.claude/skills/`, `.claude/agents/` | **Yes** | Team how-tos |
 | The settings: permissions and hooks | `.claude/settings.json` | **Yes** | That's what makes the hooks run for everyone |
 | The scripts | `harness/` | **Yes** | The tools themselves |
-| The feature's scope and result | `feature_list.json` | **On the feature's branch**, with that ticket's code | It's that ticket's allowed files and its "passes" |
-| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/` | **No**: add them to `.gitignore` | One person's working memory; the tools create them for each person |
+| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/` | **No**: list them in `.gitignore` | One person's working memory; the start-of-session script creates them when missing |
+| What I'm working on now | `feature_list.json` | **No**: list it in `.gitignore` | One person's current ticket and its allowed files; two people on two tickets would fight over one shared file |
 | Personal settings, scratch files | `.claude/settings.local.json`, `.harness/` | **No** (already ignored) | Personal |
 
-How someone uses it at work:
+What a developer does by hand, and only this:
 
-1. **Once, for the team:** someone adds the tools to the repository and pushes them.
-2. **Each developer:** pulls, opens the project in Claude Code, and trusts the folder. The hooks load by themselves.
-3. **For each ticket:** make a branch; write the ticket's allowed files into `feature_list.json` yourself (the scope guard won't let Claude); plan and build with Claude; when Claude says "done", the gate checks.
-4. **At the end of a work session:** `/handoff`. Next morning, a new conversation picks up from your own notes.
+1. **Once per laptop:** install Claude Code and uv (and Git for Windows on Windows), clone the repository, open it in VS Code, and say yes to "trust this folder".
+2. **For each ticket:** make a branch, and write `feature_list.json` yourself: the ticket, the files it may change, the current commit as its base, and `passes: false`. Claude can't: the scope guard refuses every edit to that file.
+3. **At the end of a work session:** type `/handoff`.
+
+Everything else is automatic. When a conversation starts, Claude Code reads `.claude/settings.json` and runs the hooks listed there: the start-of-session script (creates missing notes, then shows the state), the scope guard before every edit, the command guard around every shell command, the gate every time Claude finishes an answer, and `handoff.py` when a conversation ends. The tools are updated like code: edit, review, push; everyone else gets them when they pull, and starts a new conversation so new hooks load.
 ## Where this comes from
 
 The four layers, and most of the ideas inside them, come from three articles. Each chapter links

@@ -1343,16 +1343,17 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 | The skills and the reviewer | `.claude/skills/`, `.claude/agents/` | **Yes** | Team how-tos |
 | The settings: permissions and hooks | `.claude/settings.json` | **Yes** | That's what makes the hooks run for everyone |
 | The scripts | `harness/` | **Yes** | The tools themselves |
-| The feature's scope and result | `feature_list.json` | **On the feature's branch**, with that ticket's code | It's that ticket's allowed files and its "passes" |
-| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/` | **No**: add them to `.gitignore` | One person's working memory; the tools create them for each person |
+| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/active/` and `done/` | **No**: list them in `.gitignore` | One person's working memory; the start-of-session script creates them when missing |
+| What I'm working on now | `feature_list.json` | **No**: list it in `.gitignore` | One person's current ticket and its allowed files; two people on two tickets would fight over one shared file |
 | Personal settings, scratch files | `.claude/settings.local.json`, `.harness/` | **No** (already ignored) | Personal |
 
-How someone uses it at work:
+What a developer does by hand, and only this:
 
-1. **Once, for the team:** someone adds the tools to the repository and pushes them.
-2. **Each developer:** pulls, opens the project in Claude Code, and trusts the folder. The hooks load by themselves.
-3. **For each ticket:** make a branch; write the ticket's allowed files into `feature_list.json` yourself (the scope guard won't let Claude); plan and build with Claude; when Claude says "done", the gate checks.
-4. **At the end of a work session:** `/handoff`. Next morning, a new conversation picks up from your own notes.
+1. **Once per laptop:** install Claude Code and uv (and Git for Windows on Windows), clone the repository, open it in VS Code, and say yes to "trust this folder".
+2. **For each ticket:** make a branch, and write `feature_list.json` yourself: the ticket, the files it may change, the current commit as its base, and `passes: false`. Claude can't: the scope guard refuses every edit to that file.
+3. **At the end of a work session:** type `/handoff`.
+
+Everything else is automatic. When a conversation starts, Claude Code reads `.claude/settings.json` and runs the hooks listed there: the start-of-session script (creates missing notes, then shows the state), the scope guard before every edit, the command guard around every shell command, the gate every time Claude finishes an answer, and `handoff.py` when a conversation ends. The tools are updated like code: edit, review, push; everyone else gets them when they pull, and starts a new conversation so new hooks load.
 
 **Homework**, on screen from the chapter READMEs:
 
@@ -1479,7 +1480,7 @@ Slop to watch for in learners' splits:
 - **"Does this work with Cursor, Codex or Copilot?"** The ideas do. The map is `AGENTS.md` there, and skills follow an open specification. Hooks and permission rules are specific to each tool.
 - **"Where are the traces? The slides mention LangSmith."** The measured course traced its own agent with LangSmith. Here the evidence is local: `.harness/scope-log.jsonl` (every block and revert), `.harness/gate-last.json` (the last verdict), `feature_list.json` (the evidence for a pass), and each A/B arm's `bare.json` and `harness.json` (cost, turns, the final answer).
 - **"How would this run in CI?"** `check_docs.py`, `init.py` and `gate.py --report` are plain commands: run them on every pull request. Keep the referee's tests in a place the agent's job can't read.
-- **"If `progress.md` and `session-handoff.md` are committed, whose session do they describe? Won't two people's clash?"** A session here is one Claude Code conversation, not a person: these files carry the state of the work from one conversation to the next, on the same branch. In class, everyone has their own clone and branch on their own laptop, and nothing is pushed, so nothing is shared. In a team, the rule is: share the tools, keep the notes personal. Push the tools (the scripts in `harness/`, the hooks in `.claude/settings.json`, the skill, the map): they contain nobody's session, and they say who writes which part. Keep the notes (`session-handoff.md`, `progress.md`, the plans in `docs/exec-plans/`) out of the shared repository with `.gitignore`. The tools create the notes for each person: at the start of a conversation, the start-of-session script (2.2) makes both notes, empty and labelled, when they are missing, so nobody starts from scratch.
+- **"If `progress.md` and `session-handoff.md` are committed, whose session do they describe? Won't two people's clash?"** A session here is one Claude Code conversation, not a person: these files carry the state of the work from one conversation to the next, on the same branch. In class, everyone has their own clone and branch on their own laptop, and nothing is pushed, so nothing is shared. In a team, the rule is: share the tools, keep the notes personal. Push the tools (the scripts in `harness/`, the hooks in `.claude/settings.json`, the skill, the map): they contain nobody's session, and they say who writes which part. Keep the notes (`session-handoff.md`, `progress.md`, the plans in `docs/exec-plans/`) and `feature_list.json`, which is one person's current ticket, out of the shared repository with `.gitignore`. The tools create the notes for each person: at the start of a conversation, the start-of-session script (2.2) makes both notes, empty and labelled, when they are missing, so nobody starts from scratch.
 
 ### E. Numbers measured on the reference build
 
