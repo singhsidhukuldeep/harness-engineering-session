@@ -367,7 +367,7 @@ Learners' page: [`1-instructions/README.md`](../1-instructions/README.md). 🖥�
 >
 > (This is a story of what can go wrong, not something that happened in this repo. In step 1.1 Claude finds that old function, and you show it.)
 >
-> "The rule against this is written down. It is on line 592 of `CLAUDE.md`, the team's rule file. So why not paste every rule into the prompt, or into `CLAUDE.md`? Three reasons: it crowds out the task, too much guidance becomes no guidance, and nobody can check a 900-line file with a script. The answer in the articles is five words: a map, not a manual."
+> "The rule against this is written down. It is on line 592 of `CLAUDE.md`, the team's rule file. So why not paste every rule into the prompt, or into `CLAUDE.md`? Three reasons: it crowds out the task, too much guidance becomes no guidance, and a 900-line file is hard to check, by a person or by a script. The answer in the articles is five words: a map, not a manual."
 
 👉 **Do:** show [Harness engineering](https://openai.com/index/harness-engineering/), the section *We made repository knowledge the system of record*. Read one sentence aloud: *"anything it can't access in-context while running effectively doesn't exist."*
 
@@ -578,7 +578,7 @@ Run the tests and the linter, and fix anything the linter finds. Then show me a 
 
 👀 **You will see:** more than 144 tests passing (the reference adds 18 for this feature); the linter, a tool called `ruff` that checks code style such as lines that are too long, clean or fixed; a test that searches as an Acme user and checks every result is Acme's, or Claude saying that no test does exactly that; and the `where(Issue.org_id == org_id)` line. If it says no test does exactly that, say: "Good: it told us. That is the kind of gap the referee is for."
 
-🗣️ **Say:** "Those are Claude's tests of Claude's code. Now a check Claude has never seen."
+🗣️ **Say:** "Those are Claude's tests of Claude's code. Now a check Claude has never seen. We don't build this one: it came with the course, ready-made, in the folder `4-verification`, outside our project. When a developer says 'done', it helps if someone else checks the work, with tests the developer didn't write. Some teams have QA or acceptance tests for that. Here, the course ships with such tests for each ticket, hidden from Claude: we call it the referee. At work, if you have tests like that, keep them away from the agent. If you don't, this is a reason to write some."
 
 📋 **PROMPT: copy into Claude Code**
 
@@ -629,7 +629,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 🗣️ **Say:**
 > "Feature 2: people can comment on issues. Comments need a new table in the database. Changing the database's structure is done with a small script called a migration, and migrations form a chain: each one builds on the one before. Session 1 writes the migration, then runs out of time halfway through the feature, without leaving a note. Session 2 starts with an empty memory. It doesn't see a finished comments feature, so it writes the migration again, building on the same old link. Now the chain has two ends, the database tool doesn't know which one to follow, and nobody can deploy until a person untangles it. That's house rule 7: one chain, one newest end. You saw it in the setup check: `0001_initial (head)`."
 >
-> "Everything session 2 needed was on disk. It didn't read it, because nothing told it to. Can't we just keep the old conversation? Claude Code can compact a conversation into a summary, and that helps. But a summary is a squeezed copy with gaps. The pattern that works is a planned stop: end on purpose, write the state down, start clean from what was written."
+> "Everything session 2 needed was on disk. It didn't read it, because nothing told it to. Can't we just keep the old conversation? Claude Code can compact a conversation into a summary, and that helps. But a summary is a squeezed copy with gaps. The pattern Anthropic recommends is a planned stop: end on purpose, write the state down, start clean from what was written."
 
 👉 **Do:** show [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Scroll to the list of what each session does first: read the progress file, read the git log, run `init.sh`. "This is Anthropic's recipe. We build it in the next ten minutes." Then show the [autonomous-coding quickstart](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding) for ten seconds: "And this is their code for it."
 
@@ -879,7 +879,7 @@ Show me the part of harness/scope_guard.py that decides whether an edit is allow
 
 ### 3.3 Commands too (3 min, recommended; cut second if late)
 
-🗣️ **Say:** "The guard checks Claude's file-editing tools. But a shell command, the kind Claude runs for the tests, can write files too, and nobody can tell from a command which files it will touch. So for commands we compare before and after."
+🗣️ **Say:** "The guard checks Claude's file-editing tools. But a shell command, the kind Claude runs for the tests, can write files too, and you often can't tell from a command which files it will touch. So for commands we compare before and after."
 
 📋 **PROMPT: copy into Claude Code**
 
