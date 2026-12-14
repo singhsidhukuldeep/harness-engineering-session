@@ -1282,7 +1282,7 @@ Learners' page: [`5-measure-it/README.md`](../5-measure-it/README.md). 🖥️ *
 uv run python ../5-measure-it/ab.py F5 --project ../teamtrack-final
 ```
 
-🗣️ **Say** (30 seconds, as you start it): "One thing before the break. I am starting an experiment and it will run while we work. The same ticket, Feature 5, twice. Once with everything we are building today. Once with none of it. Each of the two runs is called an arm. I'll explain when we read the result."
+🗣️ **Say** (30 seconds, as you start it): "One thing before the break. I am starting an experiment and it will run while we work. The same ticket twice: Feature 5, which closes all the finished issues in a project with one request. Once with everything we are building today. Once with none of it. Each of the two runs is called an arm. I'll explain when we read the result."
 
 👀 **You will see:** `A/B F5: preparing two copies …`, then `Running both arms at the same time`. Leave the terminal alone. It prints one line when each arm finishes, then a table.
 
