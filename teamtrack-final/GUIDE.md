@@ -665,17 +665,20 @@ Claude Code remembers nothing between conversations, so let's give the next sess
 
 👀 **You will see:** one line from `init.py` that says OK and names the one migration head, `0001_initial` (the reference prints `init: OK: one migration head (0001_initial); …`), and a machine summary that lists the two commits from chapter 1.
 
-🗣️ **Explain what was just made** (about two minutes), pointing at each file in the file list. Each learner's wording differs; the parts below are always there, because the prompt asked for them. Only the two scripts live in `harness/`; `progress.md` and `session-handoff.md` sit in the `teamtrack` folder itself, and the plans in `docs/exec-plans/`. All of them get committed with the chapter and stay on the laptop.
+🗣️ **Explain what was just made** (one minute), with a picture everyone knows: a shift change. Point at each file in the file list as you go.
 
-1. **`progress.md`, the project's to-do list.** Four sections: **Done** (from chapter 1: the map, the docs, the skill and the checker, then Feature 1), **In progress**, **Next** (the coming tickets), and a **Session log** at the bottom, one line per run of `handoff.py` (what goes in the line is Claude's choice; for example the time, the branch, the commit, how many files are uncommitted, the migration head). Claude edits the first three; `handoff.py` only adds log lines.
-2. **`session-handoff.md`, the note one conversation leaves for the next.** Two parts. The **machine summary**, which only `handoff.py` writes, from git: the time, the last five commits, the files changed but not committed, the migration heads. The **notes**, which Claude writes in its own words. At this point they are whatever Claude chose to write; from 2.2 the `/handoff` skill makes them three: what it was doing, what's left, what to watch out for. Neither writes the other's part.
-3. **`docs/exec-plans/`, a folder for one written plan per feature,** with `active/` and `done/` inside (they may hold empty placeholder files, so git keeps the empty folders) and a short README. The README says a plan holds five things: the goal, the steps, the decisions, the surprises, and where to restart. No plan exists yet: Feature 2's is written in 2.4.
-4. **`harness/init.py`, a health check: can anyone work on this project right now?** In order, stopping at the first failure: exactly one migration head; all migrations run on a fresh, empty database; the app starts. It prints one line: `OK`, or `FAILED:` and the reason.
-5. **`harness/handoff.py`, the fact writer.** It rewrites only the machine summary in `session-handoff.md`, from git, and adds one line to the session log in `progress.md`. It never touches Claude's notes.
+| File | Think of it as | What's inside |
+|---|---|---|
+| `progress.md` | The whiteboard on the wall | Three lists: **Done**, **In progress**, **Next**. At the bottom, a log: one line each time the facts are printed |
+| `session-handoff.md` | The handover note | **Top half:** facts, printed by a script from git (recent commits, changes not committed yet). **Bottom half:** Claude's own notes for the next shift |
+| `docs/exec-plans/` | The job folder | One plan per feature. Empty for now: the first plan is written in 2.4 |
+| `harness/init.py` | The safety check before work starts | Checks the project works. Prints `OK`, or `FAILED` and why |
+| `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note, and adds the line to the log |
 
-**Who runs the two scripts:** now, Claude, because the prompt said "run both". From 2.2, hooks run them by themselves: when a conversation starts, the state and `init.py`'s line are put in front of Claude; when a conversation ends or is compacted, `handoff.py` runs.
+🗣️ **Say:**
+> "Claude forgets everything between conversations, like a new worker starting a new shift. So the old shift leaves notes. A whiteboard: done, doing, next. A handover note: the top half is facts a script prints from git, so they're there even if Claude is cut off mid-sentence; the bottom half is Claude's own notes. A folder with the plan for each feature. And a safety check that has to say OK before anyone starts work. Right now Claude ran the two scripts because we asked. In the next step we make them run by themselves."
 
-**If someone asks why the machine summary lists commits that aren't theirs:** git history belongs to the whole course folder, so the course's own latest commits appear under the learner's two. Harmless.
+**For you, if asked:** the safety check means exactly one migration head, the migrations run on a fresh empty database, and the app starts. The scripts live in `harness/`, the two notes in the `teamtrack` folder itself, the plans in `docs/exec-plans/`; all are committed with the chapter and stay on the laptop. If the handover note lists commits that aren't the learner's: git history belongs to the whole course folder, so the course's own latest commits show up too.
 
 ⏳ **While it works (a minute or two):** in the `teamtrack-final` window:
 

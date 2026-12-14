@@ -81,30 +81,19 @@ You should see one line from `init.py` that says OK and names the one migration 
 `0001_initial`, and a machine summary that lists
 your two commits from chapter 1.
 
-What was just made. Your wording will differ; these parts are always there, because the prompt asked
-for them. Only the two scripts live in `harness/`; `progress.md` and `session-handoff.md` sit in the
-`teamtrack` folder itself, and the plans in `docs/exec-plans/`. All of them get committed with the
-chapter, like code, and stay on your laptop: don't push.
+What was just made. Think of a shift change: Claude forgets everything between conversations, like
+a new worker starting a new shift, so the old shift leaves notes.
 
-1. **`progress.md`, the project's to-do list.** Four sections: **Done**, **In progress**, **Next**,
-   and a **Session log** at the bottom, one line per run of `handoff.py` (what goes in it is Claude's
-   choice, for example the time, the branch and the commit). Claude edits the first three;
-   `handoff.py` only adds log lines.
-2. **`session-handoff.md`, the note one conversation leaves for the next.** Two parts: the **machine
-   summary**, which only `handoff.py` writes, from git (the time, the last five commits, the files
-   changed but not committed, the migration heads), and the **notes**, which Claude writes in its own
-   words (from 2.2, the `/handoff` skill makes them three: what it was doing, what's left, what to
-   watch out for).
-3. **`docs/exec-plans/`, one written plan per feature,** with `active/`, `done/` and a short README
-   that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to
-   restart. No plan exists yet: Feature 2's is written in 2.4.
-4. **`harness/init.py`, a health check.** In order, stopping at the first failure: exactly one
-   migration head; all migrations run on a fresh, empty database; the app starts. It prints one line:
-   `OK`, or `FAILED:` and the reason.
-5. **`harness/handoff.py`, the fact writer.** It rewrites only the machine summary, from git, and
-   adds one line to the session log in `progress.md`. It never touches Claude's notes.
+| File | Think of it as | What's inside |
+|---|---|---|
+| `progress.md` | The whiteboard on the wall | Three lists: **Done**, **In progress**, **Next**. At the bottom, a log: one line each time the facts are printed |
+| `session-handoff.md` | The handover note | **Top half:** facts, printed by a script from git (recent commits, changes not committed yet). **Bottom half:** Claude's own notes for the next shift |
+| `docs/exec-plans/` | The job folder | One plan per feature. Empty for now: the first plan is written in 2.4 |
+| `harness/init.py` | The safety check before work starts | Checks the project works. Prints `OK`, or `FAILED` and why |
+| `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note, and adds the line to the log |
 
-Right now Claude ran both scripts because you asked. From 2.2, hooks run them by themselves.
+Right now Claude ran the two scripts because you asked. In 2.2, hooks make them run by themselves.
+All of these are committed with the chapter and stay on your laptop: don't push.
 
 **While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
