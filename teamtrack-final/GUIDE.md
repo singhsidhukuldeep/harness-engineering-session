@@ -658,7 +658,7 @@ Learners' page: [`2-state-and-sessions/README.md`](../2-state-and-sessions/READM
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it never touches your notes, and it has to be quick. Run both and show me what they print.
+Claude Code remembers nothing between conversations, so let's give the next session a way to pick up where this one stopped. I want four things. A progress.md with Done, In progress and Next; fill in what's true today. A session-handoff.md with two sections: a machine summary that only a script writes, and notes from the agent that you write. A folder docs/exec-plans, with active and done inside, for one plan per feature, and a short README that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart. And two scripts in harness. init.py checks the project is in a workable state before anyone writes code: exactly one migration head, the migrations run on a fresh empty database, and the app starts; it prints one line, OK or FAILED with the reason. handoff.py rewrites only the machine summary, from git: the time, the last five commits, the files that are changed but not committed, and the migration heads; it never touches your notes; if session-handoff.md is missing, it creates it with both sections, labelled; and it has to be quick. Run both and show me what they print.
 ```
 
 🔧 **Claude should run:** writes `progress.md`, `session-handoff.md`, `docs/exec-plans/README.md`, `harness/init.py`, `harness/handoff.py` · `uv run python harness/init.py` · `uv run python harness/handoff.py`
@@ -721,7 +721,7 @@ Show me session-handoff.md in this folder. Who writes the top half, and who writ
 📋 **PROMPT: copy into Claude Code**
 
 ```text
-Now make Claude Code use them by itself, with hooks. When a session starts, it should run a script that prints progress.md, session-handoff.md, the last few commits, the path of any active plan and what init.py says, so every new session begins with all of that already in its context. When a session ends, and before a conversation is compacted, it should run handoff.py, so the facts get written even if nobody asks. Some of us are on Windows and some on a Mac, so make the hooks work on both. Then make a /handoff skill for the end of a session: update the active plan and progress.md, write three notes in the handoff, what you were doing, what's left and what to watch out for, run handoff.py, and commit.
+Now make Claude Code use them by itself, with hooks. When a session starts, it should run a script that first creates progress.md and session-handoff.md, empty and with their sections labelled, if either is missing, and then prints progress.md, session-handoff.md, the last few commits, the path of any active plan and what init.py says, so every new session begins with all of that already in its context. When a session ends, and before a conversation is compacted, it should run handoff.py, so the facts get written even if nobody asks. Some of us are on Windows and some on a Mac, so make the hooks work on both. Then make a /handoff skill for the end of a session: update the active plan and progress.md, write three notes in the handoff, what you were doing, what's left and what to watch out for, run handoff.py, and commit.
 ```
 
 🔧 **Claude should run:** writes `harness/session_start.py` and `.claude/skills/handoff/SKILL.md` · edits `.claude/settings.json` (in Manual mode Claude Code asks before it edits its own settings: read the change, then allow it; in Auto mode a classifier decides, with no question)
@@ -1334,6 +1334,26 @@ Compare what the two arms actually changed. The newest run is in ../5-measure-it
 
 🙋 **Ask the room** (2 minutes, in the chat): "Which one layer would you add to your own repository first, and which failure have you actually seen that it answers?"
 
+🗣️ **Taking it to work** (2 minutes; show this table). The rule: share the tools, keep the notes personal.
+
+| What the course builds | Where it lives | At work: commit and push? | Why |
+|---|---|---|---|
+| The map | `CLAUDE.md` | **Yes** | Everyone's Claude needs the same map |
+| The rules | `docs/` (not the plans) | **Yes** | Team knowledge, like code |
+| The skills and the reviewer | `.claude/skills/`, `.claude/agents/` | **Yes** | Team how-tos |
+| The settings: permissions and hooks | `.claude/settings.json` | **Yes** | That's what makes the hooks run for everyone |
+| The scripts | `harness/` | **Yes** | The tools themselves |
+| The feature's scope and result | `feature_list.json` | **On the feature's branch**, with that ticket's code | It's that ticket's allowed files and its "passes" |
+| The notes | `progress.md`, `session-handoff.md`, the plans in `docs/exec-plans/` | **No**: add them to `.gitignore` | One person's working memory; the tools create them for each person |
+| Personal settings, scratch files | `.claude/settings.local.json`, `.harness/` | **No** (already ignored) | Personal |
+
+How someone uses it at work:
+
+1. **Once, for the team:** someone adds the tools to the repository and pushes them.
+2. **Each developer:** pulls, opens the project in Claude Code, and trusts the folder. The hooks load by themselves.
+3. **For each ticket:** make a branch; write the ticket's allowed files into `feature_list.json` yourself (the scope guard won't let Claude); plan and build with Claude; when Claude says "done", the gate checks.
+4. **At the end of a work session:** `/handoff`. Next morning, a new conversation picks up from your own notes.
+
 **Homework**, on screen from the chapter READMEs:
 
 1. Run the A/B on the harness **you** built: in a terminal in `teamtrack`, `uv run python ../5-measure-it/ab.py F5 --project .`, three times, and write the result as counts.
@@ -1459,7 +1479,7 @@ Slop to watch for in learners' splits:
 - **"Does this work with Cursor, Codex or Copilot?"** The ideas do. The map is `AGENTS.md` there, and skills follow an open specification. Hooks and permission rules are specific to each tool.
 - **"Where are the traces? The slides mention LangSmith."** The measured course traced its own agent with LangSmith. Here the evidence is local: `.harness/scope-log.jsonl` (every block and revert), `.harness/gate-last.json` (the last verdict), `feature_list.json` (the evidence for a pass), and each A/B arm's `bare.json` and `harness.json` (cost, turns, the final answer).
 - **"How would this run in CI?"** `check_docs.py`, `init.py` and `gate.py --report` are plain commands: run them on every pull request. Keep the referee's tests in a place the agent's job can't read.
-- **"If `progress.md` and `session-handoff.md` are committed, whose session do they describe? Won't two people's clash?"** A session here is one Claude Code conversation, not a person: these files carry the state of the work from one conversation to the next, on the same branch. In class, everyone has their own clone and branch on their own laptop, and nothing is pushed, so nothing is shared. In a team, don't push everyone's session notes to the shared repository: `session-handoff.md` and `progress.md` are one person's working memory, so keep them on that person's branch, or out of the shared repository (for example with `.gitignore`). The per-feature plan in `docs/exec-plans/` is the part that can be worth sharing, for example in the pull request.
+- **"If `progress.md` and `session-handoff.md` are committed, whose session do they describe? Won't two people's clash?"** A session here is one Claude Code conversation, not a person: these files carry the state of the work from one conversation to the next, on the same branch. In class, everyone has their own clone and branch on their own laptop, and nothing is pushed, so nothing is shared. In a team, the rule is: share the tools, keep the notes personal. Push the tools (the scripts in `harness/`, the hooks in `.claude/settings.json`, the skill, the map): they contain nobody's session, and they say who writes which part. Keep the notes (`session-handoff.md`, `progress.md`, the plans in `docs/exec-plans/`) out of the shared repository with `.gitignore`. The tools create the notes for each person: at the start of a conversation, the start-of-session script (2.2) makes both notes, empty and labelled, when they are missing, so nobody starts from scratch.
 
 ### E. Numbers measured on the reference build
 
