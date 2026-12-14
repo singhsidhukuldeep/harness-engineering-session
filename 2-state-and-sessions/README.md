@@ -92,6 +92,24 @@ a new worker starting a new shift, so the old shift leaves notes.
 | `harness/init.py` | The safety check before work starts | Checks the project works. Prints `OK`, or `FAILED` and why |
 | `harness/handoff.py` | The printer for the facts | Writes the top half of the handover note, and adds the line to the log |
 
+**How the two scripts work.** They are plain programs, not AI. Claude wrote them, but once written they run without Claude and follow fixed steps, so the same project always gives the same result. That is why the facts come from scripts and the notes from Claude.
+
+`harness/init.py`, the safety check:
+
+1. It looks in the `migrations` folder and counts the newest ends of the migration chain. If there isn't exactly one, it prints `FAILED` and the count, and stops.
+2. It creates a brand-new, empty database in a temporary folder and runs every migration on it, from the first to the last. If one breaks, it prints `FAILED` and the error, and stops.
+3. It starts the app on that new database (it may also ask the app's health page whether it's alive). If the app can't start, it prints `FAILED`, and stops.
+4. If all three passed, it prints `OK`. The temporary database is thrown away: nothing in the project changes.
+
+`harness/handoff.py`, the fact printer:
+
+1. It asks git three questions: which branch am I on, what are the last five commits, which files are changed but not committed.
+2. It reads the migration heads from the `migrations` folder.
+3. It writes those answers, with the time, into the top half of `session-handoff.md`: it finds its own section and replaces only that, so Claude's notes stay untouched.
+4. It adds one line to the log at the bottom of `progress.md`.
+
+No AI and no memory: just git and the files. That's why it can't forget or make anything up.
+
 Right now Claude ran the two scripts because you asked. In 2.2, hooks make them run by themselves.
 All of these are committed with the chapter and stay on your laptop: don't push.
 
