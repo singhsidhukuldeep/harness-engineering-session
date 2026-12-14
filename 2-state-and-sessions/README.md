@@ -81,17 +81,30 @@ You should see one line from `init.py` that says OK and names the one migration 
 `0001_initial`, and a machine summary that lists
 your two commits from chapter 1.
 
-What was just made, and who writes each. Only the two scripts live in `harness/`; `progress.md` and
-`session-handoff.md` sit in the `teamtrack` folder itself, and the plans in `docs/exec-plans/`. All of
-them get committed with the chapter, like code, and stay on your laptop: don't push.
+What was just made. Your wording will differ; these parts are always there, because the prompt asked
+for them. Only the two scripts live in `harness/`; `progress.md` and `session-handoff.md` sit in the
+`teamtrack` folder itself, and the plans in `docs/exec-plans/`. All of them get committed with the
+chapter, like code, and stay on your laptop: don't push.
 
-| File | What it is | Who writes it | When it's used |
-|---|---|---|---|
-| `progress.md` | The project's progress list: Done, In progress, Next, and a session log at the bottom, one line per session | Claude fills in the lists; `handoff.py` adds the log line | From 2.2, a hook shows it at the start of every session; updated at every planned stop (`/handoff`) |
-| `session-handoff.md` | The note one session leaves for the next, in two parts | The top part, the *machine summary*, only `handoff.py` writes, from git: the time, the last five commits, the files changed but not committed, the migration heads. The bottom part, the *notes*, Claude writes: what it was doing, what's left, what to watch out for | From 2.2, shown at the start of every session; rewritten at every stop |
-| `docs/exec-plans/`, with `active/`, `done/` and a short README | The place for one written plan per feature. The README says what a plan holds: the goal, the steps, the decisions, the surprises, and where to restart | Claude writes each plan (Feature 2's, in 2.4) | A plan sits in `active/` while its feature is being built, and moves to `done/` when it's finished (2.7) |
-| `harness/init.py` | A health check: can anyone work on this project right now? Exactly one migration head, the migrations run on a fresh empty database, and the app starts. It prints one line: OK, or FAILED with the reason | Claude writes it now | From 2.2, at the start of every session; in chapter 4, by the gate |
-| `harness/handoff.py` | The fact writer: it rewrites only the machine summary in `session-handoff.md`, from git, and adds one line to the log in `progress.md`. It never touches Claude's notes | Claude writes it now | From 2.2, by itself when a session ends or a conversation is compacted (hooks), and by `/handoff` |
+1. **`progress.md`, the project's to-do list.** Four sections: **Done**, **In progress**, **Next**,
+   and a **Session log** at the bottom, one line per run of `handoff.py` (what goes in it is Claude's
+   choice, for example the time, the branch and the commit). Claude edits the first three;
+   `handoff.py` only adds log lines.
+2. **`session-handoff.md`, the note one conversation leaves for the next.** Two parts: the **machine
+   summary**, which only `handoff.py` writes, from git (the time, the last five commits, the files
+   changed but not committed, the migration heads), and the **notes**, which Claude writes in its own
+   words (from 2.2, the `/handoff` skill makes them three: what it was doing, what's left, what to
+   watch out for).
+3. **`docs/exec-plans/`, one written plan per feature,** with `active/`, `done/` and a short README
+   that says what a plan holds: the goal, the steps, the decisions, the surprises, and where to
+   restart. No plan exists yet: Feature 2's is written in 2.4.
+4. **`harness/init.py`, a health check.** In order, stopping at the first failure: exactly one
+   migration head; all migrations run on a fresh, empty database; the app starts. It prints one line:
+   `OK`, or `FAILED:` and the reason.
+5. **`harness/handoff.py`, the fact writer.** It rewrites only the machine summary, from git, and
+   adds one line to the session log in `progress.md`. It never touches Claude's notes.
+
+Right now Claude ran both scripts because you asked. From 2.2, hooks run them by themselves.
 
 **While it builds** (🪟, on the instructor's screen): the instructor asks the finished version, in `teamtrack-final`. You don't need to send this. After class you can, in a second VS Code window on `teamtrack-final`:
 
