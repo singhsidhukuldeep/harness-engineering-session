@@ -202,6 +202,16 @@ The referee says this hidden test failed: <paste the test name>. Don't open the 
 Commit this as two commits: first the instructions (the map, the docs, the skill and the checker), then Feature 1.
 ```
 
+What goes where: the first four rows below are the first commit, the last row the second.
+
+| The prompt says | What it means | The files (names can differ) |
+|---|---|---|
+| the map | The new short `CLAUDE.md` | `CLAUDE.md` (changed) |
+| the docs | The documents the rules moved into | the new files under `docs/` (not `docs/features/`, the tickets, which don't change) |
+| the skill | The how-to for adding an endpoint, and its test checklist | `.claude/skills/add-endpoint/` |
+| the checker | The checker and its list of every rule | `harness/check_docs.py`, `harness/rules.json` |
+| Feature 1 | The new search, and its tests | the changed files under `app/`, and the new test file under `tests/visible/` |
+
 ---
 
 ## Check yourself
